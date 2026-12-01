@@ -1,4 +1,20 @@
-# OH-AI V0.1 模拟病例采集
-仅限虚构数据。无登录、加密、服务器数据库或跨设备同步。不能用于真实患者。
-Windows 安装 Python 后，在此目录运行 `python -m http.server 8000 --bind 127.0.0.1`，浏览器打开 http://127.0.0.1:8000 。手机测试需部署至受控 HTTPS 测试站点；不得公开真实病例。浏览器菜单可尝试添加到主屏幕（支持程度因设备而异）。
-验收：新建模拟病例，记录主诉，上传虚构图片，保存，刷新，重新编辑，导出 JSON，删除。下一版本：服务端数据库、认证、角色权限、审计、加密、备份与同意管理。当前仅原型，尚未经过跨设备临床测试。
+# OH-AI V0.2 模拟病例采集
+
+口腔专科病例采集 PWA。仅限虚构病例和项目随附的合成影像。病例保存在当前浏览器的 IndexedDB。
+
+在仓库根目录运行 `python -m http.server 3000 --bind 127.0.0.1`，打开 `http://localhost:3000/`。其他设备测试需使用受控 HTTPS 环境。首次联网打开后，Service Worker 缓存应用和示例，可断网重开已保存病例。
+
+- 「新建病例」生成病例、患者及就诊编号。已保存病例旁的「为该患者新建就诊」复用患者编号。
+- 点击 FDI 牙位记录七类临床问题、牙面表现、牙周六位点及牙髓检查。「交接包模拟病例」提供 10 例示例。
+- 保存后可按编号查询、编辑和导出。V0.1 本地记录可在同来源下备份并按例升级。
+- [临床数据字典 V1.2](docs/OH-AI_Clinical_Data_Dictionary_V1.2.md) · [Schema V1.2](schemas/clinical_data_schema_v1.2.json) · [升级及回退](docs/MIGRATION.md) · [测试及人工验收](TEST_LOG.md)
+
+自动化测试在仓库根目录执行。先启动上述 HTTP 服务。
+
+```sh
+node tests/upgrade.mjs
+python tests/schema.py
+node tests/browser.cjs
+```
+
+Python 测试依赖 `jsonschema`。浏览器测试依赖 Playwright 和 Chromium。可用 `OHAI_PLAYWRIGHT` 指定模块路径，`OHAI_CHROMIUM` 指定 Chromium 二进制，`OHAI_TEST_URL` 指定测试地址。
