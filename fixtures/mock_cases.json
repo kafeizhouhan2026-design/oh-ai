@@ -1,0 +1,471 @@
+{
+  "_meta": {
+    "dataset_name": "OH-AI Mock Cases Dataset",
+    "version": "1.0",
+    "generated_date": "2026-12-01",
+    "data_classification": "FICTIONAL_TEST_DATA_ONLY",
+    "disclaimer": "本数据集全部为虚构测试数据，不含任何真实患者资料、门诊病历或患者照片。仅用于开发、测试与验收演示。",
+    "case_count": 7,
+    "field_naming": "snake_case",
+    "dictionary_reference": "OH-AI_Clinical_Data_Dictionary_V1.0.md"
+  },
+  "cases": [
+    {
+      "case_no": "OHAI-20261201-001",
+      "patient_pseudonym": "PATIENT_A",
+      "age_group": "30_39",
+      "sex": "F",
+      "visit_date": "2026-11-20",
+      "case_status": "SAVED",
+      "primary_diagnosis": "DENTAL_CARIES",
+      "caries": {
+        "caries_present": true,
+        "caries_tooth_count": 3,
+        "caries_teeth": ["16", "26", "36"],
+        "caries_type": "PIT_FISSURE",
+        "caries_severity": "MODERATE",
+        "caries_activity": "ACTIVE",
+        "dmft_index": 3
+      },
+      "systemic": {
+        "systemic_disease_history": ["NONE"],
+        "diabetes_status": "NO",
+        "hypertension": "NO",
+        "autoimmune_disease": "NO",
+        "medication_history": ["NONE"],
+        "allergy_history": ["NONE"],
+        "smoking_status": "NEVER",
+        "alcohol_use": "OCCASIONAL"
+      },
+      "diet": {
+        "sugar_intake_frequency": "DAILY",
+        "acidic_drink_frequency": "WEEKLY",
+        "brushing_frequency": "TWICE_DAILY",
+        "brushing_method": "BASS",
+        "flossing": "OCCASIONAL"
+      },
+      "saliva": {
+        "saliva_flow_rate": 0.9,
+        "saliva_ph": 6.8,
+        "buffering_capacity": "MEDIUM",
+        "xerostomia": false,
+        "saliva_collection_method": "UNSTIMULATED_WHOLE"
+      },
+      "occlusion": {
+        "occlusal_relationship": "CLASS_I",
+        "occlusal_contact_count": 12,
+        "premature_contact": false,
+        "occlusal_interference": false,
+        "masticatory_function": "NORMAL",
+        "tmj_symptoms": ["NONE"]
+      },
+      "imaging": {
+        "imaging_type": "PERIAPICAL",
+        "imaging_findings": "16、26 咬合面可见低密度影，未累及髓腔。",
+        "imaging_image_ref": "MOCK_IMG_001_PERIAPICAL.jpg",
+        "caries_radiographic": true,
+        "periodontal_bone_loss": "NONE",
+        "periapical_lesion": false
+      },
+      "follow_up": {
+        "follow_up_required": true,
+        "follow_up_interval": "3M",
+        "follow_up_date": "2027-02-20",
+        "follow_up_outcome": "NOT_RECORDED",
+        "patient_compliance": "GOOD",
+        "follow_up_note": "Mock follow-up for caries management."
+      }
+    },
+    {
+      "case_no": "OHAI-20261201-002",
+      "patient_pseudonym": "PATIENT_B",
+      "age_group": "50_59",
+      "sex": "M",
+      "visit_date": "2026-11-21",
+      "case_status": "SAVED",
+      "primary_diagnosis": "PERIODONTAL_DISEASE",
+      "periodontal": {
+        "periodontal_present": true,
+        "probing_depth_max": 6.5,
+        "bleeding_on_probing": true,
+        "clinical_attachment_loss": 4.0,
+        "plaque_index": 2,
+        "calculus_index": 2,
+        "tooth_mobility": "I",
+        "furcation_involvement": "CLASS_I",
+        "periodontal_stage": "III"
+      },
+      "systemic": {
+        "systemic_disease_history": ["DIABETES"],
+        "diabetes_status": "CONTROLLED",
+        "hypertension": "YES",
+        "autoimmune_disease": "NO",
+        "medication_history": ["METFORMIN_MOCK"],
+        "allergy_history": ["NONE"],
+        "smoking_status": "CURRENT",
+        "alcohol_use": "SOCIAL"
+      },
+      "diet": {
+        "sugar_intake_frequency": "OCCASIONAL",
+        "acidic_drink_frequency": "RARELY",
+        "brushing_frequency": "ONCE_DAILY",
+        "brushing_method": "HORIZONTAL",
+        "flossing": "NEVER"
+      },
+      "saliva": {
+        "saliva_flow_rate": 0.7,
+        "saliva_ph": 6.5,
+        "buffering_capacity": "LOW",
+        "xerostomia": true,
+        "saliva_collection_method": "UNSTIMULATED_WHOLE"
+      },
+      "occlusion": {
+        "occlusal_relationship": "CLASS_II",
+        "occlusal_contact_count": 10,
+        "premature_contact": true,
+        "occlusal_interference": true,
+        "masticatory_function": "REDUCED",
+        "tmj_symptoms": ["CLICKING"]
+      },
+      "imaging": {
+        "imaging_type": "PANORAMIC",
+        "imaging_findings": "广泛牙槽骨水平吸收，达根长 1/2，伴牙石影。",
+        "imaging_image_ref": "MOCK_IMG_002_PANORAMIC.jpg",
+        "caries_radiographic": false,
+        "periodontal_bone_loss": "MODERATE",
+        "periapical_lesion": false
+      },
+      "follow_up": {
+        "follow_up_required": true,
+        "follow_up_interval": "1M",
+        "follow_up_date": "2026-12-21",
+        "follow_up_outcome": "NOT_RECORDED",
+        "patient_compliance": "FAIR",
+        "follow_up_note": "Mock periodontal maintenance recall."
+      }
+    },
+    {
+      "case_no": "OHAI-20261201-003",
+      "patient_pseudonym": "PATIENT_C",
+      "age_group": "40_49",
+      "sex": "F",
+      "visit_date": "2026-11-22",
+      "case_status": "SAVED",
+      "primary_diagnosis": "FOOD_IMPACTION",
+      "food_impaction": {
+        "food_impaction_present": true,
+        "impaction_site": "36_37",
+        "impaction_type": "VERTICAL",
+        "impaction_frequency": "FREQUENT",
+        "impaction_symptoms": ["GUM_PAIN", "BLEEDING"]
+      },
+      "systemic": {
+        "systemic_disease_history": ["NONE"],
+        "diabetes_status": "NO",
+        "hypertension": "NO",
+        "autoimmune_disease": "NO",
+        "medication_history": ["NONE"],
+        "allergy_history": ["NONE"],
+        "smoking_status": "NEVER",
+        "alcohol_use": "NEVER"
+      },
+      "diet": {
+        "sugar_intake_frequency": "OCCASIONAL",
+        "acidic_drink_frequency": "OCCASIONAL",
+        "brushing_frequency": "TWICE_DAILY",
+        "brushing_method": "BASS",
+        "flossing": "DAILY"
+      },
+      "saliva": {
+        "saliva_flow_rate": 1.1,
+        "saliva_ph": 7.0,
+        "buffering_capacity": "HIGH",
+        "xerostomia": false,
+        "saliva_collection_method": "STIMULATED_WHOLE"
+      },
+      "occlusion": {
+        "occlusal_relationship": "CLASS_I",
+        "occlusal_contact_count": 14,
+        "premature_contact": false,
+        "occlusal_interference": false,
+        "masticatory_function": "NORMAL",
+        "tmj_symptoms": ["NONE"]
+      },
+      "imaging": {
+        "imaging_type": "PERIAPICAL",
+        "imaging_findings": "36 远中邻面可见充填体悬突，邻间隙增宽。",
+        "imaging_image_ref": "MOCK_IMG_003_PERIAPICAL.jpg",
+        "caries_radiographic": false,
+        "periodontal_bone_loss": "MILD",
+        "periapical_lesion": false
+      },
+      "follow_up": {
+        "follow_up_required": true,
+        "follow_up_interval": "1M",
+        "follow_up_date": "2026-12-22",
+        "follow_up_outcome": "NOT_RECORDED",
+        "patient_compliance": "GOOD",
+        "follow_up_note": "Mock review after restoration adjustment."
+      }
+    },
+    {
+      "case_no": "OHAI-20261201-004",
+      "patient_pseudonym": "PATIENT_D",
+      "age_group": "20_29",
+      "sex": "F",
+      "visit_date": "2026-11-23",
+      "case_status": "SAVED",
+      "primary_diagnosis": "TOOTH_SENSITIVITY",
+      "sensitivity": {
+        "sensitivity_present": true,
+        "sensitivity_teeth": ["14", "24", "34"],
+        "sensitivity_trigger": "COLD",
+        "sensitivity_degree": "MODERATE",
+        "sensitivity_duration": "SHORT",
+        "sensory_test_result": "POSITIVE_COLD"
+      },
+      "systemic": {
+        "systemic_disease_history": ["NONE"],
+        "diabetes_status": "NO",
+        "hypertension": "NO",
+        "autoimmune_disease": "NO",
+        "medication_history": ["NONE"],
+        "allergy_history": ["NONE"],
+        "smoking_status": "NEVER",
+        "alcohol_use": "OCCASIONAL"
+      },
+      "diet": {
+        "sugar_intake_frequency": "DAILY",
+        "acidic_drink_frequency": "DAILY",
+        "brushing_frequency": "TWICE_DAILY",
+        "brushing_method": "HORIZONTAL",
+        "flossing": "OCCASIONAL"
+      },
+      "saliva": {
+        "saliva_flow_rate": 1.0,
+        "saliva_ph": 6.6,
+        "buffering_capacity": "MEDIUM",
+        "xerostomia": false,
+        "saliva_collection_method": "UNSTIMULATED_WHOLE"
+      },
+      "occlusion": {
+        "occlusal_relationship": "CLASS_I",
+        "occlusal_contact_count": 13,
+        "premature_contact": false,
+        "occlusal_interference": false,
+        "masticatory_function": "NORMAL",
+        "tmj_symptoms": ["NONE"]
+      },
+      "imaging": {
+        "imaging_type": "NOT_TESTED",
+        "imaging_findings": "NOT_APPLICABLE",
+        "imaging_image_ref": "NOT_APPLICABLE",
+        "caries_radiographic": false,
+        "periodontal_bone_loss": "NOT_TESTED",
+        "periapical_lesion": false
+      },
+      "follow_up": {
+        "follow_up_required": true,
+        "follow_up_interval": "3M",
+        "follow_up_date": "2027-02-23",
+        "follow_up_outcome": "NOT_RECORDED",
+        "patient_compliance": "GOOD",
+        "follow_up_note": "Mock desensitization follow-up."
+      }
+    },
+    {
+      "case_no": "OHAI-20261201-005",
+      "patient_pseudonym": "PATIENT_E",
+      "age_group": "60_69",
+      "sex": "M",
+      "visit_date": "2026-11-24",
+      "case_status": "SAVED",
+      "primary_diagnosis": "TOOTH_WEAR",
+      "tooth_wear": {
+        "tooth_wear_present": true,
+        "wear_type": "ATTRITION",
+        "wear_teeth": ["11", "12", "21", "22"],
+        "wear_severity": "MODERATE",
+        "wear_surface_count": 4
+      },
+      "systemic": {
+        "systemic_disease_history": ["HYPERTENSION"],
+        "diabetes_status": "NO",
+        "hypertension": "CONTROLLED",
+        "autoimmune_disease": "NO",
+        "medication_history": ["ANTIHYPERTENSIVE_MOCK"],
+        "allergy_history": ["NONE"],
+        "smoking_status": "FORMER",
+        "alcohol_use": "SOCIAL"
+      },
+      "diet": {
+        "sugar_intake_frequency": "RARELY",
+        "acidic_drink_frequency": "OCCASIONAL",
+        "brushing_frequency": "TWICE_DAILY",
+        "brushing_method": "HORIZONTAL",
+        "flossing": "NEVER"
+      },
+      "saliva": {
+        "saliva_flow_rate": 0.8,
+        "saliva_ph": 6.7,
+        "buffering_capacity": "MEDIUM",
+        "xerostomia": true,
+        "saliva_collection_method": "UNSTIMULATED_WHOLE"
+      },
+      "occlusion": {
+        "occlusal_relationship": "CLASS_I",
+        "occlusal_contact_count": 11,
+        "premature_contact": true,
+        "occlusal_interference": true,
+        "masticatory_function": "REDUCED",
+        "tmj_symptoms": ["CLICKING", "PAIN"]
+      },
+      "imaging": {
+        "imaging_type": "PANORAMIC",
+        "imaging_findings": "前牙切缘磨耗，牙冠高度降低，牙本质暴露。",
+        "imaging_image_ref": "MOCK_IMG_005_PANORAMIC.jpg",
+        "caries_radiographic": false,
+        "periodontal_bone_loss": "MILD",
+        "periapical_lesion": false
+      },
+      "follow_up": {
+        "follow_up_required": true,
+        "follow_up_interval": "6M",
+        "follow_up_date": "2027-05-24",
+        "follow_up_outcome": "NOT_RECORDED",
+        "patient_compliance": "FAIR",
+        "follow_up_note": "Mock occlusal adjustment follow-up."
+      }
+    },
+    {
+      "case_no": "OHAI-20261201-006",
+      "patient_pseudonym": "PATIENT_F",
+      "age_group": "70_79",
+      "sex": "F",
+      "visit_date": "2026-11-25",
+      "case_status": "SAVED",
+      "primary_diagnosis": "TOOTH_LOSS",
+      "tooth_loss": {
+        "tooth_loss_present": true,
+        "missing_teeth": ["16", "26", "36", "46"],
+        "missing_reason": "PERIODONTAL",
+        "missing_duration": "GT_5Y",
+        "prosthesis_status": "REMOVABLE"
+      },
+      "systemic": {
+        "systemic_disease_history": ["OSTEOPOROSIS", "HYPERTENSION"],
+        "diabetes_status": "NO",
+        "hypertension": "CONTROLLED",
+        "autoimmune_disease": "NO",
+        "medication_history": ["ANTIHYPERTENSIVE_MOCK"],
+        "allergy_history": ["PENICILLIN_MOCK"],
+        "smoking_status": "NEVER",
+        "alcohol_use": "NEVER"
+      },
+      "diet": {
+        "sugar_intake_frequency": "OCCASIONAL",
+        "acidic_drink_frequency": "RARELY",
+        "brushing_frequency": "ONCE_DAILY",
+        "brushing_method": "BASS",
+        "flossing": "OCCASIONAL"
+      },
+      "saliva": {
+        "saliva_flow_rate": 0.6,
+        "saliva_ph": 6.9,
+        "buffering_capacity": "LOW",
+        "xerostomia": true,
+        "saliva_collection_method": "UNSTIMULATED_WHOLE"
+      },
+      "occlusion": {
+        "occlusal_relationship": "CLASS_II",
+        "occlusal_contact_count": 8,
+        "premature_contact": false,
+        "occlusal_interference": false,
+        "masticatory_function": "REDUCED",
+        "tmj_symptoms": ["NONE"]
+      },
+      "imaging": {
+        "imaging_type": "CBCT",
+        "imaging_findings": "16、26、36、46 牙槽骨高度降低，骨密度评估用于修复规划。",
+        "imaging_image_ref": "MOCK_IMG_006_CBCT.jpg",
+        "caries_radiographic": false,
+        "periodontal_bone_loss": "SEVERE",
+        "periapical_lesion": false
+      },
+      "follow_up": {
+        "follow_up_required": true,
+        "follow_up_interval": "3M",
+        "follow_up_date": "2027-02-25",
+        "follow_up_outcome": "NOT_RECORDED",
+        "patient_compliance": "GOOD",
+        "follow_up_note": "Mock prosthesis maintenance follow-up."
+      }
+    },
+    {
+      "case_no": "OHAI-20261201-007",
+      "patient_pseudonym": "PATIENT_G",
+      "age_group": "10_19",
+      "sex": "M",
+      "visit_date": "2026-11-26",
+      "case_status": "DRAFT",
+      "primary_diagnosis": "MALOCCLUSION",
+      "malocclusion": {
+        "malocclusion_present": true,
+        "angle_class": "CLASS_II",
+        "crowding_amount": 5.5,
+        "overjet": 6.0,
+        "overbite": 4.5,
+        "midline_discrepancy": 1.5,
+        "crossbite": false
+      },
+      "systemic": {
+        "systemic_disease_history": ["NONE"],
+        "diabetes_status": "NO",
+        "hypertension": "NO",
+        "autoimmune_disease": "NO",
+        "medication_history": ["NONE"],
+        "allergy_history": ["NONE"],
+        "smoking_status": "NEVER",
+        "alcohol_use": "NEVER"
+      },
+      "diet": {
+        "sugar_intake_frequency": "DAILY",
+        "acidic_drink_frequency": "WEEKLY",
+        "brushing_frequency": "TWICE_DAILY",
+        "brushing_method": "BASS",
+        "flossing": "OCCASIONAL"
+      },
+      "saliva": {
+        "saliva_flow_rate": 1.2,
+        "saliva_ph": 7.1,
+        "buffering_capacity": "HIGH",
+        "xerostomia": false,
+        "saliva_collection_method": "STIMULATED_WHOLE"
+      },
+      "occlusion": {
+        "occlusal_relationship": "CLASS_II",
+        "occlusal_contact_count": 12,
+        "premature_contact": true,
+        "occlusal_interference": false,
+        "masticatory_function": "NORMAL",
+        "tmj_symptoms": ["NONE"]
+      },
+      "imaging": {
+        "imaging_type": "PANORAMIC",
+        "imaging_findings": "上下颌牙列拥挤，右上尖牙唇侧异位。",
+        "imaging_image_ref": "MOCK_IMG_007_PANORAMIC.jpg",
+        "caries_radiographic": false,
+        "periodontal_bone_loss": "NONE",
+        "periapical_lesion": false
+      },
+      "follow_up": {
+        "follow_up_required": true,
+        "follow_up_interval": "12M",
+        "follow_up_date": "2027-11-26",
+        "follow_up_outcome": "NOT_RECORDED",
+        "patient_compliance": "GOOD",
+        "follow_up_note": "Mock orthodontic screening follow-up."
+      }
+    }
+  ]
+}
