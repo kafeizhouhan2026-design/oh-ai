@@ -8,6 +8,7 @@ const imageName = 'MOCK_IMG_HANDOFF.png';
 const imagePath = './assets/' + imageName;
 let repo;
 let schema;
+let samples;
 let current;
 let persisted;
 let dirty = false;
@@ -60,10 +61,12 @@ function legacyRecords() {
   if (!Array.isArray(records)) throw new Error('V0.1 记录格式异常，可导出原文备份');
   return records;
 }
+const nextCaseNo = date => repo.nextCaseNo(date, samples.map(record => record.case_no));
+
 async function fresh(patient) {
   if (!leave()) return;
   const date = today();
-  openCase(newCase(await repo.nextCaseNo(date), date, patient));
+  openCase(newCase(await nextCaseNo(date), date, patient));
 }
 
 async function list() {
@@ -113,8 +116,7 @@ async function list() {
   const demo = section('交接包模拟病例');
   const demos = node('div', undefined, 'actions');
   demo.append(button('显示 10 例模拟病例', run(async () => {
-    const { cases } = await (await data('./fixtures/mock_cases_v1.2.json')).json();
-    demos.replaceChildren(...cases.map(record => button(record.case_no, run(async () => {
+    demos.replaceChildren(...samples.map(record => button(record.case_no, run(async () => {
       const existing = await repo.get(record.case_no);
       if (existing && existing.encounter_id !== record.encounter_id) {
         throw new Error('此编号已用于另一病例，请先导出该病例，再选择其他模拟病例');
@@ -135,7 +137,7 @@ async function list() {
         if (records.some(record => record.legacy_v0_1?.id === original.id)) continue;
         legacy.append(button('升级 ' + original.id, run(async () => {
           const date = /^\d{4}-\d{2}-\d{2}T/.test(original.created) ? original.created.slice(0, 10) : today();
-          openCase(upgrade01(original, await repo.nextCaseNo(date), date));
+          openCase(upgrade01(original, await nextCaseNo(date), date));
           message('核对升级内容后保存。原始数据随病例保留。');
         })));
       }
@@ -330,7 +332,7 @@ function openCase(record, original) {
         await repo.save(model, original);
       } catch (error) {
         if (!original && error.name === 'ConstraintError' && !model.legacy_v0_1 && model.case_status === 'DRAFT') {
-          const next = await repo.nextCaseNo(model.case_no.slice(5, 9) + '-' + model.case_no.slice(9, 11) + '-' + model.case_no.slice(11, 13));
+          const next = await nextCaseNo(model.case_no.slice(5, 9) + '-' + model.case_no.slice(9, 11) + '-' + model.case_no.slice(11, 13));
           const updated = { ...model, case_no: next };
           openCase(updated);
           dirty = true;
@@ -349,6 +351,7 @@ function openCase(record, original) {
 
 try {
   schema = await (await data('./schemas/clinical_data_schema_v1.2.json')).json();
+  ({ cases: samples } = await (await data('./fixtures/mock_cases_v1.2.json')).json());
   repo = await CaseRepository.open(schema);
   document.querySelector('#new').onclick = run(() => fresh());
   document.querySelector('#list').onclick = run(async () => {

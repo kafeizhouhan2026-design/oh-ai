@@ -68,9 +68,9 @@ export class CaseRepository {
     return JSON.stringify(record, null, 2) + '\n';
   }
 
-  async nextCaseNo(date) {
+  async nextCaseNo(date, reserved = []) {
     const prefix = 'OHAI-' + date.replaceAll('-', '') + '-';
-    const taken = new Set((await this.list()).map(record => record.case_no));
+    const taken = new Set([...reserved, ...(await this.list()).map(record => record.case_no)]);
     for (let n = 1; n <= 999; n++) {
       const id = prefix + String(n).padStart(3, '0');
       if (!taken.has(id)) return id;

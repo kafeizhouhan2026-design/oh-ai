@@ -32,10 +32,11 @@ const baseURL = process.env.OHAI_TEST_URL || 'http://localhost:3000/';
       repo.db.close();
       const reopened = await CaseRepository.open(schema, name);
       for (const record of cases) {
+        const expected = record.case_status === 'DRAFT' ? { ...record, case_status: 'SAVED' } : record;
         const got = await reopened.get(record.case_no);
-        if (!same(got, record)) throw Error('Reload mismatch ' + record.case_no);
+        if (!same(got, expected)) throw Error('Reload mismatch ' + record.case_no);
         const exported = JSON.parse(await reopened.exportJSON(record.case_no));
-        if (!same(exported, record) || validateCase(schema, exported).length) throw Error('Export mismatch');
+        if (!same(exported, expected) || validateCase(schema, exported).length) throw Error('Export mismatch');
         const edited = structuredClone(got);
         edited.oral_exam.objective_findings += '（模拟编辑）';
         await reopened.save(edited, got);
@@ -81,8 +82,42 @@ const baseURL = process.env.OHAI_TEST_URL || 'http://localhost:3000/';
       const missing = cases[6].teeth.flatMap(tooth => Object.values(tooth.findings));
       if (missing.some(finding => finding.status === 'NORMAL')) throw Error('Defaulted missing status to NORMAL');
       if ((await reopened.list()).length !== cases.length) throw Error('Unexpected record count');
+      const { newCase } = await import('./migration.mjs');
+      const related = newCase('OHAI-20261201-998', first.visit_date, first);
+      if (related.patient_id !== first.patient_id || related.encounter_id === first.encounter_id) {
+        throw Error('Invalid related encounter identity');
+      }
+      related.patient.systemic = { reflux_frequency: 'WEEKLY' };
+      related.patient.diet = { acidic_food_frequency: 'RARELY', between_meal_sugar_frequency: 'MULTIPLE_DAILY' };
+      related.patient.saliva = {
+        unstimulated: { saliva_flow_rate: 0.4, saliva_ph: 6.8 },
+        stimulated: { saliva_flow_rate: 1.2, saliva_ph: 7.1 },
+      };
+      related.oral_exam.interproximal_food_impaction = [{ space: '16-17', status: 'ABNORMAL', type: 'MIXED' }];
+      related.teeth = [{
+        fdi_number: '16', tooth_status: 'PRESENT',
+        findings: {
+          periodontal: { status: 'ABNORMAL', sites: Object.fromEntries(
+            ['MB','B','DB','ML','L','DL'].map((site, i) =>
+              [site, { status: i ? 'NORMAL' : 'ABNORMAL', probing_depth: i ? 2 : 5 }])
+          ) },
+          tooth_wear: {
+            status: 'ABNORMAL',
+            manifestations: ['WEDGE', 'CUPPING'],
+            mechanism_hypotheses: [
+              { mechanism: 'EROSION', basis: '模拟依据一' },
+              { mechanism: 'ABRASION', basis: '模拟依据二' },
+            ],
+          },
+        },
+        pulp_exam: { status: 'ABNORMAL', cold_response: 'LINGERING', percussion: 'NORMAL' },
+      }];
+      await reopened.save(related);
+      if (!same(JSON.parse(await reopened.exportJSON(related.case_no)), { ...related, case_status: 'SAVED' })) {
+        throw Error('V1.2 field or related encounter roundtrip mismatch');
+      }
       reopened.db.close();
-      return { cases: cases.length, invalid: bad.length, conflicts: 4 };
+      return { cases: cases.length, invalid: bad.length, conflicts: 4, extendedCase: 1 };
     }, { cases });
     console.log('IndexedDB validation/save/reopen/edit/export:', results);
 
