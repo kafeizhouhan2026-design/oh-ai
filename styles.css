@@ -50,3 +50,10 @@ small{color:#4a6273}
 .form-issues{color:#851d1d;white-space:pre-wrap;overflow-wrap:anywhere}
 .form-issues:empty{display:none}
 #update-status:not([hidden]){margin:12px 0;padding:12px;background:#e5edf2;border-radius:8px}
+/* Keep the primary navigation and dental targets comfortable on touch screens. */
+.shell{padding-left:16px;padding-right:16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+nav{gap:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+nav button{min-height:48px;padding-inline:10px}
+button{-webkit-appearance:none;appearance:none}
+@media(pointer:coarse){.actions button,.surface-buttons button{min-height:48px}.tooth{min-height:48px}}
+@media(max-width:480px){nav{gap:6px}nav button{padding-inline:5px}}

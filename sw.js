@@ -1,10 +1,10 @@
 // Run node tests/cache.mjs after any precached asset changes.
-const RELEASE = 'd134d48cc2bf2d473744';
+const RELEASE = '928cf2a53a2b723a0b97';
 const ASSETS = {
-  './index.html': 'sha256-TEYv1eJ/rx+6N0cb8qvOT20owkBq6O4Me1f31BjxOMw=',
+  './index.html': 'sha256-nBpZu3Dn7GJ6WjQQpDugrH9LoTyhdP5DXh3najHi0TY=',
   './manifest.json': 'sha256-zjbmk7jiD53XdhjzrzL78xGJCGYPhY6K7Zziu70HqIo=',
-  './styles.css': 'sha256-qTtorG9qB2Is7BNUc7PYIMtupU4comJ086mmV0f20ow=',
-  './app.mjs': 'sha256-SXPCQ67dLHMF9qGZ11n1kUmQQkm0ai5Hg1cG0DIgdFA=',
+  './styles.css': 'sha256-eeA5KVzgIwgzUCf3/3CLcB7MBCnW7CbgnRBd/xwyHfA=',
+  './app.mjs': 'sha256-3ppmdiGpqPC7qqLAgT6SNp7gFUXPY46yy0BnHDLSjb4=',
   './fields.mjs': 'sha256-8yXdDXRjtLSrY2cfWCc/8qTNsVh+LnZnW2bBCfMJDv0=',
   './repository.mjs': 'sha256-ptDI05Plx0FGTCSeLGwM8Y9VD290YAP46i15ZhRquvc=',
   './migration.mjs': 'sha256-yxqjIELm/4NZSYNbTZtge9T9dE983Gqf3ywRUFmITYY=',

@@ -24,3 +24,9 @@ Python 测试依赖 `jsonschema`。浏览器测试依赖 Playwright 和 Chromium
 「保存草稿」可保留未填写完的病例，回到病例列表后可继续。私用浏览器的草稿、病例和 V0.1 历史数据均独立留存。导入功能只用于虚构 V1.2 JSON。
 
 每次改动 PWA 预缓存资源后运行 `node tests/cache.mjs`，将生成的 Worker 与资源一并提交。发布前运行 `node tests/cache.mjs --check` 和 `node tests/pwa.cjs`。有新版本等待时，请先保存病例或草稿，关闭应用的所有标签页及已安装窗口，再重新打开。由 A04 版首次升级时，旧界面可能尚无更新提示，可以按相同步骤关闭并重开。
+
+### 私有预览路径
+
+私有预览从带 `oh-ai/index.html` 的归档目录运行 `python tools/preview.py --directory <归档目录>`。托管预览需绑定已配置的端口及监听地址。预览根路径和 `/oh-ai` 均转到 `/oh-ai/`。应用仍可直接从静态站点根目录启动，也可从 GitHub Pages 项目子路径启动。更新预缓存文件后运行 `node tests/cache.mjs`。
+
+可用 `OHAI_PREVIEW_URLS` 指定待验收的入口（以空格分隔），运行 `node tests/preview.cjs`。设置 `OHAI_ENGINE=webkit` 可使用 Playwright WebKit。该用例验证资源 MIME、iPad 尺寸和触摸、旋转后保留录入、保存草稿及资源故障提示。

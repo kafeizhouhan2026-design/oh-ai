@@ -3,7 +3,8 @@ const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
-const { chromium } = require(process.env.OHAI_PLAYWRIGHT || 'playwright');
+const { chromium, webkit } = require(process.env.OHAI_PLAYWRIGHT || 'playwright');
+const useWebKit = process.env.OHAI_ENGINE === 'webkit';
 
 const root = path.join(__dirname, '..');
 const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
@@ -17,7 +18,12 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 
 (async () => {
   let revision = { worker, html };
+  let originAvailable = true;
   const server = http.createServer((request, response) => {
+    if (!originAvailable) {
+      request.socket.destroy();
+      return;
+    }
     const url = new URL(request.url, 'http://localhost');
     const asset = url.pathname.slice('/oh-ai/'.length) || 'index.html';
     const name = path.resolve(root, asset);
@@ -33,7 +39,9 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   let browser;
   try {
-    browser = await chromium.launch({ executablePath: process.env.OHAI_CHROMIUM || undefined, args: ['--no-sandbox'] });
+    browser = useWebKit ? await webkit.launch() : await chromium.launch({
+      executablePath: process.env.OHAI_CHROMIUM || undefined, args: ['--no-sandbox'],
+    });
     const context = await browser.newContext();
     const url = `http://127.0.0.1:${server.address().port}/oh-ai/`;
     let page = await context.newPage();
@@ -104,7 +112,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     const state = await page.evaluate(async () => ({ keys: await caches.keys(), legacy: localStorage.getItem('ohai-demo-v1') }));
     assert.equal(state.legacy, '[]');
     assert.ok(['unrelated-test', 'ohai-demo-v1', 'ohai-pwa-scope:other:test'].every(key => state.keys.includes(key)));
-    await context.setOffline(true);
+    originAvailable = false;
     await page.reload();
     await page.getByText('V0.2 test release', { exact: true }).waitFor();
     await page.getByRole('button', { name: '编辑 OHAI-20261201-001' }).waitFor();

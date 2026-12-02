@@ -18,9 +18,11 @@ let busy = false;
 let busyWriting = false;
 
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-const data = async url => {
+const data = async (url, type) => {
   const response = await fetch(url);
-  if (!response.ok) throw new Error('无法读取 ' + url);
+  if (!response.ok) throw new Error('无法读取 ' + url + '（HTTP ' + response.status + '）');
+  const mime = response.headers.get('content-type')?.split(';')[0].trim();
+  if (mime !== type) throw new Error('资源类型异常 · ' + url + ' · ' + (mime || '无 Content-Type'));
   return response;
 };
 function message(text, error = false) {
@@ -328,7 +330,7 @@ function images(oral) {
     const picked = file.files[0];
     file.value = '';
     if (!picked) return;
-    const known = new Uint8Array(await (await data(imagePath)).arrayBuffer());
+    const known = new Uint8Array(await (await data(imagePath, 'image/png')).arrayBuffer());
     if (picked.name !== imageName || picked.type !== 'image/png' || picked.size !== known.length) {
       throw new Error('请选择项目附带的 ' + imageName);
     }
@@ -436,8 +438,8 @@ function openCase(record, original, draftKey = crypto.randomUUID()) {
 }
 
 try {
-  schema = await (await data('./schemas/clinical_data_schema_v1.2.json')).json();
-  ({ cases: samples } = await (await data('./fixtures/mock_cases_v1.2.json')).json());
+  schema = await (await data('./schemas/clinical_data_schema_v1.2.json', 'application/json')).json();
+  ({ cases: samples } = await (await data('./fixtures/mock_cases_v1.2.json', 'application/json')).json());
   repo = await CaseRepository.open(schema);
   document.querySelector('#new').onclick = run(() => fresh());
   document.querySelector('#list').onclick = run(async () => {
@@ -456,6 +458,8 @@ try {
     message('已生成 JSON 文件');
   });
   await list();
+  document.querySelectorAll('nav button').forEach(button => { button.disabled = false; });
+  message('');
 } catch (error) {
   document.querySelectorAll('nav button').forEach(button => { button.disabled = true; });
   message('无法启动病例采集 · ' + error.message, true);
