@@ -21,10 +21,10 @@ function isDate(value) {
   const date = new Date(value + 'T00:00:00Z');
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
-export function validate(schema, value, path = '$') {
+export function validate(schema, value, path = '$', partial = false) {
   const errors = [];
   const fail = message => errors.push(path + ' · ' + message);
-  const check = (rule, input, at = path) => errors.push(...validate(rule, input, at));
+  const check = (rule, input, at = path) => errors.push(...validate(rule, input, at, partial));
   if (schema === false) return [path + ' · 当前状态不允许此字段'];
   if (schema === true || schema === undefined) return errors;
   if (schema.type && ![schema.type].flat().some(type => types[type](value))) {
@@ -35,7 +35,7 @@ export function validate(schema, value, path = '$') {
   if (typeof value === 'string') {
     if (schema.pattern && !new RegExp(schema.pattern).test(value)) fail('格式不符');
     if (schema.format === 'date' && !isDate(value)) fail('日期无效');
-    if ([...value].length < schema.minLength) fail('不能为空');
+    if (!(partial && value === '') && [...value].length < schema.minLength) fail('不能为空');
   }
   if (typeof value === 'number' && (value < schema.minimum || value > schema.maximum)) {
     fail('超出允许范围');
@@ -55,7 +55,7 @@ export function validate(schema, value, path = '$') {
   }
   if (types.object(value)) {
     if (Object.keys(value).length > schema.maxProperties) fail('当前状态不允许这些记录');
-    for (const key of schema.required ?? []) {
+    for (const key of partial ? [] : schema.required ?? []) {
       if (!Object.hasOwn(value, key)) fail('缺少 ' + key);
     }
     for (const [key, item] of Object.entries(value)) {

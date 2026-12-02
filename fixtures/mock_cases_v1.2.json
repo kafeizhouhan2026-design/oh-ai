@@ -758,9 +758,6 @@
           "fdi_number": "46",
           "tooth_status": "MISSING",
           "findings": {
-            "caries": {
-              "status": "NORMAL"
-            },
             "periodontal": {
               "status": "NORMAL"
             },
@@ -781,15 +778,17 @@
             "malocclusion": {
               "status": "NORMAL"
             }
+          },
+          "history": {
+            "caries": {
+              "status": "NORMAL"
+            }
           }
         },
         {
           "fdi_number": "36",
           "tooth_status": "MISSING",
           "findings": {
-            "caries": {
-              "status": "NORMAL"
-            },
             "periodontal": {
               "status": "NORMAL"
             },
@@ -808,6 +807,11 @@
               "prosthesis": "NONE"
             },
             "malocclusion": {
+              "status": "NORMAL"
+            }
+          },
+          "history": {
+            "caries": {
               "status": "NORMAL"
             }
           }

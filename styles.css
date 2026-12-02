@@ -46,3 +46,7 @@ small{color:#4a6273}
 @media(max-width:840px){.quadrant{grid-template-columns:repeat(4,minmax(44px,1fr))}}
 @media(max-width:420px){.arch{gap:5px}.quadrant{gap:2px}.shell{padding-left:10px;padding-right:10px}section{padding:8px}}
 @media(max-width:390px){.arch{grid-template-columns:1fr}.quadrant{grid-template-columns:repeat(4,minmax(44px,1fr))}}
+.form-state{font-weight:650}
+.form-issues{color:#851d1d;white-space:pre-wrap;overflow-wrap:anywhere}
+.form-issues:empty{display:none}
+#update-status:not([hidden]){margin:12px 0;padding:12px;background:#e5edf2;border-radius:8px}

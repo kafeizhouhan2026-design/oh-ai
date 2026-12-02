@@ -603,7 +603,33 @@
               "space",
               "status"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE",
+                        "NORMAL"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "type": {
+                      "const": "UNKNOWN"
+                    }
+                  }
+                }
+              }
+            ]
           },
           "allOf": [
             {
@@ -2510,6 +2536,262 @@
               }
             ],
             "title": "独立牙髓及根尖检查"
+          },
+          "history": {
+            "type": "object",
+            "title": "历史病史（与当前检查分开）",
+            "additionalProperties": false,
+            "properties": {
+              "caries": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ],
+                    "description": "龋病检查状态"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "PIT_FISSURE",
+                      "SMOOTH",
+                      "ROOT",
+                      "RECURRENT",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "severity": {
+                    "type": "string",
+                    "enum": [
+                      "INITIAL",
+                      "MODERATE",
+                      "DEEP",
+                      "NOT_APPLICABLE"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "status"
+                ],
+                "title": "历史龋病记录"
+              },
+              "pulp_exam": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "cold_response": {
+                    "type": "string",
+                    "enum": [
+                      "NORMAL",
+                      "REDUCED",
+                      "LINGERING",
+                      "NO_RESPONSE",
+                      "NOT_TESTED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "electric_response": {
+                    "type": "string",
+                    "enum": [
+                      "RESPONSE",
+                      "NO_RESPONSE",
+                      "NOT_TESTED",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "percussion": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "palpation": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "required": [
+                        "status"
+                      ],
+                      "properties": {
+                        "status": {
+                          "const": "NOT_TESTED"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "cold_response": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "electric_response": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "percussion": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "palpation": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "required": [
+                        "status"
+                      ],
+                      "properties": {
+                        "status": {
+                          "const": "UNKNOWN"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "cold_response": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "electric_response": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "percussion": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "palpation": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "required": [
+                        "status"
+                      ],
+                      "properties": {
+                        "status": {
+                          "const": "NOT_APPLICABLE"
+                        }
+                      }
+                    },
+                    "then": {
+                      "properties": {
+                        "cold_response": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "electric_response": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "percussion": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "palpation": {
+                          "type": "string",
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ],
+                "title": "历史牙髓记录"
+              },
+              "notes": {
+                "type": "string",
+                "title": "历史病史备注",
+                "minLength": 1
+              }
+            }
           }
         },
         "allOf": [
@@ -2529,18 +2811,6 @@
                 "surfaces": {
                   "maxItems": 0
                 },
-                "pulp_exam": {
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "enum": [
-                        "NOT_TESTED",
-                        "UNKNOWN",
-                        "NOT_APPLICABLE"
-                      ]
-                    }
-                  }
-                },
                 "findings": {
                   "properties": {
                     "periodontal": {
@@ -2559,6 +2829,23 @@
                             "UNKNOWN",
                             "NOT_TESTED"
                           ]
+                        }
+                      }
+                    },
+                    "caries": {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "NOT_TESTED",
+                            "UNKNOWN",
+                            "NOT_APPLICABLE"
+                          ]
+                        },
+                        "type": {
+                          "const": "NOT_APPLICABLE"
+                        },
+                        "severity": {
+                          "const": "NOT_APPLICABLE"
                         }
                       }
                     }
@@ -2611,6 +2898,41 @@
                         ]
                       }
                     }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "tooth_status"
+              ],
+              "properties": {
+                "tooth_status": {
+                  "enum": [
+                    "MISSING",
+                    "IMPLANT"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "pulp_exam": {
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "NOT_TESTED",
+                        "UNKNOWN",
+                        "NOT_APPLICABLE"
+                      ]
+                    },
+                    "cold_response": false,
+                    "electric_response": false,
+                    "percussion": false,
+                    "palpation": false,
+                    "notes": false
                   }
                 }
               }

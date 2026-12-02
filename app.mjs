@@ -1,5 +1,6 @@
 import { blank, button, field, node, objectFields } from './fields.mjs';
 import { CaseRepository, legacyKey } from './repository.mjs';
+import { validate, validateCase } from './validation.mjs';
 import { newCase, upgrade01 } from './migration.mjs';
 
 const view = document.querySelector('#view');
@@ -11,8 +12,10 @@ let schema;
 let samples;
 let current;
 let persisted;
-let dirty = false;
+let baseline;
+const hasChanges = () => current != null && JSON.stringify(current) !== baseline;
 let busy = false;
+let busyWriting = false;
 
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const data = async url => {
@@ -34,10 +37,13 @@ function run(action) {
   };
 }
 function leave() {
-  return !dirty || confirm('当前病例有未保存内容。继续离开？');
+  return !busyWriting && (!hasChanges() || confirm('当前病例有未保存内容。继续离开？可取消并保存草稿。'));
 }
 window.addEventListener('beforeunload', event => {
-  if (dirty) event.preventDefault();
+  if (hasChanges() || busyWriting) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
 });
 function download(name, contents) {
   const url = URL.createObjectURL(new Blob([contents], { type: 'application/json' }));
@@ -72,7 +78,7 @@ async function fresh(patient) {
 async function list() {
   const records = await repo.list();
   current = persisted = null;
-  dirty = false;
+  baseline = undefined;
   const panel = section('已保存病例');
   const search = node('label', undefined, 'field');
   const id = node('input');
@@ -113,6 +119,36 @@ async function list() {
     group.append(actions);
     panel.append(group);
   }
+  const drafts = section('本机草稿');
+  for (const draft of await repo.listDrafts()) {
+    const row = node('div', undefined, 'actions');
+    row.append(button('继续草稿 ' + draft.record.case_no, () =>
+      openCase(draft.record, draft.original, draft.key)),
+    button('删除草稿 ' + draft.record.case_no, run(async () => {
+      if (!confirm('删除此草稿？')) return;
+      await repo.removeDraft(draft.key);
+      await list();
+    })));
+    drafts.append(row);
+  }
+  const imports = section('导入虚构 V1.2 JSON');
+  const file = node('input');
+  file.type = 'file';
+  file.accept = '.json,application/json';
+  const label = node('label', '选择仅含虚构病例的 JSON 文件');
+  label.append(file);
+  file.onchange = run(async () => {
+    const selected = file.files[0];
+    file.value = '';
+    if (!selected || !confirm('确认此文件只包含虚构病例及合成影像？')) return;
+    if (selected.size > 10 * 1024 * 1024) throw new Error('导入文件须小于或等于 10 MB');
+    const input = JSON.parse(await selected.text());
+    await repo.importCases(input);
+    await list();
+    message('模拟病例导入完成');
+  });
+  imports.append(label);
+
   const demo = section('交接包模拟病例');
   const demos = node('div', undefined, 'actions');
   demo.append(button('显示 10 例模拟病例', run(async () => {
@@ -143,7 +179,7 @@ async function list() {
       }
     } catch (error) { legacy.append(node('p', error.message)); }
   } else if (raw === null) legacy.append(node('p', '此浏览器暂无 V0.1 数据。'));
-  view.replaceChildren(panel, demo, legacy);
+  view.replaceChildren(panel, drafts, imports, demo, legacy);
 }
 
 function toothChart(record, rule) {
@@ -187,14 +223,36 @@ function toothChart(record, rule) {
     if (!tooth) {
       editor.append(button('开始记录牙位 ' + selected, () => {
         record.teeth.push({ ...blank(rule), fdi_number: selected });
-        dirty = true;
         renderMap();
         renderEditor();
         editor.querySelector('select')?.focus();
       }));
       return;
     }
-    editor.append(objectFields(rule, tooth, { path: 'teeth.' + selected, omit: ['fdi_number','surfaces'] }));
+    const toothFields = objectFields(rule, tooth, { path: 'teeth.' + selected, omit: ['fdi_number','surfaces'] });
+    editor.append(toothFields);
+    const canArchive = () => [
+      ['caries', tooth.tooth_status === 'MISSING' && tooth.findings.caries, tooth.findings],
+      ['pulp_exam', ['MISSING', 'IMPLANT'].includes(tooth.tooth_status) && tooth.pulp_exam, tooth],
+    ].filter(([, record]) => record);
+    const archive = button('将原龋病或牙髓记录移至历史病史', () => {
+      const entries = canArchive();
+      if (entries.some(([name]) => tooth.history?.[name])) {
+        message('已有同类历史记录。请先核对，并用历史病史备注保留旧内容。', true);
+        return;
+      }
+      if (!entries.length || !confirm('将原记录移入历史病史，保留原值？')) return;
+      const history = tooth.history ??= {};
+      for (const [name, record, container] of entries) {
+        history[name] = record;
+        delete container[name];
+      }
+      renderEditor();
+      editor.querySelector('select')?.focus();
+    });
+    archive.hidden = !canArchive().length;
+    toothFields.addEventListener('change', () => { archive.hidden = !canArchive().length; });
+    editor.append(archive);
     const surface = rule.properties.surfaces.items;
     const schemaCodes = surface.properties.surface_code.enum;
     const validCodes = schemaCodes.filter(code => /[1-3]$/.test(selected) ? code !== 'O' : code !== 'I');
@@ -207,7 +265,6 @@ function toothChart(record, rule) {
         const items = tooth.surfaces ??= [];
         if (!items.some(item => item.surface_code === code)) {
           items.push({ surface_code: code, surface_status: 'NOT_TESTED', surface_findings: [] });
-          dirty = true;
           renderEditor();
         }
         editor.querySelector('[data-path="teeth.' + selected + '.surfaces.' + code + '.surface_status"]')?.focus();
@@ -222,8 +279,7 @@ function toothChart(record, rule) {
         objectFields(surface, item, { path: 'teeth.' + selected + '.surfaces.' + item.surface_code, readOnly: ['surface_code'], omit: ['surface_code'] }),
         button('移除此牙面', () => {
           tooth.surfaces = tooth.surfaces.filter(candidate => candidate !== item);
-          dirty = true;
-          renderEditor();
+            renderEditor();
           editor.querySelector('.surface-buttons button')?.focus();
         }));
       surfacePanel.append(card);
@@ -231,7 +287,6 @@ function toothChart(record, rule) {
     editor.append(surfacePanel, button('移除此牙位记录', () => {
       if (!confirm('移除牙位 ' + selected + ' 的全部记录？')) return;
       record.teeth = record.teeth.filter(item => item !== tooth);
-      dirty = true;
       renderMap();
       renderEditor();
       editor.querySelector('button')?.focus();
@@ -266,7 +321,6 @@ function images(oral) {
   };
   const attach = () => {
     oral.imaging_image_ref = imageName;
-    dirty = true;
     draw();
     message('已关联合成影像，保存病例以保留引用。');
   };
@@ -285,22 +339,32 @@ function images(oral) {
   file.disabled = false;
   panel.append(label, button('关联内置合成影像', attach), button('移除影像引用', () => {
     delete oral.imaging_image_ref;
-    dirty = true;
     draw();
   }), preview);
   draw();
   return panel;
 }
 
-function openCase(record, original) {
+function openCase(record, original, draftKey = crypto.randomUUID()) {
   current = structuredClone(record);
   persisted = original;
-  dirty = false;
+  baseline = JSON.stringify(current);
   const model = current;
   const props = schema.properties;
   const form = node('form');
   form.noValidate = true;
-  form.addEventListener('input', () => { dirty = true; });
+  const editState = node('p', undefined, 'form-state');
+  editState.setAttribute('role', 'status');
+  const checks = node('p', undefined, 'form-issues');
+  checks.setAttribute('aria-live', 'polite');
+  const refreshEditState = () => {
+    editState.textContent = hasChanges() ? '有未保存内容' : '无未保存更改';
+    const errors = validate(schema, model, '$', true);
+    checks.textContent = errors.join('\n');
+  };
+  for (const event of ['input', 'change', 'click']) {
+    form.addEventListener(event, () => queueMicrotask(refreshEditState));
+  }
   const base = section('模拟病例 ' + model.case_no);
   base.append(objectFields(schema, model, {
     omit: ['schema_version','patient','oral_exam','teeth','follow_ups','legacy_v0_1','case_status'],
@@ -323,29 +387,51 @@ function openCase(record, original) {
       download('ohai-v0.1-' + model.case_no + '.json', JSON.stringify(model.legacy_v0_1, null, 2))));
     form.append(legacy);
   }
+  const controls = node('div', undefined, 'actions');
   const submit = node('button', '保存模拟病例');
-  form.append(submit);
+  controls.append(submit, button('保存草稿', run(async () => {
+    busyWriting = true;
+    try {
+      const snapshot = await repo.saveDraft(model, original, draftKey);
+      baseline = JSON.stringify(snapshot);
+      refreshEditState();
+      message('草稿已保存至本机');
+    } finally {
+      busyWriting = false;
+    }
+  })));
+  form.prepend(editState, checks);
+  form.append(controls);
   form.onsubmit = event => {
     event.preventDefault();
     run(async () => {
+      const errors = validateCase(schema, model);
+      if (errors.length) throw new Error(errors.join('\n'));
+      busyWriting = true;
+      form.inert = true;
       try {
-        await repo.save(model, original);
+        await repo.save(model, original, draftKey);
       } catch (error) {
         if (!original && error.name === 'ConstraintError' && !model.legacy_v0_1 && model.case_status === 'DRAFT') {
           const next = await nextCaseNo(model.case_no.slice(5, 9) + '-' + model.case_no.slice(9, 11) + '-' + model.case_no.slice(11, 13));
           const updated = { ...model, case_no: next };
-          openCase(updated);
-          dirty = true;
-          message('另一页面已占用原病例编号。已重新分配 ' + next + '，请核对并保存。', true);
+          openCase(updated, undefined, draftKey);
+          baseline = null;
+            message('另一页面已占用原病例编号。已重新分配 ' + next + '，请核对并保存。', true);
           return;
         }
         throw error;
+      } finally {
+        form.inert = false;
+        busyWriting = false;
       }
+      baseline = JSON.stringify(model);
       await list();
       message('已保存 ' + model.case_no);
     })();
   };
   view.replaceChildren(form);
+  refreshEditState();
   message('');
 }
 
@@ -360,7 +446,7 @@ try {
   document.querySelector('#export').onclick = run(async () => {
     if (current) {
       if (!persisted) throw new Error('请先保存病例，再导出 JSON');
-      if (dirty && !confirm('导出上次保存的版本？')) return;
+      if (hasChanges() && !confirm('导出上次保存的版本？')) return;
       download(persisted.case_no + '.json', await repo.exportJSON(persisted.case_no));
     } else {
       const records = await repo.list();
@@ -375,7 +461,22 @@ try {
   message('无法启动病例采集 · ' + error.message, true);
 }
 if ('serviceWorker' in navigator && window.isSecureContext) {
-  navigator.serviceWorker.register('./sw.js').catch(error => {
+  const updates = document.querySelector('#update-status');
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(registration => {
+    const indicateWaiting = () => {
+      if (!registration.waiting || !navigator.serviceWorker.controller) return;
+      updates.textContent = '新版已缓存。请先保存病例或草稿，关闭此应用的所有标签页及已安装窗口，再重新打开。';
+      updates.hidden = false;
+    };
+    const watch = worker => worker?.addEventListener('statechange', indicateWaiting);
+    registration.addEventListener('updatefound', () => watch(registration.installing));
+    watch(registration.installing);
+    indicateWaiting();
+    registration.update().catch(error => console.warn('OH-AI update check failed', error));
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) registration.update().catch(error => console.warn('OH-AI update check failed', error));
+    });
+  }).catch(error => {
     console.warn('OH-AI offline registration failed', error);
   });
 }

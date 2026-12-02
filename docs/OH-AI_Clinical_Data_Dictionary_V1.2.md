@@ -332,3 +332,13 @@ Case (病例)
 跨字段规则由 Schema 检查重复 FDI、同牙重复牙面、重复邻接间隙、前牙与后牙可用牙面、缺失牙与牙髓/牙面/牙周位点记录的组合、未检查牙面的表现、检查状态与位点或牙髓结果的组合，以及 NONE 与其他最终诊断的互斥。应用另检查随访日期及序号顺序、保存后的编号不变和多标签页的陈旧写入。Schema 的格式校验需显式启用 Draft 2020-12 的日期格式检查。
 
 [Schema V1.2](../schemas/clinical_data_schema_v1.2.json) · [迁移说明](MIGRATION.md)
+
+## 十四、A06.1 条件校验补充
+
+| 适用场景 | 当前检查字段 | 合法取值与历史保留 |
+| --- | --- | --- |
+| 缺失牙位 `MISSING` | `teeth[].findings.caries` | 可省略，或仅记 `NOT_TESTED`、`UNKNOWN`、`NOT_APPLICABLE`。龋损类型与程度只能省略或标为 `NOT_APPLICABLE`。历史龋病另记录在 `teeth[].history.caries`。 |
+| 缺失牙位或种植体 `IMPLANT` | `teeth[].pulp_exam` | 可省略，或仅记录上述三种未确认状态。冷测、电测、叩诊、触诊及检查备注不出现在当前牙髓项。既往天然牙检查放在 `teeth[].history.pulp_exam`；历史背景可放在 `teeth[].history.notes`。 |
+| 邻接间隙 | `oral_exam.interproximal_food_impaction[].type` | 只有 `ABNORMAL` 可记录已确认的垂直、水平或混合型。其余状态可省略类型或填 `UNKNOWN`。 |
+
+五态各自保留，依次表示未检查、未知、不适用、正常、异常。缺项保持未记录，任何状态都不会被自动转为正常。历史项保留原记录的状态与数值，仅表示旧资料，无当前检查含义。上述条件用于表单反馈、Schema、正式保存和编辑、以及本地 V1.2 JSON 导入。草稿允许必填项尚未填齐，但已填写的临床组合仍须符合条件校验。

@@ -60,6 +60,22 @@ const baseURL = process.env.OHAI_TEST_URL || 'http://localhost:3000/';
         ['none mixed with a diagnosis', r => r.oral_exam.final_diagnosis.push('NONE')],
         ['image outside accepted convention', r => { r.oral_exam.imaging_image_ref = 'photo.png'; }],
         ['follow-up before visit', r => { r.follow_ups = [{ follow_up_no: 1, follow_up_date: '2025-01-01' }]; }],
+        ['missing tooth with current caries', r => {
+          r.teeth = [{ fdi_number: '16', tooth_status: 'MISSING', findings: { caries: { status: 'ABNORMAL' } } }];
+        }],
+        ['missing tooth with current pulp finding', r => {
+          r.teeth = [{ fdi_number: '16', tooth_status: 'MISSING', findings: {},
+            pulp_exam: { status: 'UNKNOWN', cold_response: 'UNKNOWN' } }];
+        }],
+        ['implant with current pulp finding', r => {
+          r.teeth = [{ fdi_number: '16', tooth_status: 'IMPLANT', findings: {},
+            pulp_exam: { status: 'ABNORMAL', cold_response: 'LINGERING' } }];
+        }],
+        ...['NOT_TESTED', 'UNKNOWN', 'NOT_APPLICABLE', 'NORMAL'].map(status => [
+          status + ' with confirmed impaction type', r => {
+            r.oral_exam.interproximal_food_impaction = [{ space: '16-17', status, type: 'VERTICAL' }];
+          },
+        ]),
       ];
       for (const [label, mutate] of bad) {
         const current = await reopened.get(cases[0].case_no);
@@ -68,6 +84,14 @@ const baseURL = process.env.OHAI_TEST_URL || 'http://localhost:3000/';
         if (!validateCase(schema, record).length) throw Error('Unexpectedly valid: ' + label);
         if (await reopened.save(record, current).then(() => true, () => false)) throw Error('Saved invalid: ' + label);
         if (!same(await reopened.get(current.case_no), current)) throw Error('Rejected save mutated record');
+        record.case_no = 'OHAI-20261201-997';
+        record.encounter_id = 'invalid-' + crypto.randomUUID();
+        if (await reopened.importCases(record).then(() => true, () => false)) throw Error('Imported invalid: ' + label);
+        if (label.includes('current') || label.includes('confirmed impaction')) {
+          if (await reopened.saveDraft(record, undefined, 'invalid').then(() => true, () => false)) {
+            throw Error('Draft accepted a contradictory result: ' + label);
+          }
+        }
       }
       const first = await reopened.get(cases[0].case_no);
       const duplicateEncounter = { ...first, case_no: 'OHAI-20261201-999' };
@@ -116,6 +140,13 @@ const baseURL = process.env.OHAI_TEST_URL || 'http://localhost:3000/';
       if (!same(JSON.parse(await reopened.exportJSON(related.case_no)), { ...related, case_status: 'SAVED' })) {
         throw Error('V1.2 field or related encounter roundtrip mismatch');
       }
+      const imported = { ...first, case_no: 'OHAI-20261201-996', encounter_id: 'imported-test' };
+      if (await reopened.importCases([imported, first]).then(() => true, () => false)) {
+        throw Error('Duplicate import unexpectedly succeeded');
+      }
+      if (await reopened.get(imported.case_no)) throw Error('Duplicate import partially written');
+      await reopened.importCases(imported);
+      if (!same(await reopened.get(imported.case_no), imported)) throw Error('Import roundtrip mismatch');
       reopened.db.close();
       return { cases: cases.length, invalid: bad.length, conflicts: 4, extendedCase: 1 };
     }, { cases });
@@ -182,13 +213,57 @@ const baseURL = process.env.OHAI_TEST_URL || 'http://localhost:3000/';
     assert.equal(await field('case_no').inputValue(), cases[0].case_no);
     await click('保存模拟病例');
     await page.getByText('已保存 ' + cases[0].case_no, { exact: true }).waitFor();
+    await click('新建病例');
+    const draftNo = await field('case_no').inputValue();
+    await click('添加医生病因假设');
+    await page.getByText('有未保存内容', { exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => {
+      const event = new Event('beforeunload', { cancelable: true });
+      window.dispatchEvent(event);
+      return event.defaultPrevented;
+    }), true);
+    const warning = page.waitForEvent('dialog');
+    const leaving = click('病例列表');
+    const confirmLeave = await warning;
+    assert.match(confirmLeave.message(), /未保存内容/);
+    await confirmLeave.dismiss();
+    await leaving;
+    await click('保存草稿');
+    await page.getByText('草稿已保存至本机', { exact: true }).waitFor();
+    await page.reload();
+    await click('继续草稿 ' + draftNo);
+    await field('oral_exam.etiology_hypothesis[0].hypothesis').fill('虚构假设');
+    await field('oral_exam.etiology_hypothesis[0].basis').fill('虚构依据');
+    await page.locator('[data-fdi="16"]').click();
+    await click('开始记录牙位 16');
+    await field('teeth.16.tooth_status').selectOption('MISSING');
+    await page.getByRole('checkbox', { name: '记录龋病', exact: true }).check();
+    await field('teeth.16.findings.caries.status').selectOption('ABNORMAL');
+    await page.locator('.form-issues').getByText(/findings.caries.status/).waitFor();
+    await click('保存模拟病例');
+    await page.locator('#status.error').getByText(/findings.caries.status/).waitFor();
+    page.once('dialog', dialog => dialog.accept());
+    await click('将原龋病或牙髓记录移至历史病史');
+    assert.equal(await field('teeth.16.history.caries.status').inputValue(), 'ABNORMAL');
+    await click('保存模拟病例');
+    await page.getByText('已保存 ' + draftNo, { exact: true }).waitFor();
+    assert.equal(await page.getByRole('button', { name: '继续草稿 ' + draftNo, exact: true }).count(), 0);
+
+    const syntheticImport = { ...cases[1], case_no: 'OHAI-20261201-950', encounter_id: 'ui-import-test' };
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('input[type=file]').setInputFiles({
+      name: 'mock.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(syntheticImport)),
+    });
+    await page.getByText('模拟病例导入完成', { exact: true }).waitFor();
+    await page.getByRole('button', { name: '编辑 ' + syntheticImport.case_no }).waitFor();
+
     await page.waitForFunction(() => navigator.serviceWorker.controller);
     await context.setOffline(true);
     await page.reload();
     await click('编辑 ' + caseNo);
     assert.equal(await field('oral_exam.objective_findings').inputValue(), '虚构编辑结果');
     assert.deepEqual(pageErrors, []);
-    console.log('Chromium UI: FDI, multifinding, images, download, migration, 5 viewport sizes, offline reload passed');
+    console.log('Chromium UI: FDI, multifinding, images, download, migration, 5 viewport sizes, draft warning/restore, UI validation, import and offline reload passed');
   } finally {
     await browser.close();
   }

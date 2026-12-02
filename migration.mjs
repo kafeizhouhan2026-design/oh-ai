@@ -17,6 +17,11 @@ export function upgrade11(original, patientId) {
     record.oral_exam.imaging_image_ref = 'MOCK_IMG_HANDOFF.png';
   }
   for (const tooth of record.teeth) {
+    // V1.1 findings at missing positions are legacy observations, not a current natural-tooth exam.
+    if (tooth.tooth_status === 'MISSING' && tooth.findings.caries) {
+      tooth.history = { caries: tooth.findings.caries };
+      delete tooth.findings.caries;
+    }
     const wear = tooth.findings.tooth_wear;
     if (wear?.type) {
       if (wear.type === 'WEDGE') wear.manifestations = ['WEDGE'];

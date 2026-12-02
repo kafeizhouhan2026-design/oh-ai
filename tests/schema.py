@@ -44,5 +44,31 @@ invalid.append(record)
 record = deepcopy(sample)
 del record["encounter_id"]
 invalid.append(record)
+for status, fields in (
+    ("MISSING", {"findings": {"caries": {"status": "ABNORMAL"}}}),
+    ("MISSING", {"pulp_exam": {"status": "UNKNOWN", "cold_response": "UNKNOWN"}}),
+    ("IMPLANT", {"pulp_exam": {"status": "ABNORMAL", "cold_response": "LINGERING"}}),
+):
+    record = deepcopy(sample)
+    record["teeth"] = [{"fdi_number": "16", "tooth_status": status, "findings": {}, **fields}]
+    invalid.append(record)
+
+for status in ("NOT_TESTED", "UNKNOWN", "NOT_APPLICABLE", "NORMAL"):
+    record = deepcopy(sample)
+    record["oral_exam"]["interproximal_food_impaction"] = [
+        {"space": "16-17", "status": status, "type": "VERTICAL"}
+    ]
+    invalid.append(record)
+
+historical = deepcopy(sample)
+historical["teeth"] = [{
+    "fdi_number": "16",
+    "tooth_status": "MISSING",
+    "findings": {"caries": {"status": "NOT_APPLICABLE"}},
+    "history": {"caries": {"status": "ABNORMAL"}, "pulp_exam": {
+        "status": "ABNORMAL", "cold_response": "LINGERING"
+    }},
+}]
+validator.validate(historical)
 assert all(not validator.is_valid(record) for record in invalid)
 print(f"V1.2: {len(invalid)} independent invalid records rejected")
