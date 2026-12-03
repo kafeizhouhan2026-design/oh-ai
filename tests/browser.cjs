@@ -88,8 +88,10 @@ const baseURL = process.env.OHAI_TEST_URL || 'http://localhost:3000/';
         record.encounter_id = 'invalid-' + crypto.randomUUID();
         if (await reopened.importCases(record).then(() => true, () => false)) throw Error('Imported invalid: ' + label);
         if (label.includes('current') || label.includes('confirmed impaction')) {
-          if (await reopened.saveDraft(record, undefined, 'invalid').then(() => true, () => false)) {
-            throw Error('Draft accepted a contradictory result: ' + label);
+          const snapshot = await reopened.saveDraft(record, current, 'invalid');
+          const draft = (await reopened.listDrafts()).find(item => item.key === 'invalid');
+          if (!same(snapshot, record) || !same(draft.record, record) || !same(draft.original, current)) {
+            throw Error('Draft changed uncorrected data: ' + label);
           }
         }
       }
@@ -239,9 +241,9 @@ const baseURL = process.env.OHAI_TEST_URL || 'http://localhost:3000/';
     await field('teeth.16.tooth_status').selectOption('MISSING');
     await page.getByRole('checkbox', { name: '记录龋病', exact: true }).check();
     await field('teeth.16.findings.caries.status').selectOption('ABNORMAL');
-    await page.locator('.form-issues').getByText(/findings.caries.status/).waitFor();
+    await page.locator('[data-path="teeth.16.findings.caries.status"][aria-invalid=true]').waitFor();
     await click('保存模拟病例');
-    await page.locator('#status.error').getByText(/findings.caries.status/).waitFor();
+    await page.locator('.form-issues').getByRole('button', { name: /16 号牙.*龋病.*检查状态/ }).waitFor();
     page.once('dialog', dialog => dialog.accept());
     await click('将原龋病或牙髓记录移至历史病史');
     assert.equal(await field('teeth.16.history.caries.status').inputValue(), 'ABNORMAL');

@@ -1,4 +1,4 @@
-# OH-AI V0.2 模拟病例采集
+# OH-AI V0.2.1 模拟病例采集
 
 口腔专科病例采集 PWA。仅限虚构病例和项目随附的合成影像。病例保存在当前浏览器的 IndexedDB。
 
@@ -15,13 +15,18 @@
 node tests/upgrade.mjs
 python tests/schema.py
 node tests/browser.cjs
+node tests/issues.cjs
 ```
 
 Python 测试依赖 `jsonschema`。浏览器测试依赖 Playwright 和 Chromium。可用 `OHAI_PLAYWRIGHT` 指定模块路径，`OHAI_CHROMIUM` 指定 Chromium 二进制，`OHAI_TEST_URL` 指定测试地址。
 
+### 保存与问题定位
+
+底部操作栏随表单滚动常驻。保存病例时，系统展开第一个待修正字段所在模块。点击操作栏的问题清单可定位到字段、牙位、牙面或牙周位点。待修正问题阻止保存病例，待核实提醒由医生结合检查复核。未检查状态可照常记录。
+
 ### 草稿与离线更新
 
-「保存草稿」可保留未填写完的病例，回到病例列表后可继续。私用浏览器的草稿、病例和 V0.1 历史数据均独立留存。导入功能只用于虚构 V1.2 JSON。
+「保存草稿」可保留未填写完或有待修正问题的录入，回到病例列表后可继续。私用浏览器的草稿、病例和 V0.1 历史数据均独立留存。导入功能只用于虚构 V1.2 JSON。
 
 每次改动 PWA 预缓存资源后运行 `node tests/cache.mjs`，将生成的 Worker 与资源一并提交。发布前运行 `node tests/cache.mjs --check` 和 `node tests/pwa.cjs`。有新版本等待时，请先保存病例或草稿，关闭应用的所有标签页及已安装窗口，再重新打开。由 A04 版首次升级时，旧界面可能尚无更新提示，可以按相同步骤关闭并重开。
 
