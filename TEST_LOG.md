@@ -81,3 +81,10 @@
 | 兼容性待验证 | 实体 iPad Safari 和主屏应用、Android Chrome/WebView、Windows Chrome/Edge，以及正式 GitHub Pages 均待验证。上述 Linux 测试使用模拟视口和触摸事件。 |
 
 复测命令为 `node tests/issues.cjs`、`node tests/browser.cjs`、`node tests/pwa.cjs`、`node tests/cache.mjs --check`、`node tests/upgrade.mjs` 和 `python tests/schema.py`。定位用例也可设置 `OHAI_ENGINE=webkit` 运行。
+
+## A08.1 V0.2.2 病例列表导航
+
+- 已在旧 V0.2.1 测试站文件上复现：有多条病例时从表单底部保存，列表已渲染，但焦点落回 body，滚动位置仍为 1117 CSS px，列表标题位于视口上方。旧逻辑还会在草稿读取及列表渲染完成前清空编辑状态；读取失败时已提交的病例可能仍显示为未保存。
+- 修复后，列表切换主动定位和聚焦标题、标记当前导航；底栏提供返回入口。读取成功并渲染后才切换状态。若保存成功后列表读取失败，保留已保存身份、允许导出并显示重试提示。
+- Linux Chromium 与 WebKit 触摸模拟均通过列表打开、按编号读取、草稿恢复、模拟读取异常、重新编辑保存和 JSON 下载。Chromium 原有 10/10 虚构病例、24 项非法记录、4 类写入冲突、错误定位及 PWA 升级离线回归通过。独立 Schema 检查两版各 10 例及 13 项非法输入通过。
+- Schema V1.2、IndexedDB 版本和病例存储结构保持原样。实体 iPad 对新版的复测待验证。

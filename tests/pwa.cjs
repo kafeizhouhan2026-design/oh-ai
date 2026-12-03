@@ -10,7 +10,7 @@ const root = path.join(__dirname, '..');
 const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const digest = value => 'sha256-' + createHash('sha256').update(value).digest('base64');
-const nextHTML = html.replace('V0.2.1</span>', 'V0.2 test release</span>');
+const nextHTML = html.replace('V0.2.2</span>', 'V0.2 test release</span>');
 const nextWorker = worker.replace(digest(html), digest(nextHTML))
   .replace(/const RELEASE = '[^']+';/, "const RELEASE = 'test-release-next';");
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript',
@@ -91,12 +91,12 @@ const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
       return failedInstall;
     });
     assert.equal(await page.locator('#update-status').isVisible(), false);
-    assert.equal(await page.locator('h1 span').textContent(), 'V0.2.1');
+    assert.equal(await page.locator('h1 span').textContent(), 'V0.2.2');
 
     revision = { worker: nextWorker + '\n// retry of staged release\n', html: nextHTML };
     await page.evaluate(async () => (await navigator.serviceWorker.ready).update());
     await page.getByText(/新版已缓存/).waitFor();
-    assert.equal(await page.locator('h1 span').textContent(), 'V0.2.1');
+    assert.equal(await page.locator('h1 span').textContent(), 'V0.2.2');
     const asset = await page.evaluate(() => fetch('./index.html').then(response => response.text()));
     assert.equal(asset.includes('test release'), false);
     await page.close();
