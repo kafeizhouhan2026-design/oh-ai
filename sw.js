@@ -1,5 +1,5 @@
 // Run node tests/cache.mjs after any precached asset changes.
-const RELEASE = '4aad94180fcb48549c78';
+const RELEASE = '1c9f820ca065ea2f2f83';
 const ASSETS = {
   './index.html': 'sha256-HzJ0+9F9Au5IMo5o5Lk6gTg7GXMTOXHU+sv7TK61KS4=',
   './manifest.json': 'sha256-zjbmk7jiD53XdhjzrzL78xGJCGYPhY6K7Zziu70HqIo=',
@@ -8,7 +8,7 @@ const ASSETS = {
   './fields.mjs': 'sha256-O09zoscMMR7L8dGhcr/GupPUsHixOZzIv+yZKpLmooQ=',
   './repository.mjs': 'sha256-Ia1/v/bWFNLC3PRdhgJyPB+lH0V6f8K3guTj7MtE7Mw=',
   './migration.mjs': 'sha256-yxqjIELm/4NZSYNbTZtge9T9dE983Gqf3ywRUFmITYY=',
-  './validation.mjs': 'sha256-zMfHz4dl5uXjkJgWdzuocI4nP6WfDlRnZ1JHbAnIZzc=',
+  './validation.mjs': 'sha256-jSslBBgafrkDojKNwe99NHnSnufewANhXm4piAbvPr8=',
   './schemas/clinical_data_schema_v1.2.json': 'sha256-zp/2quz1Hv6hNFSeVxBbu+W5DIagxgSp29u2ReHfHSE=',
   './fixtures/mock_cases_v1.2.json': 'sha256-57SgLX3UENSnMJKoDs1Pvxu3S+Jcitqq3/zhqrEIJIo=',
   './assets/icon-192.png': 'sha256-Hv4Zz3r1oCM7MdoYvU+nthxr81DEZs2iVX9oVD06inc=',

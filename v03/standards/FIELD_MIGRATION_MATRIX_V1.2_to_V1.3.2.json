@@ -1,0 +1,255 @@
+{
+  "executed_at": "2026-12-07T16:25:35.930593",
+  "zip_sha256": "fa2859f5aaa60e36217db23f29afa7b0a005c9d64a1d43578fc3f7ecea6539be",
+  "baseline_zip_name": "OH-AI-V0.2.2-Baseline.zip",
+  "source_commit": "7f549f935aa6ad7c4806812b2f861bd707a3ec52",
+  "deployment_commit": "9e74483acd40b2742137c8c4565a8b0c4c620544",
+  "v12_schema_paths": 171,
+  "v132_schema_paths": 573,
+  "mapping_rows": 664,
+  "schema_errors": 0,
+  "clinical_leaves_expected": 412,
+  "clinical_leaves_matched": 412,
+  "clinical_leaves_exactly_preserved": 403,
+  "clinical_leaves_intentional_semantic_conversions": 9,
+  "clinical_leaves_unexplained_changes": 0,
+  "all_ids_stable": true,
+  "all_fdi_stable": true,
+  "all_surfaces_stable": true,
+  "all_periodontal_summaries_retained": true,
+  "all_imaging_refs_stable": true,
+  "all_follow_up_counts_stable": true,
+  "cases": [
+    {
+      "case_no": "OHAI-20261201-001",
+      "schema_errors": 0,
+      "migration_notes": 13,
+      "clinical_leaves_expected": 40,
+      "clinical_leaves_matched": 40,
+      "mismatches": [
+        {
+          "path": "patient.saliva.xerostomia",
+          "target": "patient.saliva.xerostomia",
+          "source": "false",
+          "target_value": "UNKNOWN",
+          "classification": "INTENTIONAL_SEMANTIC_CONVERSION",
+          "reason": "V1.2 布尔原值语义不明；false→UNKNOWN，true→ABNORMAL 保守保留阳性；原值完整留存 source_archive 与 migration_notes"
+        }
+      ],
+      "ids_stable": true,
+      "fdi_stable": true,
+      "surfaces_stable": true,
+      "periodontal_summary_retained": true,
+      "imaging_ref_stable": true,
+      "follow_up_count_stable": true,
+      "source_archive_sha256": "e7b4a02d7dd410d4a73092a80ecd4fbf1bb74be25c8adaaadffce1aab108248a"
+    },
+    {
+      "case_no": "OHAI-20261201-002",
+      "schema_errors": 0,
+      "migration_notes": 12,
+      "clinical_leaves_expected": 40,
+      "clinical_leaves_matched": 40,
+      "mismatches": [
+        {
+          "path": "patient.saliva.xerostomia",
+          "target": "patient.saliva.xerostomia",
+          "source": "true",
+          "target_value": "ABNORMAL",
+          "classification": "INTENTIONAL_SEMANTIC_CONVERSION",
+          "reason": "V1.2 布尔原值语义不明；false→UNKNOWN，true→ABNORMAL 保守保留阳性；原值完整留存 source_archive 与 migration_notes"
+        }
+      ],
+      "ids_stable": true,
+      "fdi_stable": true,
+      "surfaces_stable": true,
+      "periodontal_summary_retained": true,
+      "imaging_ref_stable": true,
+      "follow_up_count_stable": true,
+      "source_archive_sha256": "e7b4a02d7dd410d4a73092a80ecd4fbf1bb74be25c8adaaadffce1aab108248a"
+    },
+    {
+      "case_no": "OHAI-20261201-003",
+      "schema_errors": 0,
+      "migration_notes": 12,
+      "clinical_leaves_expected": 40,
+      "clinical_leaves_matched": 40,
+      "mismatches": [
+        {
+          "path": "patient.saliva.xerostomia",
+          "target": "patient.saliva.xerostomia",
+          "source": "false",
+          "target_value": "UNKNOWN",
+          "classification": "INTENTIONAL_SEMANTIC_CONVERSION",
+          "reason": "V1.2 布尔原值语义不明；false→UNKNOWN，true→ABNORMAL 保守保留阳性；原值完整留存 source_archive 与 migration_notes"
+        }
+      ],
+      "ids_stable": true,
+      "fdi_stable": true,
+      "surfaces_stable": true,
+      "periodontal_summary_retained": true,
+      "imaging_ref_stable": true,
+      "follow_up_count_stable": true,
+      "source_archive_sha256": "e7b4a02d7dd410d4a73092a80ecd4fbf1bb74be25c8adaaadffce1aab108248a"
+    },
+    {
+      "case_no": "OHAI-20261201-004",
+      "schema_errors": 0,
+      "migration_notes": 14,
+      "clinical_leaves_expected": 44,
+      "clinical_leaves_matched": 44,
+      "mismatches": [
+        {
+          "path": "patient.saliva.xerostomia",
+          "target": "patient.saliva.xerostomia",
+          "source": "false",
+          "target_value": "UNKNOWN",
+          "classification": "INTENTIONAL_SEMANTIC_CONVERSION",
+          "reason": "V1.2 布尔原值语义不明；false→UNKNOWN，true→ABNORMAL 保守保留阳性；原值完整留存 source_archive 与 migration_notes"
+        }
+      ],
+      "ids_stable": true,
+      "fdi_stable": true,
+      "surfaces_stable": true,
+      "periodontal_summary_retained": true,
+      "imaging_ref_stable": true,
+      "follow_up_count_stable": true,
+      "source_archive_sha256": "e7b4a02d7dd410d4a73092a80ecd4fbf1bb74be25c8adaaadffce1aab108248a"
+    },
+    {
+      "case_no": "OHAI-20261201-005",
+      "schema_errors": 0,
+      "migration_notes": 16,
+      "clinical_leaves_expected": 44,
+      "clinical_leaves_matched": 44,
+      "mismatches": [
+        {
+          "path": "patient.saliva.xerostomia",
+          "target": "patient.saliva.xerostomia",
+          "source": "true",
+          "target_value": "ABNORMAL",
+          "classification": "INTENTIONAL_SEMANTIC_CONVERSION",
+          "reason": "V1.2 布尔原值语义不明；false→UNKNOWN，true→ABNORMAL 保守保留阳性；原值完整留存 source_archive 与 migration_notes"
+        }
+      ],
+      "ids_stable": true,
+      "fdi_stable": true,
+      "surfaces_stable": true,
+      "periodontal_summary_retained": true,
+      "imaging_ref_stable": true,
+      "follow_up_count_stable": true,
+      "source_archive_sha256": "e7b4a02d7dd410d4a73092a80ecd4fbf1bb74be25c8adaaadffce1aab108248a"
+    },
+    {
+      "case_no": "OHAI-20261201-006",
+      "schema_errors": 0,
+      "migration_notes": 19,
+      "clinical_leaves_expected": 45,
+      "clinical_leaves_matched": 45,
+      "mismatches": [
+        {
+          "path": "patient.saliva.xerostomia",
+          "target": "patient.saliva.xerostomia",
+          "source": "false",
+          "target_value": "UNKNOWN",
+          "classification": "INTENTIONAL_SEMANTIC_CONVERSION",
+          "reason": "V1.2 布尔原值语义不明；false→UNKNOWN，true→ABNORMAL 保守保留阳性；原值完整留存 source_archive 与 migration_notes"
+        }
+      ],
+      "ids_stable": true,
+      "fdi_stable": true,
+      "surfaces_stable": true,
+      "periodontal_summary_retained": true,
+      "imaging_ref_stable": true,
+      "follow_up_count_stable": true,
+      "source_archive_sha256": "e7b4a02d7dd410d4a73092a80ecd4fbf1bb74be25c8adaaadffce1aab108248a"
+    },
+    {
+      "case_no": "OHAI-20261201-007",
+      "schema_errors": 0,
+      "migration_notes": 11,
+      "clinical_leaves_expected": 39,
+      "clinical_leaves_matched": 39,
+      "mismatches": [
+        {
+          "path": "patient.saliva.xerostomia",
+          "target": "patient.saliva.xerostomia",
+          "source": "false",
+          "target_value": "UNKNOWN",
+          "classification": "INTENTIONAL_SEMANTIC_CONVERSION",
+          "reason": "V1.2 布尔原值语义不明；false→UNKNOWN，true→ABNORMAL 保守保留阳性；原值完整留存 source_archive 与 migration_notes"
+        }
+      ],
+      "ids_stable": true,
+      "fdi_stable": true,
+      "surfaces_stable": true,
+      "periodontal_summary_retained": true,
+      "imaging_ref_stable": true,
+      "follow_up_count_stable": true,
+      "source_archive_sha256": "e7b4a02d7dd410d4a73092a80ecd4fbf1bb74be25c8adaaadffce1aab108248a"
+    },
+    {
+      "case_no": "OHAI-20261201-008",
+      "schema_errors": 0,
+      "migration_notes": 12,
+      "clinical_leaves_expected": 39,
+      "clinical_leaves_matched": 39,
+      "mismatches": [],
+      "ids_stable": true,
+      "fdi_stable": true,
+      "surfaces_stable": true,
+      "periodontal_summary_retained": true,
+      "imaging_ref_stable": true,
+      "follow_up_count_stable": true,
+      "source_archive_sha256": "e7b4a02d7dd410d4a73092a80ecd4fbf1bb74be25c8adaaadffce1aab108248a"
+    },
+    {
+      "case_no": "OHAI-20261201-009",
+      "schema_errors": 0,
+      "migration_notes": 13,
+      "clinical_leaves_expected": 40,
+      "clinical_leaves_matched": 40,
+      "mismatches": [
+        {
+          "path": "patient.saliva.xerostomia",
+          "target": "patient.saliva.xerostomia",
+          "source": "false",
+          "target_value": "UNKNOWN",
+          "classification": "INTENTIONAL_SEMANTIC_CONVERSION",
+          "reason": "V1.2 布尔原值语义不明；false→UNKNOWN，true→ABNORMAL 保守保留阳性；原值完整留存 source_archive 与 migration_notes"
+        }
+      ],
+      "ids_stable": true,
+      "fdi_stable": true,
+      "surfaces_stable": true,
+      "periodontal_summary_retained": true,
+      "imaging_ref_stable": true,
+      "follow_up_count_stable": true,
+      "source_archive_sha256": "e7b4a02d7dd410d4a73092a80ecd4fbf1bb74be25c8adaaadffce1aab108248a"
+    },
+    {
+      "case_no": "OHAI-20261201-010",
+      "schema_errors": 0,
+      "migration_notes": 13,
+      "clinical_leaves_expected": 41,
+      "clinical_leaves_matched": 41,
+      "mismatches": [
+        {
+          "path": "patient.saliva.xerostomia",
+          "target": "patient.saliva.xerostomia",
+          "source": "false",
+          "target_value": "UNKNOWN",
+          "classification": "INTENTIONAL_SEMANTIC_CONVERSION",
+          "reason": "V1.2 布尔原值语义不明；false→UNKNOWN，true→ABNORMAL 保守保留阳性；原值完整留存 source_archive 与 migration_notes"
+        }
+      ],
+      "ids_stable": true,
+      "fdi_stable": true,
+      "surfaces_stable": true,
+      "periodontal_summary_retained": true,
+      "imaging_ref_stable": true,
+      "follow_up_count_stable": true,
+      "source_archive_sha256": "e7b4a02d7dd410d4a73092a80ecd4fbf1bb74be25c8adaaadffce1aab108248a"
+    }
+  ]
+}

@@ -35,3 +35,11 @@ Python 测试依赖 `jsonschema`。浏览器测试依赖 Playwright 和 Chromium
 私有预览从带 `oh-ai/index.html` 的归档目录运行 `python tools/preview.py --directory <归档目录>`。托管预览需绑定已配置的端口及监听地址。预览根路径和 `/oh-ai` 均转到 `/oh-ai/`。应用仍可直接从静态站点根目录启动，也可从 GitHub Pages 项目子路径启动。更新预缓存文件后运行 `node tests/cache.mjs`。
 
 可用 `OHAI_PREVIEW_URLS` 指定待验收的入口（以空格分隔），运行 `node tests/preview.cjs`。设置 `OHAI_ENGINE=webkit` 可使用 Playwright WebKit。该用例验证资源 MIME、iPad 尺寸和触摸、旋转后保留录入、保存草稿及资源故障提示。
+
+## V0.3 模拟测试
+
+开发分支 `dev/v0.3-handoff` 从 `7f549f9` 提取。启动静态服务后打开 `/v03/`；历史版本仍从原入口打开。V0.3 独立 IndexedDB 保存草稿和病例，既有 V0.2.2 存储可在原入口读取。仅使用虚构病例与合成影像。
+
+使用 `python v03/migrate.py --input <旧病例.json> --output <转换.json> --backup-dir <独立备份目录>` 运行原 R4 通用迁移程序的 A10 适配层。加 `--rollback` 并指定迁移文件为输入、新的恢复文件为输出，按原始摘要恢复字节。两条命令均拒绝覆盖。标准差量及人工验收见 [A10.1](v03/standards/A10.1.txt) 和 [验收清单](v03/ACCEPTANCE.txt)。
+
+测试入口为 `node tests/v03-rules.mjs`、`node tests/v03-boundaries.mjs`、`python tests/v03-migration.py`、`node tests/v03.cjs`。修改离线资源后运行 `node v03/cache.mjs`，共用资源改动时也运行 `node tests/cache.mjs`。

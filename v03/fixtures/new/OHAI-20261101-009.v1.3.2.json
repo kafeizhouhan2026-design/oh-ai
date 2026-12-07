@@ -1,0 +1,442 @@
+{
+  "schema_version": "1.3.2",
+  "case_no": "OHAI-20261109-009",
+  "visit_date": "2026-11-09",
+  "patient": {
+    "patient_id": "P-OHAI-20261109-009",
+    "patient_pseudonym": "MOCK_009",
+    "age_group": "40_49",
+    "sex": "UNKNOWN",
+    "systemic": {
+      "systemic_disease_history": [],
+      "diabetes_status": "UNKNOWN",
+      "hypertension": "UNKNOWN",
+      "autoimmune_disease": "UNKNOWN",
+      "osteoporosis": "UNKNOWN",
+      "medication_history": [],
+      "allergy_history": [],
+      "smoking_status": "UNKNOWN",
+      "alcohol_use": "UNKNOWN"
+    },
+    "diet": {
+      "sugar_intake_frequency": "UNKNOWN",
+      "acidic_drink_frequency": "UNKNOWN",
+      "acidic_food_frequency": "UNKNOWN",
+      "carbohydrate_snacking": "UNKNOWN",
+      "bedtime_snacking": "UNKNOWN",
+      "eating_pattern": "UNKNOWN",
+      "brushing_frequency": "UNKNOWN",
+      "brushing_method": "UNKNOWN",
+      "flossing": "UNKNOWN"
+    },
+    "reflux": {
+      "reflux_symptoms": [
+        "HEARTBURN"
+      ],
+      "reflux_frequency": "WEEKLY",
+      "reflux_timing": "NIGHT",
+      "reflux_duration": "GT_6M",
+      "reflux_management": "MEDICATION"
+    },
+    "sleep": {
+      "sleep_duration_hours": 6.0,
+      "sleep_quality": "POOR",
+      "bruxism": "SUSPECTED",
+      "sleep_bruxism": "SUSPECTED",
+      "daytime_clenching": "YES",
+      "mouth_breathing": "UNKNOWN",
+      "snoring": "UNKNOWN",
+      "sleep_apnea_risk": "UNKNOWN"
+    },
+    "psychology": {
+      "stress_level": "HIGH",
+      "anxiety": "YES",
+      "depression_screen": "UNKNOWN",
+      "oral_health_quality_of_life": "UNKNOWN",
+      "screening_tool": "GAD7",
+      "screening_result": "POSITIVE_MILD"
+    },
+    "patient_preferences": {
+      "treatment_expectation": "CONSERVATIVE",
+      "time_preference": "UNKNOWN",
+      "cost_sensitivity": "UNKNOWN",
+      "communication_style": "UNKNOWN",
+      "tooth_preservation_wish": "HIGH",
+      "chief_complaint_priority": [
+        "SENSITIVITY",
+        "PAIN"
+      ],
+      "treatment_burden_tolerance": "MEDIUM"
+    },
+    "saliva": {
+      "xerostomia": "ABNORMAL",
+      "unstimulated": {
+        "saliva_flow_rate": 0.2,
+        "saliva_ph": 5.8,
+        "buffering_capacity": "LOW",
+        "collection_condition": "MORNING_FASTING",
+        "collection_method": "SPITTING",
+        "collection_duration_min": 5,
+        "assay_delay_min": 15
+      },
+      "stimulated": {
+        "saliva_flow_rate": 0.6,
+        "saliva_ph": 6.2,
+        "buffering_capacity": "LOW",
+        "collection_condition": "MORNING_FASTING",
+        "collection_method": "SPITTING",
+        "collection_duration_min": 5,
+        "assay_delay_min": 10
+      }
+    }
+  },
+  "encounter": {
+    "encounter_id": "E-OHAI-20261109-009",
+    "visit_date": "2026-11-09",
+    "case_status": "SAVED",
+    "chief_complaint": [
+      "口干伴多发敏感"
+    ],
+    "objective_findings": "多发牙本质敏感，口干征象",
+    "clinical_diagnosis": [
+      "TOOTH_SENSITIVITY"
+    ],
+    "potential_etiology": [],
+    "etiology_hypothesis": [
+      {
+        "hypothesis": "口干可能加重牙本质敏感",
+        "basis": "口干征象 + 唾液流率低 + 多发敏感",
+        "verification_status": "UNVERIFIED_HYPOTHESIS",
+        "diagnostic_weight": null,
+        "etiology_category": "INDIVIDUAL_HYPOTHESIS",
+        "evidence": [
+          {
+            "evidence_type": "SUPPORTING",
+            "evidence_source": "INDIVIDUAL_EVIDENCE",
+            "source_ref": "patient.saliva.unstimulated.saliva_flow_rate",
+            "description": "非刺激流率 0.2 mL/min",
+            "evidence_id": "EV-OHAI-20261109-009-001",
+            "recorded_by": "CLINICIAN",
+            "recorded_at": "2026-12-07T00:00:00+00:00"
+          }
+        ],
+        "individual_evidence": [
+          {
+            "evidence_type": "SUPPORTING",
+            "evidence_source": "INDIVIDUAL_EVIDENCE",
+            "source_ref": "patient.saliva.unstimulated.saliva_flow_rate",
+            "description": "非刺激流率 0.2 mL/min",
+            "evidence_id": "EV-OHAI-20261109-009-002",
+            "recorded_by": "CLINICIAN",
+            "recorded_at": "2026-12-07T00:00:00+00:00"
+          }
+        ],
+        "population_evidence": [
+          {
+            "evidence_type": "SUPPORTING",
+            "evidence_source": "GROUP_EVIDENCE",
+            "source_ref": "SYNTHETIC:OHAI-20261109-009:EV-OHAI-20261109-009-003",
+            "description": "唾液流率与牙本质敏感关联（群体证据，待循证复核）",
+            "evidence_id": "EV-OHAI-20261109-009-003",
+            "recorded_by": "CLINICIAN",
+            "recorded_at": "2026-12-07T00:00:00+00:00"
+          }
+        ]
+      }
+    ],
+    "interventions": [],
+    "diagnosis_records": [
+      {
+        "diagnosis_id": "DX-OHAI-20261109-009-01",
+        "diagnosis": "TOOTH_SENSITIVITY",
+        "scope": "DENTITION",
+        "target_refs": [
+          "DENTITION"
+        ],
+        "evidence_refs": [],
+        "note": "V1.3.2 显式关联；虚构测试数据"
+      }
+    ]
+  },
+  "dentition": {
+    "dentition_overview": "",
+    "present_teeth_count": 32,
+    "occlusal_relationship": "NOT_TESTED",
+    "occlusal_contact_count": null,
+    "premature_contact": "NOT_TESTED",
+    "occlusal_interference": "NOT_TESTED",
+    "masticatory_function": "NOT_TESTED",
+    "bruxism": "UNKNOWN",
+    "tmj_symptoms": [],
+    "imaging_type": "NOT_TESTED",
+    "imaging_findings": "",
+    "imaging_image_ref": "",
+    "periodontal_bone_loss": "NOT_TESTED",
+    "periapical_lesion": "NOT_TESTED",
+    "crowding_by_arch": [],
+    "interproximal_gaps": []
+  },
+  "teeth": [
+    {
+      "fdi_number": "16",
+      "tooth_status": "PRESENT",
+      "tooth_mobility": "NOT_TESTED",
+      "furcation_involvement": "NOT_TESTED",
+      "furcation_anatomy": "UNKNOWN",
+      "furcation_applicability": "UNKNOWN",
+      "tooth_displacement": "NOT_TESTED",
+      "tooth_rotation": "NOT_TESTED",
+      "tooth_tilting": "NOT_TESTED",
+      "pulp": {
+        "status": "NOT_TESTED",
+        "thermal_test": "NOT_TESTED",
+        "electric_test": "NOT_TESTED",
+        "percussion": "NOT_TESTED",
+        "palpation": "NOT_TESTED",
+        "spontaneous_pain": "NOT_TESTED",
+        "diagnosis": "NOT_TESTED",
+        "vitality_confirmed": "NOT_TESTED",
+        "periapical_diagnosis": "NOT_TESTED"
+      },
+      "findings": {
+        "caries": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "periodontal": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "food_impaction": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "sensitivity": {
+          "status": "ABNORMAL",
+          "candidate_etiology": []
+        },
+        "tooth_wear": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": [],
+          "wear_patterns": [],
+          "morphology": [],
+          "potential_mechanisms": [],
+          "risk_factors": [],
+          "biological_responses": []
+        },
+        "tooth_loss": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": [],
+          "loss_category": "UNKNOWN"
+        },
+        "malocclusion": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "dentin_exposure": {
+          "status": "NOT_TESTED",
+          "surface_refs": [],
+          "note": ""
+        }
+      },
+      "surfaces": [],
+      "periodontal_sites": []
+    },
+    {
+      "fdi_number": "26",
+      "tooth_status": "PRESENT",
+      "tooth_mobility": "NOT_TESTED",
+      "furcation_involvement": "NOT_TESTED",
+      "furcation_anatomy": "UNKNOWN",
+      "furcation_applicability": "UNKNOWN",
+      "tooth_displacement": "NOT_TESTED",
+      "tooth_rotation": "NOT_TESTED",
+      "tooth_tilting": "NOT_TESTED",
+      "pulp": {
+        "status": "NOT_TESTED",
+        "thermal_test": "NOT_TESTED",
+        "electric_test": "NOT_TESTED",
+        "percussion": "NOT_TESTED",
+        "palpation": "NOT_TESTED",
+        "spontaneous_pain": "NOT_TESTED",
+        "diagnosis": "NOT_TESTED",
+        "vitality_confirmed": "NOT_TESTED",
+        "periapical_diagnosis": "NOT_TESTED"
+      },
+      "findings": {
+        "caries": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "periodontal": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "food_impaction": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "sensitivity": {
+          "status": "ABNORMAL",
+          "candidate_etiology": []
+        },
+        "tooth_wear": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": [],
+          "wear_patterns": [],
+          "morphology": [],
+          "potential_mechanisms": [],
+          "risk_factors": [],
+          "biological_responses": []
+        },
+        "tooth_loss": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": [],
+          "loss_category": "UNKNOWN"
+        },
+        "malocclusion": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "dentin_exposure": {
+          "status": "NOT_TESTED",
+          "surface_refs": [],
+          "note": ""
+        }
+      },
+      "surfaces": [],
+      "periodontal_sites": []
+    },
+    {
+      "fdi_number": "36",
+      "tooth_status": "PRESENT",
+      "tooth_mobility": "NOT_TESTED",
+      "furcation_involvement": "NOT_TESTED",
+      "furcation_anatomy": "UNKNOWN",
+      "furcation_applicability": "UNKNOWN",
+      "tooth_displacement": "NOT_TESTED",
+      "tooth_rotation": "NOT_TESTED",
+      "tooth_tilting": "NOT_TESTED",
+      "pulp": {
+        "status": "NOT_TESTED",
+        "thermal_test": "NOT_TESTED",
+        "electric_test": "NOT_TESTED",
+        "percussion": "NOT_TESTED",
+        "palpation": "NOT_TESTED",
+        "spontaneous_pain": "NOT_TESTED",
+        "diagnosis": "NOT_TESTED",
+        "vitality_confirmed": "NOT_TESTED",
+        "periapical_diagnosis": "NOT_TESTED"
+      },
+      "findings": {
+        "caries": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "periodontal": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "food_impaction": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "sensitivity": {
+          "status": "ABNORMAL",
+          "candidate_etiology": []
+        },
+        "tooth_wear": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": [],
+          "wear_patterns": [],
+          "morphology": [],
+          "potential_mechanisms": [],
+          "risk_factors": [],
+          "biological_responses": []
+        },
+        "tooth_loss": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": [],
+          "loss_category": "UNKNOWN"
+        },
+        "malocclusion": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "dentin_exposure": {
+          "status": "NOT_TESTED",
+          "surface_refs": [],
+          "note": ""
+        }
+      },
+      "surfaces": [],
+      "periodontal_sites": []
+    },
+    {
+      "fdi_number": "46",
+      "tooth_status": "PRESENT",
+      "tooth_mobility": "NOT_TESTED",
+      "furcation_involvement": "NOT_TESTED",
+      "furcation_anatomy": "UNKNOWN",
+      "furcation_applicability": "UNKNOWN",
+      "tooth_displacement": "NOT_TESTED",
+      "tooth_rotation": "NOT_TESTED",
+      "tooth_tilting": "NOT_TESTED",
+      "pulp": {
+        "status": "NOT_TESTED",
+        "thermal_test": "NOT_TESTED",
+        "electric_test": "NOT_TESTED",
+        "percussion": "NOT_TESTED",
+        "palpation": "NOT_TESTED",
+        "spontaneous_pain": "NOT_TESTED",
+        "diagnosis": "NOT_TESTED",
+        "vitality_confirmed": "NOT_TESTED",
+        "periapical_diagnosis": "NOT_TESTED"
+      },
+      "findings": {
+        "caries": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "periodontal": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "food_impaction": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "sensitivity": {
+          "status": "ABNORMAL",
+          "candidate_etiology": []
+        },
+        "tooth_wear": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": [],
+          "wear_patterns": [],
+          "morphology": [],
+          "potential_mechanisms": [],
+          "risk_factors": [],
+          "biological_responses": []
+        },
+        "tooth_loss": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": [],
+          "loss_category": "UNKNOWN"
+        },
+        "malocclusion": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "dentin_exposure": {
+          "status": "NOT_TESTED",
+          "surface_refs": [],
+          "note": ""
+        }
+      },
+      "surfaces": [],
+      "periodontal_sites": []
+    }
+  ],
+  "follow_ups": []
+}

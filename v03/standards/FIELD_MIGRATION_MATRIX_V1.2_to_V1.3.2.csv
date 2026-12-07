@@ -1,0 +1,665 @@
+﻿v12_path,v132_path,action,v12_type,v132_type,required,v12_enum,v132_enum,reason
+case_no,case_no,KEPT,string,string,Y,,,字段名称和层级保持不变
+—,dentition,ADDED,—,object,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.bruxism,ADDED,—,string,N,,YES;NO;SUSPECTED;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.crowding_by_arch,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.crowding_by_arch[].arch,ADDED,—,string,Y,,UPPER;LOWER,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.crowding_by_arch[].crowding_mm,ADDED,—,"['number', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.crowding_by_arch[].severity,ADDED,—,string,N,,MILD;MODERATE;SEVERE;NOT_TESTED;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.dentition_overview,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.imaging_findings,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.imaging_image_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.imaging_type,ADDED,—,string,N,,PERIAPICAL;PANORAMIC;CBCT;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.interproximal_gaps,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.interproximal_gaps[].contact_quality,ADDED,—,string,N,,TIGHT;LOOSE;OPEN;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.interproximal_gaps[].dynamic_contact,ADDED,—,string,N,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL;STABLE;CHANGED_WITH_FUNCTION;PROGRESSIVE_OPENING,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.interproximal_gaps[].food_impaction_status,ADDED,—,string,N,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.interproximal_gaps[].gap_id,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.interproximal_gaps[].impaction_type,ADDED,—,string,N,,VERTICAL;HORIZONTAL;MIXED;NOT_APPLICABLE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.interproximal_gaps[].marginal_ridge,ADDED,—,string,N,,INTACT;WORN;FRACTURED;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.interproximal_gaps[].marginal_ridge_height_diff_mm,ADDED,—,"['number', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.interproximal_gaps[].restoration_overhang,ADDED,—,string,N,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.interproximal_gaps[].tooth_pair,ADDED,—,array,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.masticatory_function,ADDED,—,string,N,,NORMAL;REDUCED;IMPAIRED;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.occlusal_contact_count,ADDED,—,"['integer', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.occlusal_interference,ADDED,—,string,N,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.occlusal_relationship,ADDED,—,string,N,,CLASS_I;CLASS_II;CLASS_III;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.periapical_lesion,ADDED,—,string,N,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.periodontal_bone_loss,ADDED,—,string,N,,NONE;MILD;MODERATE;SEVERE;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.premature_contact,ADDED,—,string,N,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.present_teeth_count,ADDED,—,"['integer', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,dentition.tmj_symptoms,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter,ADDED,—,object,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.case_status,ADDED,—,string,N,,DRAFT;SAVED;SUBMITTED;ARCHIVED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.chief_complaint,ADDED,—,array,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.clinical_diagnosis,ADDED,—,array,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.diagnosis_records,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.diagnosis_records[].diagnosis,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.diagnosis_records[].diagnosis_id,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.diagnosis_records[].evidence_refs,ADDED,—,array,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.diagnosis_records[].note,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.diagnosis_records[].scope,ADDED,—,object,Y,,TOOTH;SURFACE;PERIODONTAL_SITE;DENTITION;PATIENT,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.diagnosis_records[].target_refs,ADDED,—,array,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.encounter_id,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].basis,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].deterministic_causal_claim,ADDED,—,boolean,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].diagnostic_weight,ADDED,—,null,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].etiology_category,ADDED,—,string,N,,DISEASE_MECHANISM;RISK_FACTOR;LOCAL_PROMOTING_FACTOR;CLINICAL_MANIFESTATION;INDIVIDUAL_HYPOTHESIS,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].hypothesis,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].individual_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].individual_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].individual_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].individual_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].individual_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].individual_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].individual_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].individual_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].population_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].population_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].population_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].population_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].population_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].population_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].population_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].population_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.etiology_hypothesis[].verification_status,ADDED,—,string,N,,UNVERIFIED_HYPOTHESIS;LIKELY;VERIFIED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.interventions,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.interventions[].intervention_date,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.interventions[].intervention_id,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.interventions[].intervention_type,ADDED,—,string,Y,,RESTORATION;PERIODONTAL_SCALING;DESENSITIZATION;WEAR_MANAGEMENT;EXTRACTION;ORTHODONTIC;MEDICATION;LIFESTYLE_COUNSELING;FOLLOW_UP_ONLY;OTHER,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.interventions[].materials,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.interventions[].outcome_summary,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.interventions[].parameters,ADDED,—,object,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.interventions[].patient_consent,ADDED,—,string,N,,CONSENTED;DECLINED;NOT_RECORDED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.interventions[].performed_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.interventions[].target_fdi,ADDED,—,"['string', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.objective_findings,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].attachment,ADDED,—,string,N,,PRIMARY;CONTRIBUTORY;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].deterministic_causal_claim,ADDED,—,boolean,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].diagnostic_weight,ADDED,—,null,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].etiology_category,ADDED,—,string,N,,DISEASE_MECHANISM;RISK_FACTOR;LOCAL_PROMOTING_FACTOR;CLINICAL_MANIFESTATION;INDIVIDUAL_HYPOTHESIS,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].etiology_code,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].etiology_label_zh,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].individual_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].individual_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].individual_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].individual_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].individual_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].individual_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].individual_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].individual_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].population_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].population_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].population_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].population_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].population_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].population_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].population_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].population_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.potential_etiology[].verification_status,ADDED,—,string,Y,,UNVERIFIED_HYPOTHESIS;LIKELY;VERIFIED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,encounter.visit_date,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+follow_ups,follow_ups,KEPT,array,array,Y,,,字段名称和层级保持不变
+follow_ups[].follow_up_date,follow_ups[].follow_up_date,KEPT,string,string,Y,,,字段名称和层级保持不变
+follow_ups[].follow_up_interval,follow_ups[].follow_up_interval,KEPT,string,string,N,1W;1M;3M;6M;12M;NOT_APPLICABLE,1W;1M;3M;6M;12M;NOT_APPLICABLE,字段名称和层级保持不变
+follow_ups[].follow_up_no,follow_ups[].follow_up_no,KEPT,integer,integer,Y,,,字段名称和层级保持不变
+follow_ups[].follow_up_note,follow_ups[].follow_up_note,KEPT,string,string,N,,,字段名称和层级保持不变
+follow_ups[].follow_up_outcome,follow_ups[].follow_up_outcome,KEPT,string,string,N,NOT_RECORDED;IMPROVED;STABLE;WORSENED;LOST,NOT_RECORDED;IMPROVED;STABLE;WORSENED;LOST,字段名称和层级保持不变
+—,follow_ups[].follow_up_status,ADDED,—,string,N,,PLANNED;COMPLETED;CANCELLED;LOST,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,follow_ups[].follow_up_type,ADDED,—,string,N,,ROUTINE;POST_INTERVENTION;COMPLAINT_REVIEW;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,follow_ups[].objective_changes,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,follow_ups[].objective_changes[].after,ADDED,—,"['number', 'string', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,follow_ups[].objective_changes[].before,ADDED,—,"['number', 'string', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,follow_ups[].objective_changes[].indicator,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,follow_ups[].objective_changes[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,follow_ups[].objective_changes[].unit,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+follow_ups[].patient_compliance,follow_ups[].patient_compliance,KEPT,string,string,N,GOOD;FAIR;POOR;NOT_RECORDED,GOOD;FAIR;POOR;NOT_RECORDED,字段名称和层级保持不变
+—,follow_ups[].related_intervention_ids,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+follow_ups[].symptom_change,follow_ups[].symptom_change,KEPT,string,string,N,RESOLVED;REDUCED;UNCHANGED;WORSENED;NOT_RECORDED,RESOLVED;REDUCED;UNCHANGED;WORSENED;NOT_RECORDED,字段名称和层级保持不变
+—,migration,ADDED,—,object,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration.backup_ref,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration.coverage_status,ADDED,—,object,N,,VERIFIED;PENDING_BASELINE_DIFF,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration.failure_reason,ADDED,—,"['string', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration.migrated_at,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration.migration_tool,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration.rollback_available,ADDED,—,object,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration.source_schema_version,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration.status,ADDED,—,object,N,,SUCCEEDED;FAILED;ROLLED_BACK,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration_notes,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration_notes[].action,ADDED,—,string,Y,,KEPT;RENAMED;MOVED;SPLIT;CONVERTED;ADDED;RESTORED;NOT_MIGRATED_SEMANTIC_UNCLEAR;NOT_MIGRATED_UNMAPPED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration_notes[].category,ADDED,—,object,N,,HISTORICAL_POSITIVE;HISTORICAL_MISSING;SEMANTIC_UNCLEAR;STRUCTURAL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration_notes[].field_path,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration_notes[].new_value,ADDED,—,object,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration_notes[].note_id,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration_notes[].original_value,ADDED,—,object,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration_notes[].reason,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,migration_notes[].requires_review,ADDED,—,boolean,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+patient,patient,KEPT,object,object,Y,,,字段名称和层级保持不变
+patient.age_group,patient.age_group,KEPT,string,string,N,0_9;10_19;20_29;30_39;40_49;50_59;60_69;70_79;80_PLUS;UNKNOWN,0_9;10_19;20_29;30_39;40_49;50_59;60_69;70_79;80_PLUS;UNKNOWN,字段名称和层级保持不变
+patient.diet,patient.diet,KEPT,object,object,N,,,字段名称和层级保持不变
+patient.diet.acidic_drink_frequency,patient.diet.acidic_drink_frequency,KEPT,string,string,N,NEVER;RARELY;OCCASIONAL;WEEKLY;DAILY;UNKNOWN,NEVER;RARELY;OCCASIONAL;WEEKLY;DAILY;UNKNOWN,字段名称和层级保持不变
+patient.diet.acidic_food_frequency,patient.diet.acidic_food_frequency,KEPT,string,string,N,NEVER;RARELY;OCCASIONAL;WEEKLY;DAILY;MULTIPLE_DAILY;UNKNOWN,NEVER;RARELY;OCCASIONAL;WEEKLY;DAILY;UNKNOWN,字段名称和层级保持不变
+—,patient.diet.bedtime_snacking,ADDED,—,string,N,,NEVER;OCCASIONAL;FREQUENT;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+patient.diet.brushing_frequency,patient.diet.brushing_frequency,KEPT,string,string,N,NEVER;ONCE_DAILY;TWICE_DAILY;GT_TWICE;UNKNOWN,NEVER;ONCE_DAILY;TWICE_DAILY;GT_TWICE;UNKNOWN,字段名称和层级保持不变
+patient.diet.brushing_method,patient.diet.brushing_method,KEPT,string,string,N,BASS;HORIZONTAL;ROLL;OTHER;UNKNOWN,BASS;HORIZONTAL;ROLL;OTHER;UNKNOWN,字段名称和层级保持不变
+—,patient.diet.carbohydrate_snacking,ADDED,—,string,N,,NEVER;RARELY;OCCASIONAL;WEEKLY;DAILY;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.diet.eating_pattern,ADDED,—,string,N,,REGULAR;IRREGULAR;FREQUENT_SNACKING;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+patient.diet.flossing,patient.diet.flossing,KEPT,string,string,N,NEVER;OCCASIONAL;DAILY;UNKNOWN,NEVER;OCCASIONAL;DAILY;UNKNOWN,字段名称和层级保持不变
+patient.diet.sugar_intake_frequency,patient.diet.sugar_intake_frequency,KEPT,string,string,N,NEVER;RARELY;OCCASIONAL;WEEKLY;DAILY;UNKNOWN,NEVER;RARELY;OCCASIONAL;WEEKLY;DAILY;UNKNOWN,字段名称和层级保持不变
+—,patient.patient_id,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.patient_preferences,ADDED,—,object,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.patient_preferences.chief_complaint_priority,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.patient_preferences.communication_style,ADDED,—,string,N,,DETAILED;CONCISE;VISUAL;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.patient_preferences.cost_sensitivity,ADDED,—,string,N,,LOW;MEDIUM;HIGH;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.patient_preferences.time_preference,ADDED,—,string,N,,FLEXIBLE;WEEKDAY;WEEKEND;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.patient_preferences.tooth_preservation_wish,ADDED,—,string,N,,HIGH;MEDIUM;LOW;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.patient_preferences.treatment_burden_tolerance,ADDED,—,string,N,,HIGH;MEDIUM;LOW;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.patient_preferences.treatment_expectation,ADDED,—,string,N,,CONSERVATIVE;AGGRESSIVE;MINIMAL;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+patient.patient_pseudonym,patient.patient_pseudonym,KEPT,string,string,Y,,,字段名称和层级保持不变
+—,patient.psychology,ADDED,—,object,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.psychology.anxiety,ADDED,—,string,N,,YES;NO;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.psychology.depression_screen,ADDED,—,string,N,,YES;NO;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.psychology.oral_health_quality_of_life,ADDED,—,string,N,,GOOD;FAIR;POOR;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.psychology.screening_result,ADDED,—,string,N,,NEGATIVE;POSITIVE_MILD;POSITIVE_MODERATE;POSITIVE_SEVERE;UNKNOWN;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.psychology.screening_tool,ADDED,—,string,N,,PHQ9;GAD7;DASS21;HADS;NOT_PERFORMED;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.psychology.stress_level,ADDED,—,string,N,,LOW;MEDIUM;HIGH;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.reflux,ADDED,—,object,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.reflux.reflux_duration,ADDED,—,string,N,,LT_1M;1_6M;GT_6M;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.reflux.reflux_frequency,ADDED,—,string,N,,NEVER;OCCASIONAL;WEEKLY;DAILY;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.reflux.reflux_management,ADDED,—,string,N,,LIFESTYLE;MEDICATION;NONE;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.reflux.reflux_symptoms,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.reflux.reflux_timing,ADDED,—,string,N,,NIGHT;AFTER_MEAL;ALL_DAY;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+patient.saliva,patient.saliva,KEPT,object,object,N,,,字段名称和层级保持不变
+patient.saliva.stimulated,patient.saliva.stimulated,KEPT,object,object,N,,,字段名称和层级保持不变
+—,patient.saliva.stimulated.assay_delay_min,ADDED,—,"['number', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+patient.saliva.stimulated.buffering_capacity,patient.saliva.stimulated.buffering_capacity,KEPT,string,string,N,LOW;MEDIUM;HIGH;NOT_TESTED,LOW;MEDIUM;HIGH;NOT_TESTED,字段名称和层级保持不变
+—,patient.saliva.stimulated.collection_condition,ADDED,—,string,N,,MORNING_FASTING;MORNING_NON_FASTING;AFTERNOON;EVENING;OTHER;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.saliva.stimulated.collection_duration_min,ADDED,—,"['number', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.saliva.stimulated.collection_method,ADDED,—,string,N,,DROOLING;SPITTING;SWAB;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+patient.saliva.stimulated.saliva_flow_rate,patient.saliva.stimulated.saliva_flow_rate,KEPT,"['number', 'null']","['number', 'null']",N,,,字段名称和层级保持不变
+patient.saliva.stimulated.saliva_ph,patient.saliva.stimulated.saliva_ph,KEPT,"['number', 'null']","['number', 'null']",N,,,字段名称和层级保持不变
+patient.saliva.unstimulated,patient.saliva.unstimulated,KEPT,object,object,N,,,字段名称和层级保持不变
+—,patient.saliva.unstimulated.assay_delay_min,ADDED,—,"['number', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+patient.saliva.unstimulated.buffering_capacity,patient.saliva.unstimulated.buffering_capacity,KEPT,string,string,N,LOW;MEDIUM;HIGH;NOT_TESTED,LOW;MEDIUM;HIGH;NOT_TESTED,字段名称和层级保持不变
+—,patient.saliva.unstimulated.collection_condition,ADDED,—,string,N,,MORNING_FASTING;MORNING_NON_FASTING;AFTERNOON;EVENING;OTHER;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.saliva.unstimulated.collection_duration_min,ADDED,—,"['number', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.saliva.unstimulated.collection_method,ADDED,—,string,N,,DROOLING;SPITTING;SWAB;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+patient.saliva.unstimulated.saliva_flow_rate,patient.saliva.unstimulated.saliva_flow_rate,KEPT,"['number', 'null']","['number', 'null']",N,,,字段名称和层级保持不变
+patient.saliva.unstimulated.saliva_ph,patient.saliva.unstimulated.saliva_ph,KEPT,"['number', 'null']","['number', 'null']",N,,,字段名称和层级保持不变
+patient.saliva.xerostomia,patient.saliva.xerostomia,KEPT,string,string,N,true;false;UNKNOWN,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,字段名称和层级保持不变
+patient.sex,patient.sex,KEPT,string,string,N,M;F;UNKNOWN,M;F;UNKNOWN,字段名称和层级保持不变
+—,patient.sleep,ADDED,—,object,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.sleep.bruxism,ADDED,—,string,N,,YES;NO;SUSPECTED;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.sleep.daytime_clenching,ADDED,—,string,N,,YES;NO;SUSPECTED;UNKNOWN;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.sleep.mouth_breathing,ADDED,—,string,N,,YES;NO;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.sleep.sleep_apnea_risk,ADDED,—,string,N,,LOW;MEDIUM;HIGH;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.sleep.sleep_bruxism,ADDED,—,string,N,,YES;NO;SUSPECTED;UNKNOWN;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.sleep.sleep_duration_hours,ADDED,—,"['number', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.sleep.sleep_quality,ADDED,—,string,N,,GOOD;FAIR;POOR;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient.sleep.snoring,ADDED,—,string,N,,YES;NO;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+patient.systemic,patient.systemic,KEPT,object,object,N,,,字段名称和层级保持不变
+patient.systemic.alcohol_use,patient.systemic.alcohol_use,KEPT,string,string,N,NEVER;OCCASIONAL;SOCIAL;HEAVY;UNKNOWN,NEVER;OCCASIONAL;SOCIAL;HEAVY;UNKNOWN,字段名称和层级保持不变
+patient.systemic.allergy_history,patient.systemic.allergy_history,KEPT,array,array,N,,,字段名称和层级保持不变
+patient.systemic.autoimmune_disease,patient.systemic.autoimmune_disease,KEPT,string,string,N,NO;YES;UNKNOWN,NO;YES;UNKNOWN,字段名称和层级保持不变
+patient.systemic.diabetes_status,patient.systemic.diabetes_status,KEPT,string,string,N,NO;CONTROLLED;UNCONTROLLED;UNKNOWN,NO;CONTROLLED;UNCONTROLLED;UNKNOWN,字段名称和层级保持不变
+patient.systemic.hypertension,patient.systemic.hypertension,KEPT,string,string,N,NO;CONTROLLED;UNCONTROLLED;UNKNOWN,NO;CONTROLLED;UNCONTROLLED;UNKNOWN,字段名称和层级保持不变
+patient.systemic.medication_history,patient.systemic.medication_history,KEPT,array,array,N,,,字段名称和层级保持不变
+—,patient.systemic.osteoporosis,ADDED,—,string,N,,NO;YES;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+patient.systemic.smoking_status,patient.systemic.smoking_status,KEPT,string,string,N,NEVER;FORMER;CURRENT;UNKNOWN,NEVER;FORMER;CURRENT;UNKNOWN,字段名称和层级保持不变
+patient.systemic.systemic_disease_history,patient.systemic.systemic_disease_history,KEPT,array,array,N,,,字段名称和层级保持不变
+—,patient_snapshots,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient_snapshots[].captured_at,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient_snapshots[].encounter_ref,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient_snapshots[].snapshot_id,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,patient_snapshots[].variable_fields,ADDED,—,object,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+schema_version,schema_version,KEPT,string,object,Y,,,字段名称和层级保持不变
+—,source_archive,ADDED,—,object,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,source_archive.data,ADDED,—,object,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,source_archive.source_schema_version,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,source_archive.source_sha256,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth,teeth,KEPT,array,array,Y,,,字段名称和层级保持不变
+teeth[].fdi_number,teeth[].fdi_number,KEPT,string,string,Y,,,字段名称和层级保持不变
+teeth[].findings,teeth[].findings,KEPT,object,object,Y,,,字段名称和层级保持不变
+teeth[].findings.caries,teeth[].findings.caries,KEPT,object,object,N,,,字段名称和层级保持不变
+—,teeth[].findings.caries.candidate_etiology,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].attachment,ADDED,—,string,N,,PRIMARY;CONTRIBUTORY;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].deterministic_causal_claim,ADDED,—,boolean,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].diagnostic_weight,ADDED,—,null,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].etiology_category,ADDED,—,string,N,,DISEASE_MECHANISM;RISK_FACTOR;LOCAL_PROMOTING_FACTOR;CLINICAL_MANIFESTATION;INDIVIDUAL_HYPOTHESIS,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].etiology_code,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].etiology_label_zh,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].individual_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].individual_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].individual_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].individual_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].individual_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].individual_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].individual_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].individual_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].population_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].population_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].population_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].population_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].population_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].population_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].population_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].population_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.caries.candidate_etiology[].verification_status,ADDED,—,string,Y,,UNVERIFIED_HYPOTHESIS;LIKELY;VERIFIED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].findings.caries.severity,teeth[].findings.caries.severity,KEPT,string,string,N,INITIAL;MODERATE;DEEP;NOT_APPLICABLE,INITIAL;MODERATE;DEEP;NOT_APPLICABLE,字段名称和层级保持不变
+teeth[].findings.caries.status,teeth[].findings.caries.status,KEPT,string,string,Y,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,字段名称和层级保持不变
+teeth[].findings.caries.type,teeth[].findings.caries.type,KEPT,string,string,N,PIT_FISSURE;SMOOTH;ROOT;RECURRENT;NOT_APPLICABLE,PIT_FISSURE;SMOOTH;ROOT;RECURRENT;NOT_APPLICABLE,字段名称和层级保持不变
+—,teeth[].findings.dentin_exposure,ADDED,—,object,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.dentin_exposure.note,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.dentin_exposure.status,ADDED,—,object,Y,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.dentin_exposure.surface_refs,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].findings.food_impaction,teeth[].findings.food_impaction,KEPT,object,object,N,,,字段名称和层级保持不变
+—,teeth[].findings.food_impaction.candidate_etiology,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].attachment,ADDED,—,string,N,,PRIMARY;CONTRIBUTORY;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].deterministic_causal_claim,ADDED,—,boolean,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].diagnostic_weight,ADDED,—,null,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].etiology_category,ADDED,—,string,N,,DISEASE_MECHANISM;RISK_FACTOR;LOCAL_PROMOTING_FACTOR;CLINICAL_MANIFESTATION;INDIVIDUAL_HYPOTHESIS,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].etiology_code,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].etiology_label_zh,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].individual_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].individual_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].individual_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].individual_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].individual_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].individual_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].individual_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].individual_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].population_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].population_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].population_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].population_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].population_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].population_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].population_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].population_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.food_impaction.candidate_etiology[].verification_status,ADDED,—,string,Y,,UNVERIFIED_HYPOTHESIS;LIKELY;VERIFIED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].findings.food_impaction.status,teeth[].findings.food_impaction.status,KEPT,string,string,Y,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,字段名称和层级保持不变
+teeth[].findings.food_impaction.type,teeth[].findings.food_impaction.type,KEPT,string,string,N,VERTICAL;HORIZONTAL;NOT_APPLICABLE,VERTICAL;HORIZONTAL;NOT_APPLICABLE,字段名称和层级保持不变
+teeth[].findings.malocclusion,teeth[].findings.malocclusion,KEPT,object,object,N,,,字段名称和层级保持不变
+teeth[].findings.malocclusion.angle_class,teeth[].findings.malocclusion.angle_class,KEPT,string,string,N,CLASS_I;CLASS_II;CLASS_III;NOT_APPLICABLE,CLASS_I;CLASS_II;CLASS_III;NOT_APPLICABLE,字段名称和层级保持不变
+—,teeth[].findings.malocclusion.candidate_etiology,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].attachment,ADDED,—,string,N,,PRIMARY;CONTRIBUTORY;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].deterministic_causal_claim,ADDED,—,boolean,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].diagnostic_weight,ADDED,—,null,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].etiology_category,ADDED,—,string,N,,DISEASE_MECHANISM;RISK_FACTOR;LOCAL_PROMOTING_FACTOR;CLINICAL_MANIFESTATION;INDIVIDUAL_HYPOTHESIS,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].etiology_code,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].etiology_label_zh,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].individual_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].individual_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].individual_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].individual_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].individual_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].individual_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].individual_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].individual_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].population_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].population_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].population_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].population_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].population_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].population_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].population_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].population_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.malocclusion.candidate_etiology[].verification_status,ADDED,—,string,Y,,UNVERIFIED_HYPOTHESIS;LIKELY;VERIFIED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].findings.malocclusion.crowding,teeth[].findings.malocclusion.crowding,KEPT,"['number', 'null']","['number', 'null']",N,,,字段名称和层级保持不变
+teeth[].findings.malocclusion.status,teeth[].findings.malocclusion.status,KEPT,string,string,Y,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,字段名称和层级保持不变
+—,teeth[].findings.malocclusion.tooth_movement_note,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].findings.periodontal,teeth[].findings.periodontal,KEPT,object,object,N,,,字段名称和层级保持不变
+teeth[].findings.periodontal.attachment_loss,teeth[].findings.periodontal.attachment_loss,KEPT,"['number', 'null']","['number', 'null']",N,,,字段名称和层级保持不变
+teeth[].findings.periodontal.bleeding_on_probing,teeth[].findings.periodontal.bleeding_on_probing,KEPT,string,string,N,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,字段名称和层级保持不变
+—,teeth[].findings.periodontal.candidate_etiology,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].attachment,ADDED,—,string,N,,PRIMARY;CONTRIBUTORY;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].deterministic_causal_claim,ADDED,—,boolean,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].diagnostic_weight,ADDED,—,null,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].etiology_category,ADDED,—,string,N,,DISEASE_MECHANISM;RISK_FACTOR;LOCAL_PROMOTING_FACTOR;CLINICAL_MANIFESTATION;INDIVIDUAL_HYPOTHESIS,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].etiology_code,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].etiology_label_zh,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].individual_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].individual_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].individual_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].individual_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].individual_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].individual_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].individual_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].individual_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].population_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].population_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].population_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].population_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].population_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].population_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].population_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].population_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.periodontal.candidate_etiology[].verification_status,ADDED,—,string,Y,,UNVERIFIED_HYPOTHESIS;LIKELY;VERIFIED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].findings.periodontal.probing_depth,teeth[].findings.periodontal.probing_depth,KEPT,"['number', 'null']","['number', 'null']",N,,,字段名称和层级保持不变
+teeth[].findings.periodontal.status,teeth[].findings.periodontal.status,KEPT,string,string,Y,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,字段名称和层级保持不变
+teeth[].findings.sensitivity,teeth[].findings.sensitivity,KEPT,object,object,N,,,字段名称和层级保持不变
+—,teeth[].findings.sensitivity.candidate_etiology,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].attachment,ADDED,—,string,N,,PRIMARY;CONTRIBUTORY;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].deterministic_causal_claim,ADDED,—,boolean,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].diagnostic_weight,ADDED,—,null,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].etiology_category,ADDED,—,string,N,,DISEASE_MECHANISM;RISK_FACTOR;LOCAL_PROMOTING_FACTOR;CLINICAL_MANIFESTATION;INDIVIDUAL_HYPOTHESIS,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].etiology_code,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].etiology_label_zh,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].individual_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].individual_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].individual_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].individual_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].individual_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].individual_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].individual_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].individual_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].population_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].population_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].population_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].population_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].population_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].population_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].population_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].population_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.sensitivity.candidate_etiology[].verification_status,ADDED,—,string,Y,,UNVERIFIED_HYPOTHESIS;LIKELY;VERIFIED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].findings.sensitivity.degree,teeth[].findings.sensitivity.degree,KEPT,string,string,N,MILD;MODERATE;SEVERE;NOT_APPLICABLE,MILD;MODERATE;SEVERE;NOT_APPLICABLE,字段名称和层级保持不变
+teeth[].findings.sensitivity.status,teeth[].findings.sensitivity.status,KEPT,string,string,Y,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,字段名称和层级保持不变
+teeth[].findings.sensitivity.trigger,teeth[].findings.sensitivity.trigger,KEPT,string,string,N,COLD;HOT;ACID;MECHANICAL;SWEET;NOT_APPLICABLE,COLD;HOT;ACID;MECHANICAL;SWEET;NOT_APPLICABLE,字段名称和层级保持不变
+teeth[].findings.tooth_loss,teeth[].findings.tooth_loss,KEPT,object,object,N,,,字段名称和层级保持不变
+—,teeth[].findings.tooth_loss.candidate_etiology,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].attachment,ADDED,—,string,N,,PRIMARY;CONTRIBUTORY;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].deterministic_causal_claim,ADDED,—,boolean,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].diagnostic_weight,ADDED,—,null,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].etiology_category,ADDED,—,string,N,,DISEASE_MECHANISM;RISK_FACTOR;LOCAL_PROMOTING_FACTOR;CLINICAL_MANIFESTATION;INDIVIDUAL_HYPOTHESIS,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].etiology_code,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].etiology_label_zh,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].individual_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].individual_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].individual_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].individual_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].individual_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].individual_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].individual_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].individual_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].population_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].population_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].population_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].population_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].population_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].population_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].population_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].population_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.candidate_etiology[].verification_status,ADDED,—,string,Y,,UNVERIFIED_HYPOTHESIS;LIKELY;VERIFIED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_loss.loss_category,ADDED,—,object,N,,DEVELOPMENTAL_ABSENCE;DISEASE_RELATED_LOSS;THERAPEUTIC_EXTRACTION;OTHER;UNKNOWN;NOT_APPLICABLE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].findings.tooth_loss.prosthesis,teeth[].findings.tooth_loss.prosthesis,KEPT,string,string,N,NONE;FIXED;REMOVABLE;IMPLANT;NOT_APPLICABLE,NONE;FIXED;REMOVABLE;IMPLANT;NOT_APPLICABLE,字段名称和层级保持不变
+teeth[].findings.tooth_loss.reason,teeth[].findings.tooth_loss.reason,KEPT,string,string,N,CARIES;PERIODONTAL;TRAUMA;CONGENITAL;OTHER;NOT_APPLICABLE,CARIES;PERIODONTAL;TRAUMA;DEVELOPMENTAL;THERAPEUTIC_EXTRACTION;OTHER;UNKNOWN;NOT_APPLICABLE,字段名称和层级保持不变
+teeth[].findings.tooth_loss.status,teeth[].findings.tooth_loss.status,KEPT,string,string,Y,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,字段名称和层级保持不变
+teeth[].findings.tooth_wear,teeth[].findings.tooth_wear,KEPT,object,object,N,,,字段名称和层级保持不变
+—,teeth[].findings.tooth_wear.biological_responses,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].attachment,ADDED,—,string,N,,PRIMARY;CONTRIBUTORY;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].deterministic_causal_claim,ADDED,—,boolean,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].diagnostic_weight,ADDED,—,null,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].etiology_category,ADDED,—,string,N,,DISEASE_MECHANISM;RISK_FACTOR;LOCAL_PROMOTING_FACTOR;CLINICAL_MANIFESTATION;INDIVIDUAL_HYPOTHESIS,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].etiology_code,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].etiology_label_zh,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].individual_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].individual_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].individual_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].individual_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].individual_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].individual_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].individual_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].individual_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].population_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].population_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].population_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].population_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].population_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].population_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].population_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].population_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.candidate_etiology[].verification_status,ADDED,—,string,Y,,UNVERIFIED_HYPOTHESIS;LIKELY;VERIFIED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].findings.tooth_wear.mechanism_hypotheses,teeth[].findings.tooth_wear.mechanism_hypotheses,KEPT,array,array,N,,,字段名称和层级保持不变
+—,teeth[].findings.tooth_wear.mechanism_hypotheses[].attachment,ADDED,—,string,N,,PRIMARY;CONTRIBUTORY;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.mechanism_hypotheses[].deterministic_causal_claim,ADDED,—,boolean,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.mechanism_hypotheses[].diagnostic_weight,ADDED,—,null,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.mechanism_hypotheses[].etiology_code,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.mechanism_hypotheses[].etiology_label_zh,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.mechanism_hypotheses[].evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.mechanism_hypotheses[].evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.mechanism_hypotheses[].evidence[].evidence_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.mechanism_hypotheses[].evidence[].evidence_type,ADDED,—,string,Y,,CLINICAL_EXAMINATION;IMAGING;LABORATORY;PATIENT_REPORT;LITERATURE;OTHER,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.mechanism_hypotheses[].individual_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].findings.tooth_wear.mechanism_hypotheses[].mechanism,teeth[].findings.tooth_wear.mechanism_hypotheses[].mechanism,KEPT,string,string,N,ATTRITION;ABRASION;EROSION;OTHER,ATTRITION;ABRASION;EROSION;BIOCORROSION;ABFRACTION;OCCLUSAL_OVERLOAD;UNKNOWN,字段名称和层级保持不变
+—,teeth[].findings.tooth_wear.mechanism_hypotheses[].population_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.mechanism_hypotheses[].verification_status,ADDED,—,string,Y,,UNVERIFIED_HYPOTHESIS;LIKELY;VERIFIED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.morphology,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].diagnostic_weight,ADDED,—,null,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].individual_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].individual_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].individual_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].individual_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].individual_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].individual_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].individual_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].individual_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].mechanism,ADDED,—,string,Y,,ATTRITION;ABRASION;EROSION;BIOCORROSION;ABFRACTION;OCCLUSAL_OVERLOAD;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].note,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].population_evidence,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].population_evidence[].description,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].population_evidence[].evidence_id,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].population_evidence[].evidence_source,ADDED,—,string,Y,,GROUP_EVIDENCE;INDIVIDUAL_EVIDENCE,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].population_evidence[].evidence_type,ADDED,—,string,Y,,SUPPORTING;OPPOSING;MISSING_INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].population_evidence[].recorded_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].population_evidence[].recorded_by,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].population_evidence[].source_ref,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.potential_mechanisms[].verification_status,ADDED,—,string,Y,,UNVERIFIED_HYPOTHESIS;LIKELY;VERIFIED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].findings.tooth_wear.risk_factors,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].findings.tooth_wear.severity,teeth[].findings.tooth_wear.severity,KEPT,string,string,N,MILD;MODERATE;SEVERE;NOT_APPLICABLE,MILD;MODERATE;SEVERE;NOT_APPLICABLE,字段名称和层级保持不变
+teeth[].findings.tooth_wear.status,teeth[].findings.tooth_wear.status,KEPT,string,string,Y,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,字段名称和层级保持不变
+—,teeth[].findings.tooth_wear.wear_patterns,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].furcation_anatomy,ADDED,—,string,N,,SINGLE_ROOT;MULTI_ROOT;UNKNOWN;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].furcation_applicability,ADDED,—,string,N,,APPLICABLE;NOT_APPLICABLE_SINGLE_ROOT;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].furcation_involvement,teeth[].furcation_involvement,KEPT,string,string,N,NONE;CLASS_I;CLASS_II;CLASS_III;NOT_APPLICABLE;NOT_TESTED,NONE;CLASS_I;CLASS_II;CLASS_III;NOT_APPLICABLE;NOT_TESTED,字段名称和层级保持不变
+—,teeth[].periodontal_original_summary,ADDED,—,object,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].periodontal_original_summary.raw_record,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].periodontal_original_summary.source_note,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].periodontal_original_summary.status,ADDED,—,string,N,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].periodontal_sites,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].periodontal_sites[].bleeding_on_probing,ADDED,—,string,N,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].periodontal_sites[].clinical_attachment_loss,ADDED,—,"['number', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].periodontal_sites[].gingival_recession,ADDED,—,"['number', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].periodontal_sites[].probing_depth,ADDED,—,"['number', 'null']",N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].periodontal_sites[].site_code,ADDED,—,string,Y,,MB;B;DB;ML;L;DL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].pulp,ADDED,—,object,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].pulp.diagnosis,ADDED,—,string,N,,NORMAL;REVERSIBLE_PULPITIS;IRREVERSIBLE_PULPITIS;PULP_NECROSIS;PERIAPICAL_PERIODONTITIS;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].pulp.electric_test,ADDED,—,string,N,,NORMAL;ABNORMAL;NO_RESPONSE;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].pulp.palpation,ADDED,—,string,N,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].pulp.percussion,ADDED,—,string,N,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].pulp.periapical_diagnosis,ADDED,—,string,N,,NORMAL;APICAL_PERIODONTITIS;ACUTE_APICAL_ABSCESS;CONDENSING_OSTEITIS;PERIAPICAL_GRANULOMA_SUSPECTED;NOT_TESTED;UNKNOWN,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].pulp.spontaneous_pain,ADDED,—,string,N,,YES;NO;UNKNOWN;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].pulp.status,ADDED,—,string,Y,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].pulp.thermal_test,ADDED,—,string,N,,NORMAL;EXAGGERATED;LINGERING;NO_RESPONSE;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,teeth[].pulp.vitality_confirmed,ADDED,—,string,N,,YES;NO;UNKNOWN;NOT_TESTED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].surfaces,teeth[].surfaces,KEPT,array,array,N,,,字段名称和层级保持不变
+teeth[].surfaces[].surface_code,teeth[].surfaces[].surface_code,KEPT,string,string,Y,O;M;D;B;L;I,O;M;D;B;L;I,字段名称和层级保持不变
+teeth[].surfaces[].surface_findings,teeth[].surfaces[].surface_findings,KEPT,array,array,N,,,字段名称和层级保持不变
+teeth[].surfaces[].surface_status,teeth[].surfaces[].surface_status,KEPT,string,string,Y,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,字段名称和层级保持不变
+—,teeth[].tooth_displacement,ADDED,—,string,N,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL;MESIAL;DISTAL;BUCCAL;LINGUAL;INTRUDED;EXTRUDED,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].tooth_mobility,teeth[].tooth_mobility,KEPT,string,string,N,NONE;I;II;III;NOT_TESTED,NONE;I;II;III;NOT_TESTED,字段名称和层级保持不变
+—,teeth[].tooth_rotation,ADDED,—,string,N,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL;MESIAL_IN;DISTAL_IN;MESIAL_OUT;DISTAL_OUT,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+teeth[].tooth_status,teeth[].tooth_status,KEPT,string,string,Y,PRESENT;MISSING;IMPLANT;NOT_TESTED,PRESENT;MISSING;IMPLANT;NOT_TESTED,字段名称和层级保持不变
+—,teeth[].tooth_tilting,ADDED,—,string,N,,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL;MESIAL;DISTAL;BUCCAL;LINGUAL,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,validation_warnings,ADDED,—,array,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,validation_warnings[].field_path,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,validation_warnings[].generated_at,ADDED,—,string,N,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,validation_warnings[].message_zh,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,validation_warnings[].rule_id,ADDED,—,string,Y,,,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+—,validation_warnings[].severity,ADDED,—,string,Y,,WARN;INFO,V1.3.2 新增；非空值必须来自原始记录或医生检查，禁止凭诊断派生
+visit_date,visit_date,KEPT,string,string,N,,,字段名称和层级保持不变
+case_status,encounter.case_status,MOVED,string,—,—,DRAFT;SAVED;SUBMITTED;ARCHIVED,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+encounter_id,encounter.encounter_id,MOVED,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+legacy_v0_1,source_archive.data.legacy_v0_1,ARCHIVED,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+legacy_v0_1.created,source_archive.data.legacy_v0_1.created,ARCHIVED,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+legacy_v0_1.id,source_archive.data.legacy_v0_1.id,ARCHIVED,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+legacy_v0_1.photos,source_archive.data.legacy_v0_1.photos,ARCHIVED,array,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+legacy_v0_1.updated,source_archive.data.legacy_v0_1.updated,ARCHIVED,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+legacy_v0_1.values,source_archive.data.legacy_v0_1.values,ARCHIVED,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam,encounter + dentition,SPLIT,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.chief_complaint,encounter.chief_complaint,RENAMED,array,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.etiology_hypothesis,encounter.etiology_hypothesis,RENAMED,array,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.etiology_hypothesis[].basis,dentition.etiology_hypothesis[].basis,MOVED,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.etiology_hypothesis[].hypothesis,dentition.etiology_hypothesis[].hypothesis,MOVED,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.final_diagnosis,encounter.clinical_diagnosis,RENAMED,array,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.imaging_findings,dentition.imaging_findings,MOVED,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.imaging_image_ref,dentition.imaging_image_ref,MOVED,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.imaging_type,dentition.imaging_type,MOVED,string,—,—,PERIAPICAL;PANORAMIC;CBCT;NOT_TESTED,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.interproximal_food_impaction,dentition.interproximal_food_impaction,MOVED,array,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.interproximal_food_impaction[].notes,dentition.interproximal_food_impaction[].notes,MOVED,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.interproximal_food_impaction[].space,dentition.interproximal_food_impaction[].space,MOVED,string,—,—,11-12;12-13;13-14;14-15;15-16;16-17;17-18;21-22;22-23;23-24;24-25;25-26;26-27;27-28;31-32;32-33;33-34;34-35;35-36;36-37;37-38;41-42;42-43;43-44;44-45;45-46;46-47;47-48;11-21;31-41,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.interproximal_food_impaction[].status,dentition.interproximal_food_impaction[].status,MOVED,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.interproximal_food_impaction[].type,dentition.interproximal_food_impaction[].type,MOVED,string,—,—,VERTICAL;HORIZONTAL;MIXED;UNKNOWN,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.masticatory_function,dentition.masticatory_function,MOVED,string,—,—,NORMAL;REDUCED;IMPAIRED;NOT_TESTED,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.objective_findings,encounter.objective_findings,RENAMED,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.occlusal_contact_count,dentition.occlusal_contact_count,MOVED,"['integer', 'null']",—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.occlusal_interference,dentition.occlusal_interference,MOVED,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.occlusal_relationship,dentition.occlusal_relationship,MOVED,string,—,—,CLASS_I;CLASS_II;CLASS_III;NOT_TESTED,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.periapical_lesion,dentition.periapical_lesion,MOVED,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.periodontal_bone_loss,dentition.periodontal_bone_loss,MOVED,string,—,—,NONE;MILD;MODERATE;SEVERE;NOT_TESTED,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.premature_contact,dentition.premature_contact,MOVED,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+oral_exam.tmj_symptoms,dentition.tmj_symptoms,MOVED,array,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+patient.diet.between_meal_sugar_frequency,patient.diet.between_meal_sugar_frequency,KEPT,string,—,—,NEVER;RARELY;OCCASIONAL;WEEKLY;DAILY;MULTIPLE_DAILY;UNKNOWN,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+patient.saliva.buffering_capacity,patient.saliva.buffering_capacity,KEPT,string,—,—,LOW;MEDIUM;HIGH;NOT_TESTED,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+patient.saliva.saliva_collection_method,patient.saliva.saliva_collection_method,KEPT,string,—,—,NOT_APPLICABLE,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+patient.saliva.saliva_flow_rate,patient.saliva.saliva_flow_rate,KEPT,"['number', 'null']",—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+patient.saliva.saliva_ph,patient.saliva.saliva_ph,KEPT,"['number', 'null']",—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+patient.systemic.reflux_frequency,patient.systemic.reflux_frequency,KEPT,string,—,—,NEVER;RARELY;OCCASIONAL;WEEKLY;DAILY;MULTIPLE_DAILY;UNKNOWN,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+patient_id,patient.patient_id,MOVED,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites,teeth[].findings.periodontal.sites,KEPT,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.B,teeth[].findings.periodontal.sites.B,KEPT,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.B.attachment_loss,teeth[].findings.periodontal.sites.B.attachment_loss,KEPT,number,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.B.bleeding_on_probing,teeth[].findings.periodontal.sites.B.bleeding_on_probing,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.B.probing_depth,teeth[].findings.periodontal.sites.B.probing_depth,KEPT,number,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.B.status,teeth[].findings.periodontal.sites.B.status,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.DB,teeth[].findings.periodontal.sites.DB,KEPT,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.DB.attachment_loss,teeth[].findings.periodontal.sites.DB.attachment_loss,KEPT,number,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.DB.bleeding_on_probing,teeth[].findings.periodontal.sites.DB.bleeding_on_probing,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.DB.probing_depth,teeth[].findings.periodontal.sites.DB.probing_depth,KEPT,number,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.DB.status,teeth[].findings.periodontal.sites.DB.status,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.DL,teeth[].findings.periodontal.sites.DL,KEPT,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.DL.attachment_loss,teeth[].findings.periodontal.sites.DL.attachment_loss,KEPT,number,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.DL.bleeding_on_probing,teeth[].findings.periodontal.sites.DL.bleeding_on_probing,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.DL.probing_depth,teeth[].findings.periodontal.sites.DL.probing_depth,KEPT,number,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.DL.status,teeth[].findings.periodontal.sites.DL.status,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.L,teeth[].findings.periodontal.sites.L,KEPT,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.L.attachment_loss,teeth[].findings.periodontal.sites.L.attachment_loss,KEPT,number,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.L.bleeding_on_probing,teeth[].findings.periodontal.sites.L.bleeding_on_probing,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.L.probing_depth,teeth[].findings.periodontal.sites.L.probing_depth,KEPT,number,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.L.status,teeth[].findings.periodontal.sites.L.status,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.MB,teeth[].findings.periodontal.sites.MB,KEPT,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.MB.attachment_loss,teeth[].findings.periodontal.sites.MB.attachment_loss,KEPT,number,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.MB.bleeding_on_probing,teeth[].findings.periodontal.sites.MB.bleeding_on_probing,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.MB.probing_depth,teeth[].findings.periodontal.sites.MB.probing_depth,KEPT,number,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.MB.status,teeth[].findings.periodontal.sites.MB.status,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.ML,teeth[].findings.periodontal.sites.ML,KEPT,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.ML.attachment_loss,teeth[].findings.periodontal.sites.ML.attachment_loss,KEPT,number,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.ML.bleeding_on_probing,teeth[].findings.periodontal.sites.ML.bleeding_on_probing,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.ML.probing_depth,teeth[].findings.periodontal.sites.ML.probing_depth,KEPT,number,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.periodontal.sites.ML.status,teeth[].findings.periodontal.sites.ML.status,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.tooth_wear.manifestations,teeth[].findings.tooth_wear.manifestations,KEPT,array,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].findings.tooth_wear.mechanism_hypotheses[].basis,teeth[].findings.tooth_wear.mechanism_hypotheses[].basis,KEPT,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].history,teeth[].history,KEPT,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].history.caries,teeth[].history.caries,KEPT,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].history.caries.severity,teeth[].history.caries.severity,KEPT,string,—,—,INITIAL;MODERATE;DEEP;NOT_APPLICABLE,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].history.caries.status,teeth[].history.caries.status,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].history.caries.type,teeth[].history.caries.type,KEPT,string,—,—,PIT_FISSURE;SMOOTH;ROOT;RECURRENT;NOT_APPLICABLE,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].history.notes,teeth[].history.notes,KEPT,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].history.pulp_exam,teeth[].history.pulp_exam,KEPT,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].history.pulp_exam.cold_response,teeth[].history.pulp_exam.cold_response,KEPT,string,—,—,NORMAL;REDUCED;LINGERING;NO_RESPONSE;NOT_TESTED;UNKNOWN,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].history.pulp_exam.electric_response,teeth[].history.pulp_exam.electric_response,KEPT,string,—,—,RESPONSE;NO_RESPONSE;NOT_TESTED;UNKNOWN,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].history.pulp_exam.notes,teeth[].history.pulp_exam.notes,KEPT,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].history.pulp_exam.palpation,teeth[].history.pulp_exam.palpation,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].history.pulp_exam.percussion,teeth[].history.pulp_exam.percussion,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].history.pulp_exam.status,teeth[].history.pulp_exam.status,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].pulp_exam,teeth[].pulp_exam,KEPT,object,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].pulp_exam.cold_response,teeth[].pulp_exam.cold_response,KEPT,string,—,—,NORMAL;REDUCED;LINGERING;NO_RESPONSE;NOT_TESTED;UNKNOWN,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].pulp_exam.electric_response,teeth[].pulp_exam.electric_response,KEPT,string,—,—,RESPONSE;NO_RESPONSE;NOT_TESTED;UNKNOWN,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].pulp_exam.notes,teeth[].pulp_exam.notes,KEPT,string,—,—,,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].pulp_exam.palpation,teeth[].pulp_exam.palpation,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].pulp_exam.percussion,teeth[].pulp_exam.percussion,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃
+teeth[].pulp_exam.status,teeth[].pulp_exam.status,KEPT,string,—,—,NOT_TESTED;UNKNOWN;NOT_APPLICABLE;NORMAL;ABNORMAL,—,V1.2 原值完整保存在 source_archive；需按目标结构转换/迁移，不得静默丢弃

@@ -1,0 +1,11 @@
+OH-AI A10 · 开发变更记录
+
+基线 7f549f9 / 原 V0.2.2 部署 9e74483。
+- v03/index.html、app.mjs、labels.mjs、styles.css：独立临床采集入口、基础与高级模式、FDI 牙位／牙面／牙周六位点／邻接录入、中文字段、错误定位和病例操作。
+- v03/vocabulary.json：R4 七类共 47 个病因词条关联及中文标签。病例 JSON 保留标准英文编码。
+- v03/rules.mjs 和 schema.json：应用层 MF／CR、条件必填与临床引用检查；受控补丁记录在 standards/A10.1.txt 和迁移差量矩阵。
+- v03/storage.mjs、migrate.py、prepare.py：独立本地库、病例读写与草稿、批量导入、R4 迁移调用、独立字节备份和无覆盖回滚。源档案随病例保存。
+- v03/sw.js、cache.mjs、manifest.json：独立路径、离线缓存与版本摘要。未改动线上 V0.2.2。
+- standards、reference、fixtures：保留 R4 原件、运行 Schema 及经说明的合成测试副本。R4 完整原始压缩包仍为来源。
+- tests/v03-*.mjs、tests/v03-migration.py、tests/v03.cjs：浏览器规则追踪、边界、真实文件回退、20 例及生命周期的自动化测试。
+- 原 V0.2.2 入口、病例和历史记录保留。共用 Schema 校验器补充最小数组项及日期时间验证，重新生成原入口缓存摘要。

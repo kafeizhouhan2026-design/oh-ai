@@ -1,0 +1,599 @@
+{
+  "schema_version": "1.3.2",
+  "case_no": "OHAI-20261201-007",
+  "visit_date": "2026-11-26",
+  "patient": {
+    "patient_pseudonym": "PATIENT_G",
+    "age_group": "10_19",
+    "sex": "M",
+    "systemic": {
+      "systemic_disease_history": [
+        "NONE"
+      ],
+      "diabetes_status": "NO",
+      "hypertension": "NO",
+      "autoimmune_disease": "NO",
+      "medication_history": [
+        "NONE"
+      ],
+      "allergy_history": [
+        "NONE"
+      ],
+      "smoking_status": "NEVER",
+      "alcohol_use": "NEVER"
+    },
+    "diet": {
+      "sugar_intake_frequency": "OCCASIONAL",
+      "acidic_drink_frequency": "RARELY",
+      "brushing_frequency": "TWICE_DAILY",
+      "brushing_method": "BASS",
+      "flossing": "DAILY"
+    },
+    "saliva": {
+      "unstimulated": {
+        "saliva_flow_rate": 1,
+        "saliva_ph": 6.8,
+        "buffering_capacity": "MEDIUM",
+        "collection_condition": "UNKNOWN",
+        "collection_method": "UNKNOWN",
+        "collection_duration_min": null,
+        "assay_delay_min": null
+      },
+      "xerostomia": "UNKNOWN",
+      "stimulated": {
+        "saliva_flow_rate": null,
+        "saliva_ph": null,
+        "buffering_capacity": "NOT_TESTED",
+        "collection_condition": "UNKNOWN",
+        "collection_method": "UNKNOWN",
+        "collection_duration_min": null,
+        "assay_delay_min": null
+      }
+    },
+    "patient_id": "P-OHAI-20261201-007",
+    "sleep": {
+      "sleep_duration_hours": null,
+      "sleep_quality": "UNKNOWN",
+      "bruxism": "UNKNOWN",
+      "sleep_bruxism": "NOT_TESTED",
+      "daytime_clenching": "NOT_TESTED",
+      "mouth_breathing": "UNKNOWN",
+      "snoring": "UNKNOWN",
+      "sleep_apnea_risk": "UNKNOWN"
+    },
+    "psychology": {
+      "stress_level": "UNKNOWN",
+      "anxiety": "UNKNOWN",
+      "depression_screen": "UNKNOWN",
+      "oral_health_quality_of_life": "UNKNOWN",
+      "screening_tool": "NOT_PERFORMED",
+      "screening_result": "NOT_TESTED"
+    },
+    "patient_preferences": {
+      "treatment_expectation": "UNKNOWN",
+      "time_preference": "UNKNOWN",
+      "cost_sensitivity": "UNKNOWN",
+      "communication_style": "UNKNOWN",
+      "tooth_preservation_wish": "UNKNOWN",
+      "chief_complaint_priority": [],
+      "treatment_burden_tolerance": "UNKNOWN"
+    },
+    "reflux": {
+      "reflux_symptoms": [],
+      "reflux_frequency": "UNKNOWN",
+      "reflux_timing": "UNKNOWN",
+      "reflux_duration": "UNKNOWN",
+      "reflux_management": "UNKNOWN"
+    }
+  },
+  "encounter": {
+    "encounter_id": "E-OHAI-20261201-007",
+    "visit_date": "2026-11-26",
+    "case_status": "DRAFT",
+    "chief_complaint": [
+      "MOCK: 患者未描述明确主诉。"
+    ],
+    "objective_findings": "NOT_RECORDED",
+    "clinical_diagnosis": [
+      "NONE"
+    ],
+    "potential_etiology": [],
+    "etiology_hypothesis": [],
+    "interventions": [],
+    "diagnosis_records": []
+  },
+  "dentition": {
+    "dentition_overview": "",
+    "present_teeth_count": null,
+    "occlusal_relationship": "NOT_TESTED",
+    "occlusal_contact_count": null,
+    "premature_contact": "NOT_TESTED",
+    "occlusal_interference": "NOT_TESTED",
+    "masticatory_function": "NOT_TESTED",
+    "tmj_symptoms": [
+      "NONE"
+    ],
+    "imaging_type": "NOT_TESTED",
+    "imaging_findings": "NOT_RECORDED",
+    "imaging_image_ref": "NOT_APPLICABLE",
+    "periodontal_bone_loss": "NOT_TESTED",
+    "periapical_lesion": "NOT_TESTED",
+    "bruxism": "UNKNOWN",
+    "interproximal_gaps": [],
+    "crowding_by_arch": []
+  },
+  "teeth": [
+    {
+      "fdi_number": "11",
+      "tooth_status": "NOT_TESTED",
+      "tooth_mobility": "NOT_TESTED",
+      "furcation_involvement": "NOT_TESTED",
+      "furcation_anatomy": "UNKNOWN",
+      "furcation_applicability": "UNKNOWN",
+      "tooth_displacement": "NOT_TESTED",
+      "tooth_rotation": "NOT_TESTED",
+      "tooth_tilting": "NOT_TESTED",
+      "findings": {
+        "caries": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "periodontal": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "food_impaction": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "sensitivity": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "tooth_wear": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": [],
+          "wear_patterns": [],
+          "morphology": [],
+          "mechanism_hypotheses": [],
+          "potential_mechanisms": [],
+          "risk_factors": [],
+          "biological_responses": []
+        },
+        "tooth_loss": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": [],
+          "loss_category": "UNKNOWN"
+        },
+        "malocclusion": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "dentin_exposure": {
+          "status": "NOT_TESTED",
+          "surface_refs": [],
+          "note": ""
+        }
+      },
+      "surfaces": [],
+      "periodontal_sites": [],
+      "periodontal_original_summary": {
+        "status": "NOT_TESTED",
+        "raw_record": "{\"status\": \"NOT_TESTED\"}",
+        "source_note": "历史牙级汇总原值；未复制为六位点"
+      },
+      "pulp": {
+        "status": "NOT_TESTED",
+        "thermal_test": "NOT_TESTED",
+        "electric_test": "NOT_TESTED",
+        "percussion": "NOT_TESTED",
+        "palpation": "NOT_TESTED",
+        "spontaneous_pain": "NOT_TESTED",
+        "diagnosis": "NOT_TESTED",
+        "vitality_confirmed": "NOT_TESTED",
+        "periapical_diagnosis": "NOT_TESTED"
+      }
+    },
+    {
+      "fdi_number": "21",
+      "tooth_status": "NOT_TESTED",
+      "tooth_mobility": "NOT_TESTED",
+      "furcation_involvement": "NOT_TESTED",
+      "furcation_anatomy": "UNKNOWN",
+      "furcation_applicability": "UNKNOWN",
+      "tooth_displacement": "NOT_TESTED",
+      "tooth_rotation": "NOT_TESTED",
+      "tooth_tilting": "NOT_TESTED",
+      "findings": {
+        "caries": {
+          "status": "UNKNOWN",
+          "candidate_etiology": []
+        },
+        "periodontal": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "food_impaction": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "sensitivity": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "tooth_wear": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": [],
+          "wear_patterns": [],
+          "morphology": [],
+          "mechanism_hypotheses": [],
+          "potential_mechanisms": [],
+          "risk_factors": [],
+          "biological_responses": []
+        },
+        "tooth_loss": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": [],
+          "loss_category": "UNKNOWN"
+        },
+        "malocclusion": {
+          "status": "NOT_TESTED",
+          "candidate_etiology": []
+        },
+        "dentin_exposure": {
+          "status": "NOT_TESTED",
+          "surface_refs": [],
+          "note": ""
+        }
+      },
+      "surfaces": [],
+      "periodontal_sites": [],
+      "periodontal_original_summary": {
+        "status": "NOT_TESTED",
+        "raw_record": "{\"status\": \"NOT_TESTED\"}",
+        "source_note": "历史牙级汇总原值；未复制为六位点"
+      },
+      "pulp": {
+        "status": "NOT_TESTED",
+        "thermal_test": "NOT_TESTED",
+        "electric_test": "NOT_TESTED",
+        "percussion": "NOT_TESTED",
+        "palpation": "NOT_TESTED",
+        "spontaneous_pain": "NOT_TESTED",
+        "diagnosis": "NOT_TESTED",
+        "vitality_confirmed": "NOT_TESTED",
+        "periapical_diagnosis": "NOT_TESTED"
+      }
+    }
+  ],
+  "follow_ups": [],
+  "source_archive": {
+    "source_schema_version": "1.2",
+    "source_sha256": "e7b4a02d7dd410d4a73092a80ecd4fbf1bb74be25c8adaaadffce1aab108248a",
+    "data": {
+      "case_no": "OHAI-20261201-007",
+      "visit_date": "2026-11-26",
+      "case_status": "DRAFT",
+      "patient": {
+        "patient_pseudonym": "PATIENT_G",
+        "age_group": "10_19",
+        "sex": "M",
+        "systemic": {
+          "systemic_disease_history": [
+            "NONE"
+          ],
+          "diabetes_status": "NO",
+          "hypertension": "NO",
+          "autoimmune_disease": "NO",
+          "medication_history": [
+            "NONE"
+          ],
+          "allergy_history": [
+            "NONE"
+          ],
+          "smoking_status": "NEVER",
+          "alcohol_use": "NEVER"
+        },
+        "diet": {
+          "sugar_intake_frequency": "OCCASIONAL",
+          "acidic_drink_frequency": "RARELY",
+          "brushing_frequency": "TWICE_DAILY",
+          "brushing_method": "BASS",
+          "flossing": "DAILY"
+        },
+        "saliva": {
+          "unstimulated": {
+            "saliva_flow_rate": 1,
+            "saliva_ph": 6.8,
+            "buffering_capacity": "MEDIUM"
+          },
+          "xerostomia": "false"
+        }
+      },
+      "oral_exam": {
+        "chief_complaint": [
+          "MOCK: 患者未描述明确主诉。"
+        ],
+        "objective_findings": "NOT_RECORDED",
+        "etiology_hypothesis": [],
+        "final_diagnosis": [
+          "NONE"
+        ],
+        "occlusal_relationship": "NOT_TESTED",
+        "occlusal_contact_count": null,
+        "premature_contact": "NOT_TESTED",
+        "occlusal_interference": "NOT_TESTED",
+        "masticatory_function": "NOT_TESTED",
+        "tmj_symptoms": [
+          "NONE"
+        ],
+        "imaging_type": "NOT_TESTED",
+        "imaging_findings": "NOT_RECORDED",
+        "imaging_image_ref": "NOT_APPLICABLE",
+        "periodontal_bone_loss": "NOT_TESTED",
+        "periapical_lesion": "NOT_TESTED"
+      },
+      "teeth": [
+        {
+          "fdi_number": "11",
+          "tooth_status": "NOT_TESTED",
+          "findings": {
+            "caries": {
+              "status": "NOT_TESTED"
+            },
+            "periodontal": {
+              "status": "NOT_TESTED"
+            },
+            "food_impaction": {
+              "status": "NOT_TESTED"
+            },
+            "sensitivity": {
+              "status": "NOT_TESTED"
+            },
+            "tooth_wear": {
+              "status": "NOT_TESTED"
+            },
+            "tooth_loss": {
+              "status": "NOT_TESTED"
+            },
+            "malocclusion": {
+              "status": "NOT_TESTED"
+            }
+          }
+        },
+        {
+          "fdi_number": "21",
+          "tooth_status": "NOT_TESTED",
+          "findings": {
+            "caries": {
+              "status": "UNKNOWN"
+            },
+            "periodontal": {
+              "status": "NOT_TESTED"
+            },
+            "food_impaction": {
+              "status": "NOT_TESTED"
+            },
+            "sensitivity": {
+              "status": "NOT_TESTED"
+            },
+            "tooth_wear": {
+              "status": "NOT_TESTED"
+            },
+            "tooth_loss": {
+              "status": "NOT_TESTED"
+            },
+            "malocclusion": {
+              "status": "NOT_TESTED"
+            }
+          }
+        }
+      ],
+      "follow_ups": [],
+      "schema_version": "1.2",
+      "patient_id": "P-OHAI-20261201-007",
+      "encounter_id": "E-OHAI-20261201-007"
+    }
+  },
+  "migration": {
+    "source_schema_version": "1.2",
+    "migrated_at": "2026-12-07T08:25:35.911860+00:00",
+    "backup_ref": "OHAI-20261201-007.v1.2.backup.json",
+    "rollback_available": true,
+    "migration_tool": "migrate_clinical_data.py",
+    "coverage_status": "VERIFIED"
+  },
+  "migration_notes": [
+    {
+      "note_id": "MN-001",
+      "field_path": "patient_id",
+      "action": "MOVED",
+      "category": "STRUCTURAL",
+      "original_value": "P-OHAI-20261201-007",
+      "new_value": "P-OHAI-20261201-007",
+      "reason": "稳定患者标识移入患者级，值不变",
+      "requires_review": false
+    },
+    {
+      "note_id": "MN-002",
+      "field_path": "patient.sleep",
+      "action": "ADDED",
+      "category": "HISTORICAL_MISSING",
+      "original_value": null,
+      "new_value": null,
+      "reason": "历史无记录：UNKNOWN/NOT_TESTED，禁止推定无异常",
+      "requires_review": true
+    },
+    {
+      "note_id": "MN-003",
+      "field_path": "patient.psychology",
+      "action": "ADDED",
+      "category": "HISTORICAL_MISSING",
+      "original_value": null,
+      "new_value": null,
+      "reason": "历史无记录：UNKNOWN/NOT_TESTED，禁止推定无异常",
+      "requires_review": true
+    },
+    {
+      "note_id": "MN-004",
+      "field_path": "patient.patient_preferences",
+      "action": "ADDED",
+      "category": "HISTORICAL_MISSING",
+      "original_value": null,
+      "new_value": null,
+      "reason": "历史无记录：UNKNOWN/NOT_TESTED，禁止推定无异常",
+      "requires_review": true
+    },
+    {
+      "note_id": "MN-005",
+      "field_path": "patient.reflux",
+      "action": "ADDED",
+      "category": "HISTORICAL_MISSING",
+      "original_value": null,
+      "new_value": null,
+      "reason": "历史无记录：UNKNOWN/NOT_TESTED，禁止推定无异常",
+      "requires_review": true
+    },
+    {
+      "note_id": "MN-006",
+      "field_path": "patient.saliva.xerostomia",
+      "action": "NOT_MIGRATED_SEMANTIC_UNCLEAR",
+      "category": "SEMANTIC_UNCLEAR",
+      "original_value": "false",
+      "new_value": "UNKNOWN",
+      "reason": "false 采集语义不明，未报告口干不等于检查正常",
+      "requires_review": true
+    },
+    {
+      "note_id": "MN-007",
+      "field_path": "oral_exam.final_diagnosis",
+      "action": "RENAMED",
+      "category": "STRUCTURAL",
+      "original_value": [
+        "NONE"
+      ],
+      "new_value": [
+        "NONE"
+      ],
+      "reason": "迁移为临床诊断；不自动建立牙位关联",
+      "requires_review": true
+    },
+    {
+      "note_id": "MN-008",
+      "field_path": "encounter.potential_etiology",
+      "action": "ADDED",
+      "category": "STRUCTURAL",
+      "original_value": [],
+      "new_value": [],
+      "reason": "禁止由诊断自动派生病因",
+      "requires_review": true
+    },
+    {
+      "note_id": "MN-009",
+      "field_path": "oral_exam.periapical_lesion",
+      "action": "RESTORED",
+      "category": "STRUCTURAL",
+      "original_value": "NOT_TESTED",
+      "new_value": "NOT_TESTED",
+      "reason": "保持口腔整体/牙列级原始检查层级",
+      "requires_review": false
+    },
+    {
+      "note_id": "MN-010",
+      "field_path": "teeth.11.periodontal",
+      "action": "MOVED",
+      "category": "STRUCTURAL",
+      "original_value": {
+        "status": "NOT_TESTED",
+        "candidate_etiology": []
+      },
+      "new_value": {
+        "status": "NOT_TESTED",
+        "candidate_etiology": []
+      },
+      "reason": "原始汇总单独保留，不复制六位点",
+      "requires_review": true
+    },
+    {
+      "note_id": "MN-011",
+      "field_path": "teeth.21.periodontal",
+      "action": "MOVED",
+      "category": "STRUCTURAL",
+      "original_value": {
+        "status": "NOT_TESTED",
+        "candidate_etiology": []
+      },
+      "new_value": {
+        "status": "NOT_TESTED",
+        "candidate_etiology": []
+      },
+      "reason": "原始汇总单独保留，不复制六位点",
+      "requires_review": true
+    },
+    {
+      "note_id": "MN-COVERAGE-001",
+      "field_path": "migration.coverage_status",
+      "action": "CONVERTED",
+      "category": "STRUCTURAL",
+      "original_value": "PENDING_BASELINE_DIFF",
+      "new_value": "VERIFIED",
+      "reason": "A09.6 已收到完整 V0.2.2 基线，完成 171 个 V1.2 字段路径与 573 个 V1.3.2 字段路径差集核对、10 例 412 叶子字段逐字段比较；无未映射字段与无解释变化",
+      "requires_review": false
+    }
+  ],
+  "validation_warnings": [],
+  "patient_snapshots": [
+    {
+      "snapshot_id": "PS-OHAI-20261201-007-001",
+      "encounter_ref": "E-OHAI-20261201-007",
+      "captured_at": "2026-12-07T08:25:35.911860+00:00",
+      "variable_fields": {
+        "source": "首次迁移快照",
+        "diet": {
+          "sugar_intake_frequency": "OCCASIONAL",
+          "acidic_drink_frequency": "RARELY",
+          "brushing_frequency": "TWICE_DAILY",
+          "brushing_method": "BASS",
+          "flossing": "DAILY"
+        },
+        "saliva": {
+          "unstimulated": {
+            "saliva_flow_rate": 1,
+            "saliva_ph": 6.8,
+            "buffering_capacity": "MEDIUM",
+            "collection_condition": "UNKNOWN",
+            "collection_method": "UNKNOWN",
+            "collection_duration_min": null,
+            "assay_delay_min": null
+          },
+          "xerostomia": "UNKNOWN",
+          "stimulated": {
+            "saliva_flow_rate": null,
+            "saliva_ph": null,
+            "buffering_capacity": "NOT_TESTED",
+            "collection_condition": "UNKNOWN",
+            "collection_method": "UNKNOWN",
+            "collection_duration_min": null,
+            "assay_delay_min": null
+          }
+        },
+        "systemic": {
+          "systemic_disease_history": [
+            "NONE"
+          ],
+          "diabetes_status": "NO",
+          "hypertension": "NO",
+          "autoimmune_disease": "NO",
+          "medication_history": [
+            "NONE"
+          ],
+          "allergy_history": [
+            "NONE"
+          ],
+          "smoking_status": "NEVER",
+          "alcohol_use": "NEVER"
+        }
+      }
+    }
+  ]
+}
