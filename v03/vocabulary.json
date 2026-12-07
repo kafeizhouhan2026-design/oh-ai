@@ -1,0 +1,112 @@
+{
+  "labels": {
+    "CARIOGENIC_BIOFILM": "致龋生物膜",
+    "HIGH_SUGAR_FREQUENCY": "高糖摄入频率",
+    "POOR_ORAL_HYGIENE": "口腔卫生不良",
+    "LOW_SALIVARY_BUFFER": "唾液缓冲能力低",
+    "PIT_FISSURE_MORPHOLOGY": "窝沟形态深陷",
+    "ROOT_EXPOSURE": "根面暴露",
+    "RESTORATION_MARGIN_LEAKAGE": "修复体边缘微漏",
+    "PLAQUE_BIOFILM": "菌斑生物膜",
+    "CALCULUS": "牙石",
+    "SMOKING": "吸烟",
+    "DIABETES_MELLITUS": "糖尿病",
+    "OCCLUSAL_TRAUMA": "咬合创伤",
+    "RESTORATION_OVERHANG": "修复体悬突",
+    "GENETIC_PREDISPOSITION": "遗传易感",
+    "POOR_CONTACT_POINT": "邻接关系不良",
+    "LOST_MARGINAL_RIDGE": "边缘嵴破坏",
+    "MALOCCLUSION": "牙列不齐",
+    "OCCLUSAL_MORPHOLOGY": "咬合面形态异常",
+    "GINGIVAL_RECESSION": "牙龈退缩",
+    "DENTIN_EXPOSURE": "牙本质暴露",
+    "ENAMEL_WEAR": "牙釉质磨耗",
+    "WEDGE_DEFECT": "楔状缺损",
+    "ACID_EROSION": "酸蚀",
+    "TRAUMATIC_BRUSHING": "创伤性刷牙",
+    "ATTRITION": "磨耗",
+    "ABRASION": "磨损",
+    "EROSION": "酸蚀",
+    "BRUXISM": "磨牙症",
+    "ACIDIC_DIET": "酸性饮食",
+    "GASTROESOPHAGEAL_REFLUX": "胃食管反流",
+    "CARIES": "龋病",
+    "PERIODONTAL_DISEASE": "牙周病",
+    "TRAUMA": "外伤",
+    "CONGENITAL": "先天缺失",
+    "ORTHODONTIC_EXTRACTION": "正畸拔牙",
+    "IATROGENIC": "医源性",
+    "GENETIC": "遗传因素",
+    "ORAL_HABIT": "口腔不良习惯",
+    "PREMATURE_PRIMARY_TOOTH_LOSS": "乳牙早失",
+    "TOOTH_SIZE_DISCREPANCY": "牙量骨量不调",
+    "ANKYLOSS": "牙粘连",
+    "FRENULUM": "系带异常",
+    "ABFRACTION": "应力相关机制",
+    "BIOCORROSION": "生物腐蚀",
+    "GERD": "胃食管反流"
+  },
+  "groups": {
+    "caries": [
+      "CARIOGENIC_BIOFILM",
+      "HIGH_SUGAR_FREQUENCY",
+      "POOR_ORAL_HYGIENE",
+      "LOW_SALIVARY_BUFFER",
+      "PIT_FISSURE_MORPHOLOGY",
+      "ROOT_EXPOSURE",
+      "RESTORATION_MARGIN_LEAKAGE"
+    ],
+    "periodontal": [
+      "PLAQUE_BIOFILM",
+      "CALCULUS",
+      "SMOKING",
+      "DIABETES_MELLITUS",
+      "OCCLUSAL_TRAUMA",
+      "RESTORATION_OVERHANG",
+      "GENETIC_PREDISPOSITION"
+    ],
+    "food_impaction": [
+      "POOR_CONTACT_POINT",
+      "LOST_MARGINAL_RIDGE",
+      "MALOCCLUSION",
+      "OCCLUSAL_MORPHOLOGY",
+      "GINGIVAL_RECESSION",
+      "RESTORATION_OVERHANG"
+    ],
+    "sensitivity": [
+      "DENTIN_EXPOSURE",
+      "ENAMEL_WEAR",
+      "WEDGE_DEFECT",
+      "GINGIVAL_RECESSION",
+      "ACID_EROSION",
+      "TRAUMATIC_BRUSHING",
+      "RESTORATION_MARGIN_LEAKAGE"
+    ],
+    "tooth_wear": [
+      "ATTRITION",
+      "ABRASION",
+      "EROSION",
+      "WEDGE_DEFECT",
+      "BRUXISM",
+      "ACIDIC_DIET",
+      "GASTROESOPHAGEAL_REFLUX",
+      "OCCLUSAL_TRAUMA"
+    ],
+    "tooth_loss": [
+      "CARIES",
+      "PERIODONTAL_DISEASE",
+      "TRAUMA",
+      "CONGENITAL",
+      "ORTHODONTIC_EXTRACTION",
+      "IATROGENIC"
+    ],
+    "malocclusion": [
+      "GENETIC",
+      "ORAL_HABIT",
+      "PREMATURE_PRIMARY_TOOTH_LOSS",
+      "TOOTH_SIZE_DISCREPANCY",
+      "ANKYLOSS",
+      "FRENULUM"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+source_path,target_path,action,policy
+follow_ups[].follow_up_status,follow_ups[].follow_up_status,CONSERVATIVE_DEFAULT,未记载则 UNKNOWN
+dentition.interproximal_gaps[],dentition.interproximal_gaps[].adjacency_kind,ADDED,历史不补填临床结论
+dentition.interproximal_gaps[],dentition.interproximal_gaps[].adjacency_evidence,ADDED,仅医生明确记录
+encounter.etiology_hypothesis[].evidence,encounter.etiology_hypothesis[].individual_evidence,DEDUPLICATED,仅移除相同副本并保留档案
+encounter.diagnosis_records[].target_refs,encounter.diagnosis_records[].target_refs,SYNTHETIC_FIXTURE_CORRECTION,只清理 R4 三例样例中的重复父级诊断目标

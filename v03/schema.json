@@ -1,0 +1,4177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:oh-ai:schema:1.3.2:a10.1",
+  "title": "OH-AI Clinical Data Schema V1.3.2 · A10.1",
+  "description": "A09.5-B revision. diagnostic_weight is globally locked to null. VERIFIED never authorizes deterministic causal output.",
+  "type": "object",
+  "required": [
+    "case_no",
+    "patient",
+    "encounter",
+    "dentition",
+    "teeth",
+    "follow_ups",
+    "schema_version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.3.2"
+    },
+    "case_no": {
+      "type": "string",
+      "pattern": "^OHAI-[0-9]{8}-[0-9]{3}$"
+    },
+    "patient": {
+      "type": "object",
+      "required": [
+        "patient_id",
+        "patient_pseudonym"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "patient_id": {
+          "type": "string",
+          "pattern": "^P-OHAI-[A-Za-z0-9._-]+$"
+        },
+        "patient_pseudonym": {
+          "type": "string"
+        },
+        "age_group": {
+          "type": "string",
+          "enum": [
+            "0_9",
+            "10_19",
+            "20_29",
+            "30_39",
+            "40_49",
+            "50_59",
+            "60_69",
+            "70_79",
+            "80_PLUS",
+            "UNKNOWN"
+          ]
+        },
+        "sex": {
+          "type": "string",
+          "enum": [
+            "M",
+            "F",
+            "UNKNOWN"
+          ]
+        },
+        "systemic": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "systemic_disease_history": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "diabetes_status": {
+              "type": "string",
+              "enum": [
+                "NO",
+                "CONTROLLED",
+                "UNCONTROLLED",
+                "UNKNOWN"
+              ]
+            },
+            "hypertension": {
+              "type": "string",
+              "enum": [
+                "NO",
+                "CONTROLLED",
+                "UNCONTROLLED",
+                "UNKNOWN"
+              ]
+            },
+            "autoimmune_disease": {
+              "type": "string",
+              "enum": [
+                "NO",
+                "YES",
+                "UNKNOWN"
+              ]
+            },
+            "osteoporosis": {
+              "type": "string",
+              "enum": [
+                "NO",
+                "YES",
+                "UNKNOWN"
+              ]
+            },
+            "medication_history": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "allergy_history": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "smoking_status": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "FORMER",
+                "CURRENT",
+                "UNKNOWN"
+              ]
+            },
+            "alcohol_use": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "OCCASIONAL",
+                "SOCIAL",
+                "HEAVY",
+                "UNKNOWN"
+              ]
+            }
+          }
+        },
+        "diet": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sugar_intake_frequency": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "RARELY",
+                "OCCASIONAL",
+                "WEEKLY",
+                "DAILY",
+                "UNKNOWN"
+              ]
+            },
+            "acidic_drink_frequency": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "RARELY",
+                "OCCASIONAL",
+                "WEEKLY",
+                "DAILY",
+                "UNKNOWN"
+              ]
+            },
+            "acidic_food_frequency": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "RARELY",
+                "OCCASIONAL",
+                "WEEKLY",
+                "DAILY",
+                "UNKNOWN"
+              ]
+            },
+            "carbohydrate_snacking": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "RARELY",
+                "OCCASIONAL",
+                "WEEKLY",
+                "DAILY",
+                "UNKNOWN"
+              ]
+            },
+            "bedtime_snacking": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "OCCASIONAL",
+                "FREQUENT",
+                "UNKNOWN"
+              ]
+            },
+            "eating_pattern": {
+              "type": "string",
+              "enum": [
+                "REGULAR",
+                "IRREGULAR",
+                "FREQUENT_SNACKING",
+                "UNKNOWN"
+              ]
+            },
+            "brushing_frequency": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "ONCE_DAILY",
+                "TWICE_DAILY",
+                "GT_TWICE",
+                "UNKNOWN"
+              ]
+            },
+            "brushing_method": {
+              "type": "string",
+              "enum": [
+                "BASS",
+                "HORIZONTAL",
+                "ROLL",
+                "OTHER",
+                "UNKNOWN"
+              ]
+            },
+            "flossing": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "OCCASIONAL",
+                "DAILY",
+                "UNKNOWN"
+              ]
+            }
+          }
+        },
+        "reflux": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reflux_symptoms": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "HEARTBURN",
+                  "REGURGITATION",
+                  "ACID_TASTE",
+                  "NONE"
+                ]
+              }
+            },
+            "reflux_frequency": {
+              "type": "string",
+              "enum": [
+                "NEVER",
+                "OCCASIONAL",
+                "WEEKLY",
+                "DAILY",
+                "UNKNOWN"
+              ]
+            },
+            "reflux_timing": {
+              "type": "string",
+              "enum": [
+                "NIGHT",
+                "AFTER_MEAL",
+                "ALL_DAY",
+                "UNKNOWN"
+              ]
+            },
+            "reflux_duration": {
+              "type": "string",
+              "enum": [
+                "LT_1M",
+                "1_6M",
+                "GT_6M",
+                "UNKNOWN"
+              ]
+            },
+            "reflux_management": {
+              "type": "string",
+              "enum": [
+                "LIFESTYLE",
+                "MEDICATION",
+                "NONE",
+                "UNKNOWN"
+              ]
+            }
+          }
+        },
+        "sleep": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sleep_duration_hours": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 24
+            },
+            "sleep_quality": {
+              "type": "string",
+              "enum": [
+                "GOOD",
+                "FAIR",
+                "POOR",
+                "UNKNOWN"
+              ]
+            },
+            "bruxism": {
+              "type": "string",
+              "enum": [
+                "YES",
+                "NO",
+                "SUSPECTED",
+                "UNKNOWN"
+              ],
+              "description": "兼容保留：磨牙症总记；细分见 sleep_bruxism / daytime_clenching"
+            },
+            "mouth_breathing": {
+              "type": "string",
+              "enum": [
+                "YES",
+                "NO",
+                "UNKNOWN"
+              ]
+            },
+            "snoring": {
+              "type": "string",
+              "enum": [
+                "YES",
+                "NO",
+                "UNKNOWN"
+              ]
+            },
+            "sleep_apnea_risk": {
+              "type": "string",
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH",
+                "UNKNOWN"
+              ]
+            },
+            "sleep_bruxism": {
+              "type": "string",
+              "enum": [
+                "YES",
+                "NO",
+                "SUSPECTED",
+                "UNKNOWN",
+                "NOT_TESTED"
+              ],
+              "description": "睡眠磨牙（与日间紧咬分开）"
+            },
+            "daytime_clenching": {
+              "type": "string",
+              "enum": [
+                "YES",
+                "NO",
+                "SUSPECTED",
+                "UNKNOWN",
+                "NOT_TESTED"
+              ],
+              "description": "日间紧咬"
+            }
+          }
+        },
+        "psychology": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stress_level": {
+              "type": "string",
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH",
+                "UNKNOWN"
+              ]
+            },
+            "anxiety": {
+              "type": "string",
+              "enum": [
+                "YES",
+                "NO",
+                "UNKNOWN"
+              ]
+            },
+            "depression_screen": {
+              "type": "string",
+              "enum": [
+                "YES",
+                "NO",
+                "UNKNOWN"
+              ]
+            },
+            "oral_health_quality_of_life": {
+              "type": "string",
+              "enum": [
+                "GOOD",
+                "FAIR",
+                "POOR",
+                "UNKNOWN"
+              ]
+            },
+            "screening_tool": {
+              "type": "string",
+              "enum": [
+                "PHQ9",
+                "GAD7",
+                "DASS21",
+                "HADS",
+                "NOT_PERFORMED",
+                "UNKNOWN"
+              ],
+              "description": "心理筛查工具"
+            },
+            "screening_result": {
+              "type": "string",
+              "enum": [
+                "NEGATIVE",
+                "POSITIVE_MILD",
+                "POSITIVE_MODERATE",
+                "POSITIVE_SEVERE",
+                "UNKNOWN",
+                "NOT_TESTED"
+              ],
+              "description": "心理筛查结果"
+            }
+          }
+        },
+        "patient_preferences": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "treatment_expectation": {
+              "type": "string",
+              "enum": [
+                "CONSERVATIVE",
+                "AGGRESSIVE",
+                "MINIMAL",
+                "UNKNOWN"
+              ]
+            },
+            "time_preference": {
+              "type": "string",
+              "enum": [
+                "FLEXIBLE",
+                "WEEKDAY",
+                "WEEKEND",
+                "UNKNOWN"
+              ]
+            },
+            "cost_sensitivity": {
+              "type": "string",
+              "enum": [
+                "LOW",
+                "MEDIUM",
+                "HIGH",
+                "UNKNOWN"
+              ]
+            },
+            "communication_style": {
+              "type": "string",
+              "enum": [
+                "DETAILED",
+                "CONCISE",
+                "VISUAL",
+                "UNKNOWN"
+              ]
+            },
+            "tooth_preservation_wish": {
+              "type": "string",
+              "enum": [
+                "HIGH",
+                "MEDIUM",
+                "LOW",
+                "UNKNOWN"
+              ],
+              "description": "保牙意愿"
+            },
+            "chief_complaint_priority": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PAIN",
+                  "SENSITIVITY",
+                  "AESTHETICS",
+                  "FUNCTION",
+                  "FOOD_IMPACTION",
+                  "BLEEDING",
+                  "OTHER"
+                ]
+              },
+              "description": "主诉优先级（患者排序）"
+            },
+            "treatment_burden_tolerance": {
+              "type": "string",
+              "enum": [
+                "HIGH",
+                "MEDIUM",
+                "LOW",
+                "UNKNOWN"
+              ],
+              "description": "治疗负担耐受度"
+            }
+          }
+        },
+        "saliva": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "unstimulated": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "saliva_flow_rate": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "saliva_ph": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 4.0,
+                  "maximum": 8.5
+                },
+                "buffering_capacity": {
+                  "type": "string",
+                  "enum": [
+                    "LOW",
+                    "MEDIUM",
+                    "HIGH",
+                    "NOT_TESTED"
+                  ]
+                },
+                "collection_condition": {
+                  "type": "string",
+                  "enum": [
+                    "MORNING_FASTING",
+                    "MORNING_NON_FASTING",
+                    "AFTERNOON",
+                    "EVENING",
+                    "OTHER",
+                    "UNKNOWN"
+                  ],
+                  "description": "采集条件（时间段/空腹状态）"
+                },
+                "collection_method": {
+                  "type": "string",
+                  "enum": [
+                    "DROOLING",
+                    "SPITTING",
+                    "SWAB",
+                    "UNKNOWN"
+                  ],
+                  "description": "采集方法"
+                },
+                "collection_duration_min": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 30,
+                  "description": "采集时长（分钟）"
+                },
+                "assay_delay_min": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1440,
+                  "description": "采集至检测的时间间隔（分钟）"
+                }
+              }
+            },
+            "stimulated": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "saliva_flow_rate": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "saliva_ph": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 4.0,
+                  "maximum": 8.5
+                },
+                "buffering_capacity": {
+                  "type": "string",
+                  "enum": [
+                    "LOW",
+                    "MEDIUM",
+                    "HIGH",
+                    "NOT_TESTED"
+                  ]
+                },
+                "collection_condition": {
+                  "type": "string",
+                  "enum": [
+                    "MORNING_FASTING",
+                    "MORNING_NON_FASTING",
+                    "AFTERNOON",
+                    "EVENING",
+                    "OTHER",
+                    "UNKNOWN"
+                  ],
+                  "description": "采集条件（时间段/空腹状态）"
+                },
+                "collection_method": {
+                  "type": "string",
+                  "enum": [
+                    "DROOLING",
+                    "SPITTING",
+                    "SWAB",
+                    "UNKNOWN"
+                  ],
+                  "description": "采集方法"
+                },
+                "collection_duration_min": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 30,
+                  "description": "采集时长（分钟）"
+                },
+                "assay_delay_min": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1440,
+                  "description": "采集至检测的时间间隔（分钟）"
+                }
+              }
+            },
+            "xerostomia": {
+              "type": "string",
+              "enum": [
+                "NOT_TESTED",
+                "UNKNOWN",
+                "NOT_APPLICABLE",
+                "NORMAL",
+                "ABNORMAL"
+              ],
+              "description": "口干"
+            }
+          }
+        }
+      }
+    },
+    "encounter": {
+      "type": "object",
+      "required": [
+        "encounter_id",
+        "chief_complaint",
+        "clinical_diagnosis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "encounter_id": {
+          "type": "string",
+          "pattern": "^E-OHAI-[A-Za-z0-9._-]+$"
+        },
+        "visit_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "case_status": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "SAVED",
+            "SUBMITTED",
+            "ARCHIVED"
+          ]
+        },
+        "chief_complaint": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "objective_findings": {
+          "type": "string"
+        },
+        "clinical_diagnosis": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "DENTAL_CARIES",
+              "PERIODONTAL_DISEASE",
+              "FOOD_IMPACTION",
+              "TOOTH_SENSITIVITY",
+              "TOOTH_WEAR",
+              "TOOTH_LOSS",
+              "MALOCCLUSION",
+              "NONE"
+            ]
+          }
+        },
+        "potential_etiology": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "etiology_code",
+              "etiology_label_zh",
+              "verification_status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "etiology_code": {
+                "type": "string"
+              },
+              "etiology_label_zh": {
+                "type": "string"
+              },
+              "verification_status": {
+                "type": "string",
+                "enum": [
+                  "UNVERIFIED_HYPOTHESIS",
+                  "LIKELY",
+                  "VERIFIED"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "evidence_type",
+                    "evidence_source",
+                    "description"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "evidence_id": {
+                      "type": "string"
+                    },
+                    "evidence_type": {
+                      "type": "string",
+                      "enum": [
+                        "SUPPORTING",
+                        "OPPOSING",
+                        "MISSING_INFO"
+                      ],
+                      "description": "支持证据 / 反对证据 / 缺失信息"
+                    },
+                    "evidence_source": {
+                      "type": "string",
+                      "enum": [
+                        "GROUP_EVIDENCE",
+                        "INDIVIDUAL_EVIDENCE"
+                      ],
+                      "description": "群体循证依据 / 个体患者证据（分别记录）"
+                    },
+                    "source_ref": {
+                      "type": "string",
+                      "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "recorded_by": {
+                      "type": "string"
+                    },
+                    "recorded_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              },
+              "diagnostic_weight": {
+                "type": "null",
+                "const": null
+              },
+              "attachment": {
+                "type": "string",
+                "enum": [
+                  "PRIMARY",
+                  "CONTRIBUTORY",
+                  "UNKNOWN"
+                ]
+              },
+              "individual_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "evidence_type",
+                    "evidence_source",
+                    "description"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "evidence_id": {
+                      "type": "string"
+                    },
+                    "evidence_type": {
+                      "type": "string",
+                      "enum": [
+                        "SUPPORTING",
+                        "OPPOSING",
+                        "MISSING_INFO"
+                      ],
+                      "description": "支持证据 / 反对证据 / 缺失信息"
+                    },
+                    "evidence_source": {
+                      "type": "string",
+                      "enum": [
+                        "GROUP_EVIDENCE",
+                        "INDIVIDUAL_EVIDENCE"
+                      ],
+                      "description": "群体循证依据 / 个体患者证据（分别记录）"
+                    },
+                    "source_ref": {
+                      "type": "string",
+                      "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "recorded_by": {
+                      "type": "string"
+                    },
+                    "recorded_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              },
+              "population_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "evidence_type",
+                    "evidence_source",
+                    "description"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "evidence_id": {
+                      "type": "string"
+                    },
+                    "evidence_type": {
+                      "type": "string",
+                      "enum": [
+                        "SUPPORTING",
+                        "OPPOSING",
+                        "MISSING_INFO"
+                      ],
+                      "description": "支持证据 / 反对证据 / 缺失信息"
+                    },
+                    "evidence_source": {
+                      "type": "string",
+                      "enum": [
+                        "GROUP_EVIDENCE",
+                        "INDIVIDUAL_EVIDENCE"
+                      ],
+                      "description": "群体循证依据 / 个体患者证据（分别记录）"
+                    },
+                    "source_ref": {
+                      "type": "string",
+                      "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "recorded_by": {
+                      "type": "string"
+                    },
+                    "recorded_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              },
+              "etiology_category": {
+                "type": "string",
+                "enum": [
+                  "DISEASE_MECHANISM",
+                  "RISK_FACTOR",
+                  "LOCAL_PROMOTING_FACTOR",
+                  "CLINICAL_MANIFESTATION",
+                  "INDIVIDUAL_HYPOTHESIS"
+                ]
+              },
+              "deterministic_causal_claim": {
+                "type": "boolean",
+                "const": false,
+                "description": "Even VERIFIED evidence never authorizes deterministic individual causal output."
+              }
+            }
+          }
+        },
+        "etiology_hypothesis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "hypothesis",
+              "basis"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "hypothesis": {
+                "type": "string"
+              },
+              "basis": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "evidence_type",
+                    "evidence_source",
+                    "description"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "evidence_id": {
+                      "type": "string"
+                    },
+                    "evidence_type": {
+                      "type": "string",
+                      "enum": [
+                        "SUPPORTING",
+                        "OPPOSING",
+                        "MISSING_INFO"
+                      ],
+                      "description": "支持证据 / 反对证据 / 缺失信息"
+                    },
+                    "evidence_source": {
+                      "type": "string",
+                      "enum": [
+                        "GROUP_EVIDENCE",
+                        "INDIVIDUAL_EVIDENCE"
+                      ],
+                      "description": "群体循证依据 / 个体患者证据（分别记录）"
+                    },
+                    "source_ref": {
+                      "type": "string",
+                      "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "recorded_by": {
+                      "type": "string"
+                    },
+                    "recorded_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                "description": "兼容数组（迁移自 V1.2 basis）；建议使用 individual_evidence"
+              },
+              "verification_status": {
+                "type": "string",
+                "enum": [
+                  "UNVERIFIED_HYPOTHESIS",
+                  "LIKELY",
+                  "VERIFIED"
+                ]
+              },
+              "individual_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "evidence_type",
+                    "evidence_source",
+                    "description"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "evidence_id": {
+                      "type": "string"
+                    },
+                    "evidence_type": {
+                      "type": "string",
+                      "enum": [
+                        "SUPPORTING",
+                        "OPPOSING",
+                        "MISSING_INFO"
+                      ],
+                      "description": "支持证据 / 反对证据 / 缺失信息"
+                    },
+                    "evidence_source": {
+                      "type": "string",
+                      "enum": [
+                        "GROUP_EVIDENCE",
+                        "INDIVIDUAL_EVIDENCE"
+                      ],
+                      "description": "群体循证依据 / 个体患者证据（分别记录）"
+                    },
+                    "source_ref": {
+                      "type": "string",
+                      "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "recorded_by": {
+                      "type": "string"
+                    },
+                    "recorded_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                "description": "个体患者证据（支持/反对/缺失信息）"
+              },
+              "population_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "evidence_type",
+                    "evidence_source",
+                    "description"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "evidence_id": {
+                      "type": "string"
+                    },
+                    "evidence_type": {
+                      "type": "string",
+                      "enum": [
+                        "SUPPORTING",
+                        "OPPOSING",
+                        "MISSING_INFO"
+                      ],
+                      "description": "支持证据 / 反对证据 / 缺失信息"
+                    },
+                    "evidence_source": {
+                      "type": "string",
+                      "enum": [
+                        "GROUP_EVIDENCE",
+                        "INDIVIDUAL_EVIDENCE"
+                      ],
+                      "description": "群体循证依据 / 个体患者证据（分别记录）"
+                    },
+                    "source_ref": {
+                      "type": "string",
+                      "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "recorded_by": {
+                      "type": "string"
+                    },
+                    "recorded_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                },
+                "description": "群体循证依据（支持/反对/缺失信息）"
+              },
+              "etiology_category": {
+                "type": "string",
+                "enum": [
+                  "DISEASE_MECHANISM",
+                  "RISK_FACTOR",
+                  "LOCAL_PROMOTING_FACTOR",
+                  "CLINICAL_MANIFESTATION",
+                  "INDIVIDUAL_HYPOTHESIS"
+                ],
+                "description": "病因五分类（A09.3 P1-2）"
+              },
+              "diagnostic_weight": {
+                "type": "null",
+                "const": null
+              },
+              "deterministic_causal_claim": {
+                "type": "boolean",
+                "const": false,
+                "description": "Even VERIFIED evidence never authorizes deterministic individual causal output."
+              }
+            }
+          }
+        },
+        "interventions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "intervention_id",
+              "intervention_type"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "intervention_id": {
+                "type": "string"
+              },
+              "intervention_type": {
+                "type": "string",
+                "enum": [
+                  "RESTORATION",
+                  "PERIODONTAL_SCALING",
+                  "DESENSITIZATION",
+                  "WEAR_MANAGEMENT",
+                  "EXTRACTION",
+                  "ORTHODONTIC",
+                  "MEDICATION",
+                  "LIFESTYLE_COUNSELING",
+                  "FOLLOW_UP_ONLY",
+                  "OTHER"
+                ]
+              },
+              "target_fdi": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "intervention_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "performed_by": {
+                "type": "string"
+              },
+              "materials": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "parameters": {
+                "type": "object"
+              },
+              "patient_consent": {
+                "type": "string",
+                "enum": [
+                  "CONSENTED",
+                  "DECLINED",
+                  "NOT_RECORDED"
+                ]
+              },
+              "outcome_summary": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "diagnosis_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "diagnosis_id",
+              "diagnosis",
+              "scope",
+              "target_refs",
+              "evidence_refs"
+            ],
+            "properties": {
+              "diagnosis_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "diagnosis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "enum": [
+                  "TOOTH",
+                  "SURFACE",
+                  "PERIODONTAL_SITE",
+                  "DENTITION",
+                  "PATIENT"
+                ]
+              },
+              "target_refs": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence_refs": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "dentition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dentition_overview": {
+          "type": "string"
+        },
+        "present_teeth_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 32
+        },
+        "occlusal_relationship": {
+          "type": "string",
+          "enum": [
+            "CLASS_I",
+            "CLASS_II",
+            "CLASS_III",
+            "NOT_TESTED"
+          ],
+          "description": "Angle 分类（牙列级，A09.3 P1-6 确认）"
+        },
+        "occlusal_contact_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 32
+        },
+        "premature_contact": {
+          "type": "string",
+          "enum": [
+            "NOT_TESTED",
+            "UNKNOWN",
+            "NOT_APPLICABLE",
+            "NORMAL",
+            "ABNORMAL"
+          ]
+        },
+        "occlusal_interference": {
+          "type": "string",
+          "enum": [
+            "NOT_TESTED",
+            "UNKNOWN",
+            "NOT_APPLICABLE",
+            "NORMAL",
+            "ABNORMAL"
+          ]
+        },
+        "masticatory_function": {
+          "type": "string",
+          "enum": [
+            "NORMAL",
+            "REDUCED",
+            "IMPAIRED",
+            "NOT_TESTED"
+          ]
+        },
+        "bruxism": {
+          "type": "string",
+          "enum": [
+            "YES",
+            "NO",
+            "SUSPECTED",
+            "UNKNOWN"
+          ]
+        },
+        "tmj_symptoms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "CLICKING",
+              "PAIN",
+              "LOCKING"
+            ]
+          }
+        },
+        "imaging_type": {
+          "type": "string",
+          "enum": [
+            "PERIAPICAL",
+            "PANORAMIC",
+            "CBCT",
+            "NOT_TESTED"
+          ]
+        },
+        "imaging_findings": {
+          "type": "string"
+        },
+        "imaging_image_ref": {
+          "type": "string"
+        },
+        "periodontal_bone_loss": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "MILD",
+            "MODERATE",
+            "SEVERE",
+            "NOT_TESTED"
+          ]
+        },
+        "interproximal_gaps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "gap_id",
+              "tooth_pair"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "gap_id": {
+                "type": "string"
+              },
+              "tooth_pair": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[1-4][1-8]$"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "contact_quality": {
+                "type": "string",
+                "enum": [
+                  "TIGHT",
+                  "LOOSE",
+                  "OPEN",
+                  "NOT_TESTED"
+                ]
+              },
+              "food_impaction_status": {
+                "type": "string",
+                "enum": [
+                  "NOT_TESTED",
+                  "UNKNOWN",
+                  "NOT_APPLICABLE",
+                  "NORMAL",
+                  "ABNORMAL"
+                ]
+              },
+              "impaction_type": {
+                "type": "string",
+                "enum": [
+                  "VERTICAL",
+                  "HORIZONTAL",
+                  "MIXED",
+                  "NOT_APPLICABLE"
+                ],
+                "description": "嵌塞类型（含混合型 MIXED）"
+              },
+              "marginal_ridge": {
+                "type": "string",
+                "enum": [
+                  "INTACT",
+                  "WORN",
+                  "FRACTURED",
+                  "NOT_TESTED"
+                ]
+              },
+              "restoration_overhang": {
+                "type": "string",
+                "enum": [
+                  "NOT_TESTED",
+                  "UNKNOWN",
+                  "NOT_APPLICABLE",
+                  "NORMAL",
+                  "ABNORMAL"
+                ]
+              },
+              "dynamic_contact": {
+                "type": "string",
+                "enum": [
+                  "NOT_TESTED",
+                  "UNKNOWN",
+                  "NOT_APPLICABLE",
+                  "NORMAL",
+                  "ABNORMAL",
+                  "STABLE",
+                  "CHANGED_WITH_FUNCTION",
+                  "PROGRESSIVE_OPENING"
+                ],
+                "description": "动态邻接关系（功能运动中邻接变化）"
+              },
+              "marginal_ridge_height_diff_mm": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 5,
+                "description": "边缘嵴高度差（mm）"
+              },
+              "adjacency_kind": {
+                "enum": [
+                  "ANATOMICAL",
+                  "CLINICAL"
+                ],
+                "title": "邻接依据"
+              },
+              "adjacency_evidence": {
+                "type": "string",
+                "minLength": 1,
+                "title": "观察到的临床邻接依据"
+              }
+            }
+          }
+        },
+        "crowding_by_arch": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "arch"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "arch": {
+                "type": "string",
+                "enum": [
+                  "UPPER",
+                  "LOWER"
+                ]
+              },
+              "crowding_mm": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 20
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "MILD",
+                  "MODERATE",
+                  "SEVERE",
+                  "NOT_TESTED",
+                  "UNKNOWN"
+                ]
+              }
+            }
+          },
+          "description": "牙列拥挤按牙弓记录（上颌/下颌）"
+        },
+        "periapical_lesion": {
+          "type": "string",
+          "enum": [
+            "NOT_TESTED",
+            "UNKNOWN",
+            "NOT_APPLICABLE",
+            "NORMAL",
+            "ABNORMAL"
+          ],
+          "description": "根尖周病变（牙列/口腔整体级汇总；V1.2 oral_exam.periapical_lesion 原层级恢复，A09.3 P0-2）"
+        }
+      }
+    },
+    "teeth": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "fdi_number",
+          "tooth_status",
+          "findings"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "fdi_number": {
+            "type": "string",
+            "pattern": "^[1-4][1-8]$",
+            "description": "FDI 牙位，同一病例内唯一（跨字段规则见 Clinical_Validation_Rules_V1.3.md）"
+          },
+          "tooth_status": {
+            "type": "string",
+            "enum": [
+              "PRESENT",
+              "MISSING",
+              "IMPLANT",
+              "NOT_TESTED"
+            ]
+          },
+          "tooth_mobility": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "I",
+              "II",
+              "III",
+              "NOT_TESTED"
+            ]
+          },
+          "furcation_involvement": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "CLASS_I",
+              "CLASS_II",
+              "CLASS_III",
+              "NOT_APPLICABLE",
+              "NOT_TESTED"
+            ]
+          },
+          "pulp": {
+            "type": "object",
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NOT_TESTED",
+                  "UNKNOWN",
+                  "NOT_APPLICABLE",
+                  "NORMAL",
+                  "ABNORMAL"
+                ],
+                "description": "牙髓检查状态"
+              },
+              "thermal_test": {
+                "type": "string",
+                "enum": [
+                  "NORMAL",
+                  "EXAGGERATED",
+                  "LINGERING",
+                  "NO_RESPONSE",
+                  "NOT_TESTED"
+                ],
+                "description": "冷热感觉测试（牙髓感觉；不等同于血供活力）"
+              },
+              "electric_test": {
+                "type": "string",
+                "enum": [
+                  "NORMAL",
+                  "ABNORMAL",
+                  "NO_RESPONSE",
+                  "NOT_TESTED"
+                ],
+                "description": "电感觉测试（牙髓感觉；不等同于血供活力）"
+              },
+              "percussion": {
+                "type": "string",
+                "enum": [
+                  "NOT_TESTED",
+                  "UNKNOWN",
+                  "NOT_APPLICABLE",
+                  "NORMAL",
+                  "ABNORMAL"
+                ],
+                "description": "叩诊"
+              },
+              "palpation": {
+                "type": "string",
+                "enum": [
+                  "NOT_TESTED",
+                  "UNKNOWN",
+                  "NOT_APPLICABLE",
+                  "NORMAL",
+                  "ABNORMAL"
+                ],
+                "description": "触诊"
+              },
+              "spontaneous_pain": {
+                "type": "string",
+                "enum": [
+                  "YES",
+                  "NO",
+                  "UNKNOWN",
+                  "NOT_TESTED"
+                ]
+              },
+              "diagnosis": {
+                "type": "string",
+                "enum": [
+                  "NORMAL",
+                  "REVERSIBLE_PULPITIS",
+                  "IRREVERSIBLE_PULPITIS",
+                  "PULP_NECROSIS",
+                  "PERIAPICAL_PERIODONTITIS",
+                  "NOT_TESTED"
+                ]
+              },
+              "vitality_confirmed": {
+                "type": "string",
+                "enum": [
+                  "YES",
+                  "NO",
+                  "UNKNOWN",
+                  "NOT_TESTED"
+                ],
+                "description": "血供活力是否经直接证据确认（如激光多普勒）；感觉测试不构成确认"
+              },
+              "periapical_diagnosis": {
+                "type": "string",
+                "enum": [
+                  "NORMAL",
+                  "APICAL_PERIODONTITIS",
+                  "ACUTE_APICAL_ABSCESS",
+                  "CONDENSING_OSTEITIS",
+                  "PERIAPICAL_GRANULOMA_SUSPECTED",
+                  "NOT_TESTED",
+                  "UNKNOWN"
+                ],
+                "description": "根尖周诊断（独立于牙髓诊断）"
+              }
+            }
+          },
+          "findings": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "caries": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "PIT_FISSURE",
+                      "SMOOTH",
+                      "ROOT",
+                      "RECURRENT",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "severity": {
+                    "type": "string",
+                    "enum": [
+                      "INITIAL",
+                      "MODERATE",
+                      "DEEP",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "candidate_etiology": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "etiology_code",
+                        "etiology_label_zh",
+                        "verification_status"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "etiology_code": {
+                          "type": "string"
+                        },
+                        "etiology_label_zh": {
+                          "type": "string"
+                        },
+                        "verification_status": {
+                          "type": "string",
+                          "enum": [
+                            "UNVERIFIED_HYPOTHESIS",
+                            "LIKELY",
+                            "VERIFIED"
+                          ]
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "diagnostic_weight": {
+                          "type": "null",
+                          "const": null
+                        },
+                        "attachment": {
+                          "type": "string",
+                          "enum": [
+                            "PRIMARY",
+                            "CONTRIBUTORY",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "individual_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "population_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "etiology_category": {
+                          "type": "string",
+                          "enum": [
+                            "DISEASE_MECHANISM",
+                            "RISK_FACTOR",
+                            "LOCAL_PROMOTING_FACTOR",
+                            "CLINICAL_MANIFESTATION",
+                            "INDIVIDUAL_HYPOTHESIS"
+                          ]
+                        },
+                        "deterministic_causal_claim": {
+                          "type": "boolean",
+                          "const": false,
+                          "description": "Even VERIFIED evidence never authorizes deterministic individual causal output."
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "periodontal": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "probing_depth": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 15
+                  },
+                  "attachment_loss": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 15
+                  },
+                  "bleeding_on_probing": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "candidate_etiology": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "etiology_code",
+                        "etiology_label_zh",
+                        "verification_status"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "etiology_code": {
+                          "type": "string"
+                        },
+                        "etiology_label_zh": {
+                          "type": "string"
+                        },
+                        "verification_status": {
+                          "type": "string",
+                          "enum": [
+                            "UNVERIFIED_HYPOTHESIS",
+                            "LIKELY",
+                            "VERIFIED"
+                          ]
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "diagnostic_weight": {
+                          "type": "null",
+                          "const": null
+                        },
+                        "attachment": {
+                          "type": "string",
+                          "enum": [
+                            "PRIMARY",
+                            "CONTRIBUTORY",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "individual_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "population_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "etiology_category": {
+                          "type": "string",
+                          "enum": [
+                            "DISEASE_MECHANISM",
+                            "RISK_FACTOR",
+                            "LOCAL_PROMOTING_FACTOR",
+                            "CLINICAL_MANIFESTATION",
+                            "INDIVIDUAL_HYPOTHESIS"
+                          ]
+                        },
+                        "deterministic_causal_claim": {
+                          "type": "boolean",
+                          "const": false,
+                          "description": "Even VERIFIED evidence never authorizes deterministic individual causal output."
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "food_impaction": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "VERTICAL",
+                      "HORIZONTAL",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "candidate_etiology": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "etiology_code",
+                        "etiology_label_zh",
+                        "verification_status"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "etiology_code": {
+                          "type": "string"
+                        },
+                        "etiology_label_zh": {
+                          "type": "string"
+                        },
+                        "verification_status": {
+                          "type": "string",
+                          "enum": [
+                            "UNVERIFIED_HYPOTHESIS",
+                            "LIKELY",
+                            "VERIFIED"
+                          ]
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "diagnostic_weight": {
+                          "type": "null",
+                          "const": null
+                        },
+                        "attachment": {
+                          "type": "string",
+                          "enum": [
+                            "PRIMARY",
+                            "CONTRIBUTORY",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "individual_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "population_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "etiology_category": {
+                          "type": "string",
+                          "enum": [
+                            "DISEASE_MECHANISM",
+                            "RISK_FACTOR",
+                            "LOCAL_PROMOTING_FACTOR",
+                            "CLINICAL_MANIFESTATION",
+                            "INDIVIDUAL_HYPOTHESIS"
+                          ]
+                        },
+                        "deterministic_causal_claim": {
+                          "type": "boolean",
+                          "const": false,
+                          "description": "Even VERIFIED evidence never authorizes deterministic individual causal output."
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "sensitivity": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "trigger": {
+                    "type": "string",
+                    "enum": [
+                      "COLD",
+                      "HOT",
+                      "ACID",
+                      "MECHANICAL",
+                      "SWEET",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "degree": {
+                    "type": "string",
+                    "enum": [
+                      "MILD",
+                      "MODERATE",
+                      "SEVERE",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "candidate_etiology": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "etiology_code",
+                        "etiology_label_zh",
+                        "verification_status"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "etiology_code": {
+                          "type": "string"
+                        },
+                        "etiology_label_zh": {
+                          "type": "string"
+                        },
+                        "verification_status": {
+                          "type": "string",
+                          "enum": [
+                            "UNVERIFIED_HYPOTHESIS",
+                            "LIKELY",
+                            "VERIFIED"
+                          ]
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "diagnostic_weight": {
+                          "type": "null",
+                          "const": null
+                        },
+                        "attachment": {
+                          "type": "string",
+                          "enum": [
+                            "PRIMARY",
+                            "CONTRIBUTORY",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "individual_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "population_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "etiology_category": {
+                          "type": "string",
+                          "enum": [
+                            "DISEASE_MECHANISM",
+                            "RISK_FACTOR",
+                            "LOCAL_PROMOTING_FACTOR",
+                            "CLINICAL_MANIFESTATION",
+                            "INDIVIDUAL_HYPOTHESIS"
+                          ]
+                        },
+                        "deterministic_causal_claim": {
+                          "type": "boolean",
+                          "const": false,
+                          "description": "Even VERIFIED evidence never authorizes deterministic individual causal output."
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "tooth_wear": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "wear_patterns": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "WEAR_FACET",
+                        "CUPPING",
+                        "WEDGE_DEFECT",
+                        "FLATTENING",
+                        "CRACK",
+                        "OTHER"
+                      ]
+                    },
+                    "description": "Objective morphology only. ATTRITION/ABRASION/EROSION are mechanisms and must not appear here."
+                  },
+                  "mechanism_hypotheses": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "etiology_code",
+                        "verification_status",
+                        "diagnostic_weight"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "etiology_code": {
+                          "type": "string"
+                        },
+                        "etiology_label_zh": {
+                          "type": "string"
+                        },
+                        "verification_status": {
+                          "type": "string",
+                          "enum": [
+                            "UNVERIFIED_HYPOTHESIS",
+                            "LIKELY",
+                            "VERIFIED"
+                          ]
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "CLINICAL_EXAMINATION",
+                                  "IMAGING",
+                                  "LABORATORY",
+                                  "PATIENT_REPORT",
+                                  "LITERATURE",
+                                  "OTHER"
+                                ]
+                              },
+                              "evidence_ref": {
+                                "type": "string"
+                              },
+                              "description": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "diagnostic_weight": {
+                          "type": "null",
+                          "const": null
+                        },
+                        "attachment": {
+                          "type": "string",
+                          "enum": [
+                            "PRIMARY",
+                            "CONTRIBUTORY",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "individual_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        },
+                        "population_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                          }
+                        },
+                        "mechanism": {
+                          "type": "string",
+                          "enum": [
+                            "ATTRITION",
+                            "ABRASION",
+                            "EROSION",
+                            "BIOCORROSION",
+                            "ABFRACTION",
+                            "OCCLUSAL_OVERLOAD",
+                            "UNKNOWN"
+                          ],
+                          "description": "Potential mechanism, not an objective morphology."
+                        },
+                        "deterministic_causal_claim": {
+                          "type": "boolean",
+                          "const": false,
+                          "description": "Even VERIFIED evidence never authorizes deterministic individual causal output."
+                        }
+                      }
+                    }
+                  },
+                  "severity": {
+                    "type": "string",
+                    "enum": [
+                      "MILD",
+                      "MODERATE",
+                      "SEVERE",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "candidate_etiology": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "etiology_code",
+                        "etiology_label_zh",
+                        "verification_status"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "etiology_code": {
+                          "type": "string"
+                        },
+                        "etiology_label_zh": {
+                          "type": "string"
+                        },
+                        "verification_status": {
+                          "type": "string",
+                          "enum": [
+                            "UNVERIFIED_HYPOTHESIS",
+                            "LIKELY",
+                            "VERIFIED"
+                          ]
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "diagnostic_weight": {
+                          "type": "null",
+                          "const": null
+                        },
+                        "attachment": {
+                          "type": "string",
+                          "enum": [
+                            "PRIMARY",
+                            "CONTRIBUTORY",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "individual_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "population_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "etiology_category": {
+                          "type": "string",
+                          "enum": [
+                            "DISEASE_MECHANISM",
+                            "RISK_FACTOR",
+                            "LOCAL_PROMOTING_FACTOR",
+                            "CLINICAL_MANIFESTATION",
+                            "INDIVIDUAL_HYPOTHESIS"
+                          ]
+                        },
+                        "deterministic_causal_claim": {
+                          "type": "boolean",
+                          "const": false,
+                          "description": "Even VERIFIED evidence never authorizes deterministic individual causal output."
+                        }
+                      }
+                    }
+                  },
+                  "morphology": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "WEAR_FACET",
+                        "CUPPING",
+                        "WEDGE_DEFECT",
+                        "FLATTENING",
+                        "CRACK",
+                        "OTHER"
+                      ]
+                    },
+                    "description": "Objective findings: wear facet, cupping, wedge defect, flattening, crack or other."
+                  },
+                  "potential_mechanisms": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "mechanism",
+                        "verification_status"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "mechanism": {
+                          "type": "string",
+                          "enum": [
+                            "ATTRITION",
+                            "ABRASION",
+                            "EROSION",
+                            "BIOCORROSION",
+                            "ABFRACTION",
+                            "OCCLUSAL_OVERLOAD",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "verification_status": {
+                          "type": "string",
+                          "enum": [
+                            "UNVERIFIED_HYPOTHESIS",
+                            "LIKELY",
+                            "VERIFIED"
+                          ]
+                        },
+                        "diagnostic_weight": {
+                          "type": "null",
+                          "const": null
+                        },
+                        "individual_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "population_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "note": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "description": "潜在机制（维度2）：默认 UNVERIFIED_HYPOTHESIS；楔状缺损不得默认归因于应力（ABFRACTION 需证据，CR-015）"
+                  },
+                  "risk_factors": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "BRUXISM",
+                        "ACIDIC_DIET",
+                        "GASTROESOPHAGEAL_REFLUX",
+                        "HARD_TOOTHBRUSH",
+                        "TRAUMATIC_BRUSHING",
+                        "OCCLUSAL_TRAUMA",
+                        "MEDICATION_XEROSTOMIA",
+                        "OTHER"
+                      ]
+                    },
+                    "description": "危险因素（维度3）"
+                  },
+                  "biological_responses": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "SENSITIVITY",
+                        "PULP_INVOLVEMENT",
+                        "SECONDARY_DENTIN",
+                        "NONE_OBSERVED",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "description": "生物学反应（维度4）"
+                  }
+                }
+              },
+              "tooth_loss": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "CARIES",
+                      "PERIODONTAL",
+                      "TRAUMA",
+                      "DEVELOPMENTAL",
+                      "THERAPEUTIC_EXTRACTION",
+                      "OTHER",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "prosthesis": {
+                    "type": "string",
+                    "enum": [
+                      "NONE",
+                      "FIXED",
+                      "REMOVABLE",
+                      "IMPLANT",
+                      "NOT_APPLICABLE"
+                    ]
+                  },
+                  "candidate_etiology": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "etiology_code",
+                        "etiology_label_zh",
+                        "verification_status"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "etiology_code": {
+                          "type": "string"
+                        },
+                        "etiology_label_zh": {
+                          "type": "string"
+                        },
+                        "verification_status": {
+                          "type": "string",
+                          "enum": [
+                            "UNVERIFIED_HYPOTHESIS",
+                            "LIKELY",
+                            "VERIFIED"
+                          ]
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "diagnostic_weight": {
+                          "type": "null",
+                          "const": null
+                        },
+                        "attachment": {
+                          "type": "string",
+                          "enum": [
+                            "PRIMARY",
+                            "CONTRIBUTORY",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "individual_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "population_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "etiology_category": {
+                          "type": "string",
+                          "enum": [
+                            "DISEASE_MECHANISM",
+                            "RISK_FACTOR",
+                            "LOCAL_PROMOTING_FACTOR",
+                            "CLINICAL_MANIFESTATION",
+                            "INDIVIDUAL_HYPOTHESIS"
+                          ]
+                        },
+                        "deterministic_causal_claim": {
+                          "type": "boolean",
+                          "const": false,
+                          "description": "Even VERIFIED evidence never authorizes deterministic individual causal output."
+                        }
+                      }
+                    }
+                  },
+                  "loss_category": {
+                    "enum": [
+                      "DEVELOPMENTAL_ABSENCE",
+                      "DISEASE_RELATED_LOSS",
+                      "THERAPEUTIC_EXTRACTION",
+                      "OTHER",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE"
+                    ]
+                  }
+                }
+              },
+              "malocclusion": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "angle_class": {
+                    "type": "string",
+                    "enum": [
+                      "CLASS_I",
+                      "CLASS_II",
+                      "CLASS_III",
+                      "NOT_APPLICABLE"
+                    ],
+                    "description": "兼容保留；权威 Angle 分类在牙列级 dentition.occlusal_relationship（A09.3 P1-6）"
+                  },
+                  "crowding": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "candidate_etiology": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "etiology_code",
+                        "etiology_label_zh",
+                        "verification_status"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "etiology_code": {
+                          "type": "string"
+                        },
+                        "etiology_label_zh": {
+                          "type": "string"
+                        },
+                        "verification_status": {
+                          "type": "string",
+                          "enum": [
+                            "UNVERIFIED_HYPOTHESIS",
+                            "LIKELY",
+                            "VERIFIED"
+                          ]
+                        },
+                        "evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "diagnostic_weight": {
+                          "type": "null",
+                          "const": null
+                        },
+                        "attachment": {
+                          "type": "string",
+                          "enum": [
+                            "PRIMARY",
+                            "CONTRIBUTORY",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "individual_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "population_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "evidence_type",
+                              "evidence_source",
+                              "description"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "evidence_id": {
+                                "type": "string"
+                              },
+                              "evidence_type": {
+                                "type": "string",
+                                "enum": [
+                                  "SUPPORTING",
+                                  "OPPOSING",
+                                  "MISSING_INFO"
+                                ],
+                                "description": "支持证据 / 反对证据 / 缺失信息"
+                              },
+                              "evidence_source": {
+                                "type": "string",
+                                "enum": [
+                                  "GROUP_EVIDENCE",
+                                  "INDIVIDUAL_EVIDENCE"
+                                ],
+                                "description": "群体循证依据 / 个体患者证据（分别记录）"
+                              },
+                              "source_ref": {
+                                "type": "string",
+                                "description": "来源标识：文献/指南编号，或本病例内字段路径/检查记录引用"
+                              },
+                              "description": {
+                                "type": "string"
+                              },
+                              "recorded_by": {
+                                "type": "string"
+                              },
+                              "recorded_at": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "etiology_category": {
+                          "type": "string",
+                          "enum": [
+                            "DISEASE_MECHANISM",
+                            "RISK_FACTOR",
+                            "LOCAL_PROMOTING_FACTOR",
+                            "CLINICAL_MANIFESTATION",
+                            "INDIVIDUAL_HYPOTHESIS"
+                          ]
+                        },
+                        "deterministic_causal_claim": {
+                          "type": "boolean",
+                          "const": false,
+                          "description": "Even VERIFIED evidence never authorizes deterministic individual causal output."
+                        }
+                      }
+                    }
+                  },
+                  "tooth_movement_note": {
+                    "type": "string"
+                  }
+                }
+              },
+              "dentin_exposure": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "status"
+                ],
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "NOT_TESTED",
+                      "UNKNOWN",
+                      "NOT_APPLICABLE",
+                      "NORMAL",
+                      "ABNORMAL"
+                    ]
+                  },
+                  "surface_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "O",
+                        "M",
+                        "D",
+                        "B",
+                        "L",
+                        "I"
+                      ]
+                    },
+                    "uniqueItems": true
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "surfaces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "surface_code",
+                "surface_status"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "surface_code": {
+                  "type": "string",
+                  "enum": [
+                    "O",
+                    "M",
+                    "D",
+                    "B",
+                    "L",
+                    "I"
+                  ]
+                },
+                "surface_status": {
+                  "type": "string",
+                  "enum": [
+                    "NOT_TESTED",
+                    "UNKNOWN",
+                    "NOT_APPLICABLE",
+                    "NORMAL",
+                    "ABNORMAL"
+                  ]
+                },
+                "surface_findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "NONE",
+                      "CARIES",
+                      "FILLING",
+                      "WEAR",
+                      "FRACTURE",
+                      "EROSION",
+                      "WEDGE_DEFECT",
+                      "RECURRENT_CARIES",
+                      "NOT_TESTED"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "periodontal_sites": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "site_code"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "site_code": {
+                  "type": "string",
+                  "enum": [
+                    "MB",
+                    "B",
+                    "DB",
+                    "ML",
+                    "L",
+                    "DL"
+                  ]
+                },
+                "probing_depth": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 15
+                },
+                "clinical_attachment_loss": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 15
+                },
+                "bleeding_on_probing": {
+                  "type": "string",
+                  "enum": [
+                    "NOT_TESTED",
+                    "UNKNOWN",
+                    "NOT_APPLICABLE",
+                    "NORMAL",
+                    "ABNORMAL"
+                  ]
+                },
+                "gingival_recession": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 15
+                }
+              }
+            }
+          },
+          "tooth_displacement": {
+            "type": "string",
+            "enum": [
+              "NOT_TESTED",
+              "UNKNOWN",
+              "NOT_APPLICABLE",
+              "NORMAL",
+              "ABNORMAL",
+              "MESIAL",
+              "DISTAL",
+              "BUCCAL",
+              "LINGUAL",
+              "INTRUDED",
+              "EXTRUDED"
+            ]
+          },
+          "tooth_rotation": {
+            "type": "string",
+            "enum": [
+              "NOT_TESTED",
+              "UNKNOWN",
+              "NOT_APPLICABLE",
+              "NORMAL",
+              "ABNORMAL",
+              "MESIAL_IN",
+              "DISTAL_IN",
+              "MESIAL_OUT",
+              "DISTAL_OUT"
+            ]
+          },
+          "tooth_tilting": {
+            "type": "string",
+            "enum": [
+              "NOT_TESTED",
+              "UNKNOWN",
+              "NOT_APPLICABLE",
+              "NORMAL",
+              "ABNORMAL",
+              "MESIAL",
+              "DISTAL",
+              "BUCCAL",
+              "LINGUAL"
+            ]
+          },
+          "furcation_anatomy": {
+            "type": "string",
+            "enum": [
+              "SINGLE_ROOT",
+              "MULTI_ROOT",
+              "UNKNOWN",
+              "NOT_TESTED"
+            ],
+            "description": "牙根解剖（根分叉记录适用性前提，P1-7）"
+          },
+          "furcation_applicability": {
+            "type": "string",
+            "enum": [
+              "APPLICABLE",
+              "NOT_APPLICABLE_SINGLE_ROOT",
+              "UNKNOWN"
+            ],
+            "description": "根分叉检查适用性（须结合实际牙根解剖判断）"
+          },
+          "periodontal_original_summary": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "NOT_TESTED",
+                  "UNKNOWN",
+                  "NOT_APPLICABLE",
+                  "NORMAL",
+                  "ABNORMAL"
+                ]
+              },
+              "raw_record": {
+                "type": "string"
+              },
+              "source_note": {
+                "type": "string"
+              }
+            },
+            "description": "牙周原始汇总记录（单独保留，不得复制到六位点；P0-6）"
+          }
+        }
+      }
+    },
+    "follow_ups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "follow_up_no",
+          "follow_up_date"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "follow_up_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "follow_up_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "follow_up_type": {
+            "type": "string",
+            "enum": [
+              "ROUTINE",
+              "POST_INTERVENTION",
+              "COMPLAINT_REVIEW",
+              "UNKNOWN"
+            ]
+          },
+          "follow_up_interval": {
+            "type": "string",
+            "enum": [
+              "1W",
+              "1M",
+              "3M",
+              "6M",
+              "12M",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "follow_up_outcome": {
+            "type": "string",
+            "enum": [
+              "NOT_RECORDED",
+              "IMPROVED",
+              "STABLE",
+              "WORSENED",
+              "LOST"
+            ]
+          },
+          "symptom_change": {
+            "type": "string",
+            "enum": [
+              "RESOLVED",
+              "REDUCED",
+              "UNCHANGED",
+              "WORSENED",
+              "NOT_RECORDED"
+            ]
+          },
+          "related_intervention_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "patient_compliance": {
+            "type": "string",
+            "enum": [
+              "GOOD",
+              "FAIR",
+              "POOR",
+              "NOT_RECORDED"
+            ]
+          },
+          "follow_up_note": {
+            "type": "string"
+          },
+          "follow_up_status": {
+            "type": "string",
+            "enum": [
+              "PLANNED",
+              "COMPLETED",
+              "CANCELLED",
+              "LOST",
+              "UNKNOWN"
+            ],
+            "description": "随访状态（计划 vs 已完成，区分记录）"
+          },
+          "objective_changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "indicator"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "indicator": {
+                  "type": "string"
+                },
+                "before": {
+                  "type": [
+                    "number",
+                    "string",
+                    "null"
+                  ]
+                },
+                "after": {
+                  "type": [
+                    "number",
+                    "string",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "source_ref": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "客观指标变化（干预前后对比）"
+          }
+        }
+      }
+    },
+    "visit_date": {
+      "type": "string",
+      "format": "date",
+      "description": "兼容副本，权威值为 encounter.visit_date"
+    },
+    "migration": {
+      "type": "object",
+      "description": "迁移元数据（迁移病例必填；P0-9）",
+      "required": [
+        "source_schema_version",
+        "migrated_at",
+        "backup_ref",
+        "rollback_available"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_schema_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
+        },
+        "migrated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "backup_ref": {
+          "type": "string",
+          "description": "V1.2 原始备份文件引用"
+        },
+        "rollback_available": {
+          "const": true
+        },
+        "migration_tool": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "SUCCEEDED",
+            "FAILED",
+            "ROLLED_BACK"
+          ]
+        },
+        "coverage_status": {
+          "enum": [
+            "VERIFIED",
+            "PENDING_BASELINE_DIFF"
+          ]
+        },
+        "failure_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "migration_notes": {
+      "type": "array",
+      "description": "迁移处置记录（正式 Schema 定义；A09.3 P0-1 修复未定义问题）",
+      "items": {
+        "type": "object",
+        "required": [
+          "note_id",
+          "field_path",
+          "action",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "note_id": {
+            "type": "string"
+          },
+          "field_path": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "KEPT",
+              "RENAMED",
+              "MOVED",
+              "SPLIT",
+              "CONVERTED",
+              "ADDED",
+              "RESTORED",
+              "NOT_MIGRATED_SEMANTIC_UNCLEAR",
+              "NOT_MIGRATED_UNMAPPED"
+            ]
+          },
+          "original_value": {},
+          "new_value": {},
+          "reason": {
+            "type": "string"
+          },
+          "requires_review": {
+            "type": "boolean"
+          },
+          "category": {
+            "enum": [
+              "HISTORICAL_POSITIVE",
+              "HISTORICAL_MISSING",
+              "SEMANTIC_UNCLEAR",
+              "STRUCTURAL"
+            ]
+          }
+        }
+      }
+    },
+    "validation_warnings": {
+      "type": "array",
+      "description": "临床逻辑校验警示（CLINICIAN_REVIEW 产出，不阻断保存）",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule_id",
+          "severity",
+          "message_zh"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rule_id": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "WARN",
+              "INFO"
+            ]
+          },
+          "message_zh": {
+            "type": "string"
+          },
+          "field_path": {
+            "type": "string"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "patient_snapshots": {
+      "type": "array",
+      "description": "患者级可变信息历史快照（每次就诊留存，不被后续更新覆盖；P1-13）",
+      "items": {
+        "type": "object",
+        "required": [
+          "snapshot_id",
+          "encounter_ref",
+          "captured_at",
+          "variable_fields"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "snapshot_id": {
+            "type": "string"
+          },
+          "encounter_ref": {
+            "type": "string"
+          },
+          "captured_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "variable_fields": {
+            "type": "object",
+            "description": "当次就诊时患者级可变信息快照（diet/reflux/sleep/psychology/saliva 等）"
+          }
+        }
+      }
+    },
+    "source_archive": {
+      "type": "object",
+      "description": "Byte-faithful JSON value of the pre-migration source case; never overwritten by later updates.",
+      "required": [
+        "source_schema_version",
+        "source_sha256",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_schema_version": {
+          "type": "string"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "data": {
+          "description": "Complete original JSON value retained for lossless recovery and pending field-diff review."
+        }
+      }
+    }
+  }
+}

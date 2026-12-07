@@ -39,6 +39,7 @@ function inspect(schema, value, path, partial) {
   if (typeof value === 'string') {
     if (schema.pattern && !new RegExp(schema.pattern).test(value)) fail('格式不符，请按字段要求重新填写。');
     if (schema.format === 'date' && !isDate(value)) fail('日期无效，请选择有效日期。');
+    if (schema.format === 'date-time' && (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/i.test(value) || !isDate(value.slice(0,10)) || !Number.isFinite(Date.parse(value)))) fail('日期时间无效，请含时区。');
     if (!(partial && value === '') && [...value].length < schema.minLength) fail('内容为空，请填写。');
   }
   if (typeof value === 'number' && (value < schema.minimum || value > schema.maximum)) {
@@ -46,6 +47,7 @@ function inspect(schema, value, path, partial) {
     fail(limit + '，请核对后修改。');
   }
   if (Array.isArray(value)) {
+    if (value.length < schema.minItems) fail('至少录入 ' + schema.minItems + ' 项。');
     if (value.length > schema.maxItems) {
       const message = value.includes('NONE') ? '“无”不能与其他诊断同时选择，请核对诊断。'
         : schema.maxItems === 0 ? '当前状态不允许这些记录，请核对状态和已录内容。'

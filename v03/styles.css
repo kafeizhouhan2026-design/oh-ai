@@ -1,0 +1,18 @@
+nav a{display:grid;place-items:center;border-radius:8px;color:#172b40;background:#e5edf2;text-align:center;padding:4px}
+.module{margin:10px 0;padding:12px;background:white;border:1px solid #d6e1e8;border-radius:10px;min-width:0}
+.module>summary{font-weight:650}
+.editor-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.section-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.section-actions button{min-height:48px}
+.field{margin:8px 0}
+.field textarea{min-height:64px}
+.tooth-group{display:grid;grid-template-columns:repeat(8,minmax(44px,1fr));gap:4px}
+.odontogram{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.odontogram button[aria-pressed=true]{background:#176477;color:white}
+.validation{max-height:22vh;overflow:auto;margin:4px 0}
+.validation button{width:100%;text-align:left;background:#fff0ee;color:#851d1d}
+.validation .review{background:#fff5df;color:#704500}
+.readonly{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(min-width:1000px){.editor-grid{grid-template-columns:minmax(280px,1fr) minmax(0,2fr)}}
+@media(max-width:815px){.tooth-group{grid-template-columns:repeat(4,minmax(44px,1fr))}}
+@media(max-width:390px){.odontogram{grid-template-columns:1fr}}

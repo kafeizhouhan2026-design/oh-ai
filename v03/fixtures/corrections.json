@@ -1,0 +1,35 @@
+[
+  {
+    "case_no": "OHAI-20261101-001",
+    "diagnosis_id": "DX-OHAI-20261101-001-01",
+    "before": [
+      "surface:36.O",
+      "tooth:36"
+    ],
+    "after": [
+      "surface:36.O"
+    ]
+  },
+  {
+    "case_no": "OHAI-20261108-008",
+    "diagnosis_id": "DX-OHAI-20261108-008-01",
+    "before": [
+      "surface:36.O",
+      "tooth:36"
+    ],
+    "after": [
+      "surface:36.O"
+    ]
+  },
+  {
+    "case_no": "OHAI-20261110-010",
+    "diagnosis_id": "DX-OHAI-20261110-010-01",
+    "before": [
+      "surface:26.O",
+      "tooth:26"
+    ],
+    "after": [
+      "surface:26.O"
+    ]
+  }
+]

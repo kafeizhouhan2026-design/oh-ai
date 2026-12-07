@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b40">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="./styles.css">
+<title>OH-AI V0.3 口腔专科病例采集</title>
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="shell"><h1>OH-AI <span>V0.3 模拟版</span></h1><p>口腔专科病例采集</p></div></header>
+<main class="shell">
+<p class="notice">仅限虚构病例及合成影像。请勿录入真实患者资料。病因由医生核实，系统不生成确定性结论。</p>
+<nav aria-label="主导航"><button id="new" disabled>新建病例</button><button id="list" disabled>病例列表</button><a href="../index.html">打开历史版 V0.2.2</a></nav>
+<p id="status" role="status" aria-live="polite">正在初始化病例采集…</p>
+<div id="view"></div>
+</main>
+</body>
+</html>
